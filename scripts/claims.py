@@ -162,9 +162,6 @@ def _calibration(c: Manifest) -> None:
           "Sections/data.tex")
     c.add("model_registered_turnover", art, m.re.pattern, m.group(2),
           f"\\pounds{_num(m.group(2)) / 1000:.1f} trillion", "Sections/data.tex", allow_short=True)
-    for tag, v in (("2324", "2023-24"), ("2425", "2024-25")):
-        m = _one(r"VAT Liability by Sector\s+([\d.]+)%", blocks[v])
-        c.add(f"sector_diag_{tag}", art, m.re.pattern, m.group(1), f"{m.group(1)}%", "README.md")
 
 
 def _official(c: Manifest) -> None:

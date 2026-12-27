@@ -54,18 +54,17 @@ calibration targets and not from choices by firms.}
 \end{figure}
 
 \paragraph{Tests on constructed data.}
-%%PLACEBO-START
 Two exercises describe the estimator itself. The first reweights the population to a smooth density over the
-estimation range, so that no excess exists. The estimator returns @@PLACEBO@@. The second moves a known number of
+estimation range, so that no excess exists. The estimator returns @@placebo_a@@. The second moves a known number of
 firms in this smooth population from above the threshold to below it. The estimator recovers
-@@RECOVERY@@ of injected masses of $2{,}000$, $5{,}000$ and $8{,}000$ firms in gross $E$ and about @@RECNET@@ in net excess. The upper
+@@recovery_pcts@@ of injected masses of $2{,}000$, $5{,}000$ and $8{,}000$ firms in gross $E$ and @@recovery_net_pct@@. The upper
 edge $y_R$ is cut off at the search limit, below its true value of \pounds112{,}000
 (\texttt{results/placebo\_bunching.txt}, \texttt{results/recovery\_bunching.txt}).
-%%PLACEBO-END
 
-%%PLACEBOB-START
-@@PLACEBOB@@
-%%PLACEBOB-END
+A third exercise rebuilds the population without the OBR rows and with one common density in HMRC's two bands around
+\pounds85{,}000. The estimator then returns @@placebo_b@@. Both changes were made together, so the
+exercise does not show which target produces the excess. The rebuild comes from an earlier version of the code and was
+not rerun.
 
 \subsection{Comparison with the literature}
 \label{ssec:bunch-lit}
