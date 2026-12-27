@@ -1,0 +1,14 @@
+{
+  "provenance": "not rerun on this commit; values from the #64 build, which dropped the OBR rows and smoothed the HMRC bands together",
+  "rows": [
+    {
+      "label": "PLACEBO B (both changes)",
+      "b": -0.0182,
+      "E": 384.0,
+      "E_net": -2919.0,
+      "b_llat": -0.292,
+      "y_R": 100.0,
+      "y_R_censored": true
+    }
+  ]
+}

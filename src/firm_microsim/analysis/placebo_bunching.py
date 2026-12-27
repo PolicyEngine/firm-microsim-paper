@@ -23,24 +23,25 @@ no step), run the SAME estimator, and report b and E.
   * placebo b ~ 0.060 => the spike is an estimator/DGP artefact independent of
     the target.
 
-Two independent placebo constructions are run for robustness:
+Two placebo constructions:
 
   A. REWEIGHT placebo (light, no regeneration). Take the existing synthetic
-     firm-level data and rescale per-£1k weights so the turnover density across
-     the threshold follows a single smooth log-linear trend (fit on the wings,
-     OUTSIDE a +/-20k window around £85k, exactly as a counterfactual would be),
-     with no step at £85k. Total mass over the estimation range is preserved.
+     firms and rescale their weights so that the density follows one smooth
+     log-quadratic profile over the WHOLE estimation range (20k, 140k]. The
+     profile is fitted on the wings, more than 20k from the threshold, so the
+     step at £85k does not inform it. Every bin is moved to the profile, so
+     the placebo has no seam anywhere. Total mass is preserved.
 
-  B. REGENERATE placebo (heavy, definitive). Replace the two HMRC band counts
-     straddling £85k with a smooth split implied by a single common per-£1k
-     density (the combined mass spread uniformly across £1-£150k), AND drop
-     the OBR near-threshold shape rows, then re-run the full generator +
-     multi-objective calibration with those placebo targets, and run the
-     estimator on the resulting weighted population. Because both changes are
-     made together, Placebo B does not separate the HMRC band step from the
-     OBR shape rows as the source of the excess mass.
+  B. REGENERATE placebo (heavy: one full build per variant, ``--rebuild``).
+       B1 drops the OBR near-threshold shape rows only.
+       B2 also replaces the two HMRC band counts straddling £85k with a split
+          implied by one common per-£1k density.
+     B1 against the actual build isolates the OBR rows; B2 against B1 isolates
+     the HMRC band step. Results are stored in results/placebo_rebuild.json
+     and carried into the report with their provenance, so the light run does
+     not need a build.
 
-The ACTUAL population is also run as a control (should reproduce b=0.060).
+The ACTUAL population is also run as a control.
 
 Outputs a comparison and writes results/placebo_bunching.txt.
 """
@@ -48,6 +49,7 @@ Outputs a comparison and writes results/placebo_bunching.txt.
 from __future__ import annotations
 
 import argparse
+import json
 
 import numpy as np
 import pandas as pd
@@ -64,6 +66,9 @@ from firm_microsim.config import SYNTHETIC_DATA_DIR, RESULTS_DIR, VINTAGES
 
 VINTAGE = "2023-24"
 T_STAR = float(VINTAGES[VINTAGE]["threshold"])  # 85.0
+WING_HALF_WIDTH = 20.0  # the smooth profile is fitted beyond T* +/- this (£k)
+REBUILD_JSON = RESULTS_DIR / "placebo_rebuild.json"
+_STATS = ("b", "E", "E_net", "b_llat", "y_R", "y_R_censored")
 
 
 def load_firms(vintage: str) -> pd.DataFrame:
@@ -83,58 +88,54 @@ def estimate(turnover: np.ndarray, weight: np.ndarray, label: str) -> dict:
     return r
 
 
-def build_reweight_placebo(df: pd.DataFrame) -> np.ndarray:
-    """Placebo A: reweight firms so the per-£1k density is smooth across £85k.
+def smooth_profile(
+    turnover: np.ndarray, weight: np.ndarray, t_star: float = T_STAR,
+    half: float = WING_HALF_WIDTH,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Log-quadratic density fitted on the wings ``|centre - t_star| > half``.
 
-    Fit a log-linear density trend on the wings (outside a +/-`half` window
-    around the threshold), evaluate the smooth target density (no step at the threshold) inside
-    the window, and rescale each firm's weight by (smooth target density /
-    observed density) in its £1k bin (the estimator's threshold-aligned
-    ``(e, e+1]`` bins, so a firm at exactly £85k is in the bin below). Mass over the whole estimation range is
-    rescaled back to the original total so the only thing changed is the SHAPE
-    across the threshold, not the aggregate.
+    Returns ``(centres, observed density, fitted density)`` on the estimator's
+    threshold-aligned £1k bins over the whole estimation range.
     """
-    half = 20.0  # exclusion half-window for fitting the smooth trend (£k)
-    turnover = df["annual_turnover_k"].to_numpy()
-    edges = bin_edges(T_STAR)
-    centres, density = bin_density(turnover, df["weight"].to_numpy(), T_STAR)
-    # density: firms per £1k (BIN_WIDTH = 1)
-
-    # Fit log-linear density on the wings (outside the manipulation window),
-    # so the fit is NOT informed by the step we are trying to remove.
-    wing = (np.abs(centres - T_STAR) > half) & (density > 0)
+    centres, density = bin_density(turnover, weight, t_star)
+    wing = (np.abs(centres - t_star) > half) & (density > 0)
     coef = np.polyfit(centres[wing], np.log(density[wing]), deg=2)
-    smooth_density = np.exp(np.polyval(coef, centres))
+    return centres, density, np.exp(np.polyval(coef, centres))
 
-    # Inside the window, replace observed density with the smooth fit; outside,
-    # keep observed (so wings are untouched).
-    win = np.abs(centres - T_STAR) <= half
-    target_density = density.copy()
-    target_density[win] = smooth_density[win]
 
-    # Per-bin rescale factor (avoid div-by-zero).
+def seam_free_weights(
+    turnover: np.ndarray, weight: np.ndarray, t_star: float = T_STAR,
+) -> np.ndarray:
+    """Placebo A weights: every bin of the estimation range is rescaled to
+    :func:`smooth_profile`, and total mass is preserved.
+
+    An earlier version moved only the bins within 20k of the threshold, which
+    left steps of about 16% and 20% where that window met the wings.
+    """
+    centres, density, smooth = smooth_profile(turnover, weight, t_star)
     factor = np.ones_like(density)
     nz = density > 0
-    factor[nz] = target_density[nz] / density[nz]
-
-    # Map each firm to its bin and apply the factor.
-    bin_idx = np.clip(bin_index(turnover, edges), 0, len(centres) - 1)
-    new_weight = df["weight"].to_numpy() * factor[bin_idx]
-
-    # Preserve total mass over the estimation range.
-    new_weight *= df["weight"].sum() / new_weight.sum()
-    return new_weight
+    factor[nz] = smooth[nz] / density[nz]
+    idx = np.clip(bin_index(turnover, bin_edges(t_star)), 0, len(centres) - 1)
+    new_weight = weight * factor[idx]
+    return new_weight * (weight.sum() / new_weight.sum())
 
 
-def build_regenerate_placebo() -> dict:
-    """Placebo B: smooth the HMRC band targets across £85k, re-run generator.
+def largest_adjacent_step(turnover: np.ndarray, weight: np.ndarray) -> float:
+    """Largest relative change in density between neighbouring £1k bins."""
+    _, d = bin_density(turnover, weight, T_STAR)
+    return float(np.max(np.abs(d[1:] / d[:-1] - 1.0)))
 
-    Replace the two counts straddling the threshold (``£1_to_Threshold`` and
-    ``£Threshold_to_£150k``) with a split implied by a SINGLE common per-£1k
-    density: spread their combined mass uniformly over £1-£150k. This removes
-    the step in the calibration target while preserving the £1-£150k total and
-    all other band targets. Then run the full generator + calibration and the
-    estimator on the resulting weighted population.
+
+def build_regenerate_placebo(smooth_hmrc_bands: bool) -> dict:
+    """Placebo B: remove target structure near £85k and re-run the generator.
+
+    Both variants drop the OBR near-threshold shape rows. With
+    ``smooth_hmrc_bands`` the two counts straddling the threshold
+    (``£1_to_Threshold`` and ``£Threshold_to_£150k``) are also replaced by a
+    split implied by a SINGLE common per-£1k density over £1-£150k, which
+    removes the step in the HMRC target while preserving its total. One full
+    generator and calibration run.
     """
     import logging
 
@@ -157,16 +158,14 @@ def build_regenerate_placebo() -> dict:
 
     def patched_load(config):
         data = orig_loader_in_gen(config)
-        below = data.hmrc_bands["£1_to_Threshold"]
-        above = data.hmrc_bands["£Threshold_to_£150k"]
-        combined = below + above
-        # Single common density over £1-£150k; threshold at 85.
-        dens = combined / 150.0
-        data.hmrc_bands = dict(data.hmrc_bands)
-        data.hmrc_bands["£1_to_Threshold"] = dens * T_STAR
-        data.hmrc_bands["£Threshold_to_£150k"] = dens * (150.0 - T_STAR)
-        # Remove the OBR near-threshold shape targets as well: the placebo
-        # world has NO fine structure in its targets at all.
+        if smooth_hmrc_bands:
+            combined = (data.hmrc_bands["£1_to_Threshold"]
+                        + data.hmrc_bands["£Threshold_to_£150k"])
+            # Single common density over £1-£150k; threshold at 85.
+            dens = combined / 150.0
+            data.hmrc_bands = dict(data.hmrc_bands)
+            data.hmrc_bands["£1_to_Threshold"] = dens * T_STAR
+            data.hmrc_bands["£Threshold_to_£150k"] = dens * (150.0 - T_STAR)
         data.near_threshold_bins = None
         return data
 
@@ -182,12 +181,23 @@ def build_regenerate_placebo() -> dict:
     r = estimate(
         df["annual_turnover_k"].to_numpy(),
         df["weight"].to_numpy(),
-        "PLACEBO B (regenerate)",
+        "PLACEBO B2 (OBR, HMRC)" if smooth_hmrc_bands else "PLACEBO B1 (OBR only)",
     )
     return r
 
 
-def main() -> None:
+def rebuild_placebo_b() -> None:
+    """Run both placebo-B builds and store their statistics."""
+    rows = []
+    for label, smooth in (("PLACEBO B1 (OBR only)", False), ("PLACEBO B2 (OBR, HMRC)", True)):
+        r = build_regenerate_placebo(smooth)
+        rows.append({"label": label, **{k: (bool(r[k]) if k == "y_R_censored" else float(r[k]))
+                                        for k in _STATS}})
+    REBUILD_JSON.write_text(json.dumps(
+        {"provenance": "rebuilt with this version of the code", "rows": rows}, indent=2) + "\n")
+
+
+def main(rebuild: bool = False) -> None:
     print("=" * 78)
     print(f"  PLACEBO BUNCHING TEST  (vintage {VINTAGE}, threshold £{T_STAR:.0f}k)")
     print("=" * 78)
@@ -200,8 +210,8 @@ def main() -> None:
     r_actual = estimate(t, w, "ACTUAL (control)")
 
     # --- Placebo A: reweight to smooth density across £85k ----------------
-    w_placebo = build_reweight_placebo(df)
-    r_pa = estimate(t, w_placebo, "PLACEBO A (reweight)")
+    w_placebo = seam_free_weights(t, w)
+    r_pa = estimate(t, w_placebo, "PLACEBO A (seam-free)")
 
     # Diagnostic: density step just below vs just above £85k, before/after,
     # on the estimator's convention (a firm at exactly T* is below it).
@@ -220,8 +230,12 @@ def main() -> None:
     print(f"    PLACEBO A: below={db1:,.0f}  above={da1:,.0f}  step={st1:+.1%}")
     print()
 
-    # --- Placebo B: regenerate with smoothed band targets ----------------
-    r_pb = build_regenerate_placebo()
+    seam0, seam1 = largest_adjacent_step(t, w), largest_adjacent_step(t, w_placebo)
+
+    # --- Placebo B: stored build results (rebuilt only on request) --------
+    if rebuild:
+        rebuild_placebo_b()
+    stored = json.loads(REBUILD_JSON.read_text()) if REBUILD_JSON.exists() else None
 
     # --- Write results ----------------------------------------------------
     lines = []
@@ -239,20 +253,18 @@ def main() -> None:
         "so any density discontinuity is inherited from this target.\n"
     )
     lines.append(
-        "PLACEBO A (reweight): rescale the existing synthetic firms' weights so\n"
-        "the per-£1k turnover density follows a single smooth log-quadratic trend\n"
-        "across £85k (fit on the wings, |y-85|>20k, then applied inside the\n"
-        "window). Total mass over (20k,140k] preserved. No regeneration.\n"
+        "PLACEBO A (seam-free reweight): rescale the existing synthetic firms'\n"
+        "weights so the per-£1k density follows one smooth log-quadratic profile\n"
+        "over the whole estimation range (20k,140k], fitted on the wings\n"
+        "(|y-85|>20k). Every bin is moved to the profile, so there is no seam.\n"
+        "Total mass is preserved. No regeneration.\n"
     )
     lines.append(
-        "PLACEBO B (regenerate): replace the two HMRC band counts straddling £85k\n"
-        "with a split implied by a SINGLE common per-£1k density (combined mass\n"
-        "spread uniformly over £1-£150k), so the HMRC band target has NO step,\n"
-        "AND drop the OBR near-threshold shape rows; then re-run the full\n"
-        "generator + multi-objective calibration and the estimator on the\n"
-        "resulting weighted population. Both changes are made together, so\n"
-        "Placebo B does not separate the HMRC band step from the OBR shape\n"
-        "rows as the source of the excess mass.\n"
+        "PLACEBO B (regenerate): full generator + calibration with target\n"
+        "structure near £85k removed. B1 drops the OBR near-threshold shape rows\n"
+        "only. B2 also replaces the two HMRC band counts straddling £85k with a\n"
+        "split implied by one common per-£1k density. A row that made both\n"
+        "changes and has no B1 beside it does not separate the two sources.\n"
     )
     lines.append("")
     lines.append("Results")
@@ -261,21 +273,24 @@ def main() -> None:
            f"{'b_llat':>8s} {'y_R':>7s}")
     lines.append(hdr)
     lines.append("-" * len(hdr))
-    for label, r in [
-        ("ACTUAL (control)", r_actual),
-        ("PLACEBO A (reweight)", r_pa),
-        ("PLACEBO B (regenerate)", r_pb),
-    ]:
+    table = [("ACTUAL (control)", r_actual), ("PLACEBO A (seam-free)", r_pa)]
+    if stored:
+        table += [(row["label"], row) for row in stored["rows"]]
+    for label, r in table:
         lines.append(
             f"{label:<26s} {r['b']:>+9.4f} {r['E']:>12,.0f} "
             f"{r['E_net']:>+12,.0f} {r['b_llat']:>+8.3f} {r['y_R']:>7.2f}"
             + (" censored" if r["y_R_censored"] else "")
         )
+    if stored:
+        lines.append(f"Placebo B: {stored['provenance']}.")
     lines.append("")
     lines.append(
         f"Density step at £85k ((80,85] vs (85,90] per £1k):\n"
         f"  ACTUAL   below={db0:,.0f} above={da0:,.0f} step={st0:+.1%}\n"
         f"  PLACEBO A below={db1:,.0f} above={da1:,.0f} step={st1:+.1%}\n"
+        f"Largest change between neighbouring £1k bins: actual {seam0:.1%}, "
+        f"Placebo A {seam1:.1%}.\n"
     )
 
     out = RESULTS_DIR / "placebo_bunching.txt"
@@ -286,8 +301,11 @@ def main() -> None:
 def cli(argv: list[str] | None = None) -> None:
     """Console entry point."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args(argv)
-    main()
+    parser.add_argument(
+        "--rebuild", action="store_true",
+        help="run the two placebo-B builds first (two full population builds)",
+    )
+    main(rebuild=parser.parse_args(argv).rebuild)
 
 
 if __name__ == "__main__":

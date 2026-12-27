@@ -38,13 +38,14 @@ import textwrap
 import numpy as np
 import pandas as pd
 
+from firm_microsim.analysis.placebo_bunching import (
+    largest_adjacent_step,
+    seam_free_weights,
+)
 from firm_microsim.bunching.model import (
     BIN_WIDTH,
     DEFAULT_WINDOW,
     _run_estimator,
-    bin_density,
-    bin_edges,
-    bin_index,
     in_range_mask,
 )
 from firm_microsim.config import SYNTHETIC_DATA_DIR, RESULTS_DIR, VINTAGES
@@ -66,40 +67,6 @@ def load_firms(vintage: str) -> pd.DataFrame:
     df = pd.read_csv(path, usecols=["annual_turnover_k", "weight"])
     df = df[in_range_mask(df["annual_turnover_k"].to_numpy(), T_STAR)]
     return df.reset_index(drop=True)
-
-
-def build_smooth_baseline(df: pd.DataFrame) -> np.ndarray:
-    """Placebo-A reweight: smooth the per-£1k density across £85k (no step).
-
-    Identical construction to ``placebo_bunching.build_reweight_placebo``: fit a
-    log-quadratic density trend on the wings (|y-85| > half), replace the
-    in-window density with that smooth fit, rescale each firm's weight by
-    (smooth / observed) in its bin, and renormalise total mass. Yields E = 0
-    (no gross excess at £85k), but the reweighted window meets the untouched
-    wings with density steps at T* +/- 20k (see ``seam_steps``), so the null
-    is not free of discontinuities and its net excess is not zero.
-    """
-    half = 20.0
-    turnover = df["annual_turnover_k"].to_numpy()
-    edges = bin_edges(T_STAR)
-    centres, density = bin_density(turnover, df["weight"].to_numpy(), T_STAR)
-
-    wing = (np.abs(centres - T_STAR) > half) & (density > 0)
-    coef = np.polyfit(centres[wing], np.log(density[wing]), deg=2)
-    smooth_density = np.exp(np.polyval(coef, centres))
-
-    win = np.abs(centres - T_STAR) <= half
-    target_density = density.copy()
-    target_density[win] = smooth_density[win]
-
-    factor = np.ones_like(density)
-    nz = density > 0
-    factor[nz] = target_density[nz] / density[nz]
-
-    bin_idx = np.clip(bin_index(turnover, edges), 0, len(centres) - 1)
-    new_weight = df["weight"].to_numpy() * factor[bin_idx]
-    new_weight *= df["weight"].sum() / new_weight.sum()
-    return new_weight
 
 
 def inject_kw_bunching(
@@ -156,21 +123,6 @@ def estimate(turnover, weight, label, verbose=True) -> dict:
     return r
 
 
-def seam_steps(t: np.ndarray, w: np.ndarray, half: float = 20.0) -> list[tuple]:
-    """Density either side of the two seams where the Placebo-A window
-    (|centre - T*| <= half) meets the untouched wings: (seam, outside, inside)."""
-    centres, density = bin_density(t, w, T_STAR)
-    out = []
-    for seam, outside_c, inside_c in (
-        (T_STAR - half, T_STAR - half - 0.5, T_STAR - half + 0.5),
-        (T_STAR + half, T_STAR + half + 0.5, T_STAR + half - 0.5),
-    ):
-        o = float(density[np.isclose(centres, outside_c)][0])
-        i = float(density[np.isclose(centres, inside_c)][0])
-        out.append((seam, o, i))
-    return out
-
-
 def reading_lines(res: pd.DataFrame, r_base: dict) -> list[str]:
     """Plain-language reading generated from the results (nothing asserted)."""
     recov = res["recovery"].to_numpy()
@@ -198,8 +150,8 @@ def reading_lines(res: pd.DataFrame, r_base: dict) -> list[str]:
         out.append("Both gross and net recovery are below 100%: the estimator "
                    "attenuates the injected response.")
     elif np.all(recov > 1.0) and np.all(net > 1.0):
-        out.append("Both gross and net recovery exceed 100%: the estimator "
-                   "overstates the injected response.")
+        out.append("Both gross and net recovery exceed 100%: in this design the "
+                   "estimator overstates the injected response.")
     else:
         out.append("Gross and net recovery disagree in direction across injections.")
     if n_cens == n:
@@ -235,7 +187,7 @@ def main() -> None:
     t = df["annual_turnover_k"].to_numpy()
 
     # --- Null baseline with no step at £85k ------------------------------
-    w_base = build_smooth_baseline(df)
+    w_base = seam_free_weights(t, df["weight"].to_numpy())
     r_base = estimate(t, w_base, "BASELINE (smoothed, null)")
 
     # --- Inject known KW-consistent signals and recover ------------------
@@ -283,9 +235,9 @@ def main() -> None:
     lines.append("Design")
     lines.append("------")
     lines.append(
-        "1. Baseline: the £85k synthetic firms under the Placebo-A reweighting\n"
-        "   (smooth log-quadratic density across £85k), a null world with no\n"
-        "   step at £85k:\n"
+        "1. Baseline: the £85k synthetic firms under the seam-free Placebo-A\n"
+        "   reweighting (one smooth log-quadratic density over the whole\n"
+        "   estimation range), a null world with no step anywhere:\n"
         f"   b={r_base['b']:+.4f}, E={r_base['E']:,.0f}, y_R={r_base['y_R']:.2f}.\n"
         "2. Injection (Kleven–Waseem-consistent): firms in the donor region\n"
         f"   (85, {Y_R_TRUE:.0f}] relocate to ({T_STAR - W_SPIKE:.0f}, 85] with probability\n"
@@ -319,11 +271,10 @@ def main() -> None:
         f"Baseline (null, no injection): b={r_base['b']:+.4f}  "
         f"E={r_base['E']:,.0f}  y_R={r_base['y_R']:.2f}"
     )
-    for seam, o, i in seam_steps(t, w_base):
-        lines.append(
-            f"Placebo-A seam at £{seam:.0f}k: wing bin {o:,.0f} per £1k, "
-            f"window bin {i:,.0f} per £1k ({i / o - 1:+.1%} into the window)."
-        )
+    lines.append(
+        "Largest change between neighbouring £1k bins of the baseline: "
+        f"{largest_adjacent_step(t, w_base):.1%}."
+    )
     lines.append(
         "net_rec = (E_net_hat - baseline E_net) / E_true."
     )
