@@ -100,8 +100,6 @@ def fig_notch_fit(df, e, *, lo=50_000.0, hi=160_000.0, name=None) -> Path:
         fontsize=TICK_SIZE,
         color=ACCENT,
     )
-    ax.text((T_STAR + a / 2) / 1000.0, 43, "strictly dominated receipts",
-            ha="center", va="center", fontsize=TICK_SIZE - 1, color=PALETTE[1])
     # Marginal buncher: an ABILITY in receipts, not an observed turnover. Shown
     # for delta = 0 and delta = 0.6 under formulation A; a firm of ability n_H
     # registers at n_H[(1-delta)(1-omega)]^e, well below n_H itself.
@@ -115,7 +113,8 @@ def fig_notch_fit(df, e, *, lo=50_000.0, hi=160_000.0, name=None) -> Path:
             color=PALETTE[1], lw=2.4)
     ax.set_xlim(lo / 1000.0, hi_a / 1000.0)
     ax.set_ylim(35, 210)
-    ax.legend(frameon=False, fontsize=TICK_SIZE - 2, loc="upper left", ncol=2)
+    ax.legend(frameon=True, framealpha=1.0, edgecolor="white", fontsize=TICK_SIZE - 2,
+              loc="upper left", ncol=2).set_zorder(5)
     _style_ax(ax)
 
     turnover = df["turnover"].to_numpy(dtype=float)
