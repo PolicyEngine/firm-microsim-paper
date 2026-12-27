@@ -82,8 +82,8 @@ sector shifts, limited to $[0.1, 0.95]$, with a mean of about 0.6. It is an assu
 found no official source that gives it by turnover band. HMRC's Table~9 allows one comparison of
 totals. Input tax was \pounds737.3bn and output tax \pounds909.5bn in 2023--24, a ratio of
 0.81 \citep{hmrc_vatstats2025}. The registered firms in the model have a weighted ratio of
-@@RHO@@. Part of the gap is the open top band. It stops at \pounds50 million, so the model carries about
-@@model_registered_turnover@@ of registered turnover, far less than HMRC's output tax implies, and its liabilities are fitted to
+0.59. Part of the gap is the open top band. It stops at \pounds50 million, so the model carries about
+\pounds2.2 trillion of registered turnover, far less than HMRC's output tax implies, and its liabilities are fitted to
 band totals through the weights. HMRC's output tax also includes import VAT accounted for through postponed
 accounting.
 
@@ -153,8 +153,8 @@ breach \citep[Schedule~1]{vata1994}. I have not measured the effect of these sim
 \paragraph{Fit and its limits.} Each population has about 2.94 million rows.
 Table~\ref{tab:calibration} reports the calibration fit before and after the weights are
 optimised. Three of the five dimensions are met before any optimisation, so they say nothing about
-the optimiser. The other two do. The fit to sector counts rises @@sector_rise_2324@@ in
-2023--24 and @@sector_rise_2425@@ in 2024--25. The fit to liability by band rises @@liab_rise_2324@@ and @@liab_rise_2425@@. This is fit to targets, not evidence that the rows resemble
+the optimiser. The other two do. The fit to sector counts rises from 67.7\% to 93.3\% in
+2023--24 and from 67.4\% to 92.5\% in 2024--25. The fit to liability by band rises from 51.1\% to 96.9\% and from 55.1\% to 98.1\%. This is fit to targets, not evidence that the rows resemble
 real firms.
 
 The weights are uneven. Kish effective sample sizes are 132{,}165 (4.5\% of rows) and 180{,}070
@@ -164,7 +164,7 @@ Results for narrow bands can depend on a few heavily weighted rows.
 
 HMRC also publishes registered traders in \pounds10{,}000 bands below the threshold for 2024--25
 (Table~5a2). The model does not use them, and it does not reproduce them. In the two bands
-just below the threshold it has about 58\% more registered traders than HMRC, and in the
+just below the threshold it has about 59\% more registered traders than HMRC, and in the
 lowest band fewer than half (Table~\ref{tab:fine_bands}). The uniform fill causes this. The 2023--24 population uses the same fill, which matters for the
 anchor comparison in Section~\ref{sec:static}, where firms just below \pounds85{,}000 grow
 across the threshold.

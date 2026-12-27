@@ -223,12 +223,12 @@ firms. Reproduce with `uv run firm-microsim-report`.
 
 | Dimension | 2023-24 before | 2023-24 after | 2024-25 before | 2024-25 after |
 | --- | --- | --- | --- | --- |
-@@readme_hmrc_bands@@
-@@readme_ons_pop@@
-@@readme_employment@@
-@@readme_sector@@
-@@readme_liab@@
-@@readme_overall@@
+| HMRC turnover bands (registered rows; hold by construction) | 100.0% | 100.0% | 100.0% | 100.0% |
+| ONS population (frame rows) | 100.0% | 99.7% | 100.0% | 99.9% |
+| Employment bands (frame rows) | 99.7% | 99.8% | 99.4% | 99.9% |
+| Sector distribution (registered rows) | 67.7% | 93.3% | 67.4% | 92.5% |
+| VAT liability by band (6 calibrated bands, registered rows) | 51.1% | 96.9% | 55.1% | 98.1% |
+| Overall (mean of the five) | 83.7% | 98.0% | 84.4% | 98.1% |
 
 **VAT liability by *sector*** is **not** a calibration target — it is reported as
 an informational diagnostic only, and neither is the **below-threshold
@@ -356,8 +356,8 @@ uv run firm-microsim-static   # -> results/{vat_threshold_revenue_impact,revenue
   takes the difference in revenue between the £90k policy and the counterfactual
   threshold path (85/85/87/89/92k, the author's reconstruction), and releases
   in-scope firms only below the £88k deregistration threshold:
-  @@readme_anchor@@ £m, against HMRC's −150/−185/−125/−50/+65. With 43% of
-  released liability retained the figures are @@readme_anchor_retention@@. The conventions
+  −250/−234/−200/−65/+123 £m, against HMRC's −150/−185/−125/−50/+65. With 43% of
+  released liability retained the figures are −142/−134/−114/−37/+123. The conventions
   are the author's, so this is a consistency check and not a validation. See
   `results/static_sweep.txt` for the other conventions.
 - `revenue_impact_2025_26.png` / `firms_impact_2025_26.png` — the forward static

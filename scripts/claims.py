@@ -149,7 +149,7 @@ def _calibration(c: Manifest) -> None:
     ):
         v = scores(lab)
         c.add(f"caltable_{key}", art, lab, v,
-              f"{tex_lab} & " + " & ".join(f"{x}\\%" for x in v) + r" \\\\", "Appendix/a_data.tex",
+              f"{tex_lab} & " + " & ".join(f"{x}\\%" for x in v) + r" \\", "Appendix/a_data.tex",
               note="before and after, 2023-24 then 2024-25", allow_zero=True)
         c.add(f"readme_{key}", art, lab, v,
               f"| {readme_lab} | " + " | ".join(f"{x}%" for x in v) + " |", "README.md",
@@ -202,7 +202,7 @@ def _official(c: Manifest) -> None:
         c.add(f"revision_{k}", rev, col,
               [a[col], b[col], la.get(col) or "", lb.get(col) or ""],
               f"{lab} & {_tex_int(_num(a[col]))} & {_tex_int(_num(b[col]))} & "
-              + (f"{_minus(la[col])} & {_minus(lb[col])}" if la.get(col) else "--- & ---") + r" \\\\",
+              + (f"{_minus(la[col])} & {_minus(lb[col])}" if la.get(col) else "--- & ---") + r" \\",
               "Appendix/a_data.tex", allow_zero=True, note="provisional and December 2025 release")
 
 
@@ -223,7 +223,7 @@ def _static(c: Manifest) -> None:
     ):
         if len(vals) != 5:
             raise ValueError(f"{key}: expected five years, found {len(vals)}")
-        c.add(key, art, lab, vals, f"{lab} & " + " & ".join(_signed(round(v)) for v in vals) + r" \\\\",
+        c.add(key, art, lab, vals, f"{lab} & " + " & ".join(_signed(round(v)) for v in vals) + r" \\",
               tex, allow_zero=True)
     c.add("anchor_never_2526", art, "never-liable 2025-26", never[1],
           f"figure falls to {_signed_pounds(never[1])}", tex)
@@ -256,6 +256,11 @@ def _static(c: Manifest) -> None:
     cuts = {int(t): (_num(a), _num(b), _num(d), _num(e)) for t, a, b, d, e in re.findall(
         r"^  GBP (\d+)k: never-liable ([+-][\d,.]+)m \(([+-][\d,.]+)k firms\), "
         r"certain-liability ([+-][\d,.]+)m \(([+-][\d,.]+)k firms\)$", sw, re.M)}
+    gaps = [b - a for t, (a, _, b, _) in cuts.items() if t > 90]
+    if max(gaps) - min(gaps) > 0.2:
+        raise ValueError("the unregistered group's part of the increases varies by row")
+    c.add("sweep_raise_gap", art, "certain-liability less never-liable, rows above GBP 90k", gaps,
+          f"about \\pounds{abs(gaps[0]):.0f}m less", tex, allow_short=True)
     rows = re.findall(r"^\s+([\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)$", sw.split("Threshold sweep")[1], re.M)
     if len(rows) != 11 or not cuts:
         raise ValueError("the sweep table or its two-ended rows are incomplete")
@@ -272,7 +277,7 @@ def _static(c: Manifest) -> None:
         else:
             cells = [_signed(rev, ",.1f"), _signed(pct, ".2f"), _signed(firms, ".1f")]
         c.add(f"sweep_{t}k", art, "sweep table row (revenue, %, firms)", [rev, firms],
-              f"{_pounds(t * 1000)} & " + " & ".join(cells) + r" \\\\", tex)
+              f"{_pounds(t * 1000)} & " + " & ".join(cells) + r" \\", tex)
         if t == 70:
             c.add("sweep_70k_text", art, "GBP 70k", rev, f"\\pounds0 to\n\\pounds{rev:.0f}m", tex)
             c.add("sweep_70k_conclusion", art, "GBP 70k", rev, f"\\pounds0 to $+\\pounds{rev:.0f}$m",
@@ -298,7 +303,7 @@ def _menu(c: Manifest) -> None:
     ):
         val = int(_one(re.escape(label) + r"\s+\S.*?(-?\d+)\s*$", menu).group(1))
         cost[key] = val
-        c.add(f"menu_{key}", art, label, val, f"{row} & {_signed(val)} " + r"\\\\", tex)
+        c.add(f"menu_{key}", art, label, val, f"{row} & {_signed(val)} " + r"\\", tex)
         c.add(f"menu_{key}_text", art, label, val, f"{_pounds(abs(val))}m", tex)
         c.add(f"menu_{key}_conclusion", art, label, val, _signed_pounds(val), end)
     share = 100 * (1 - cost["taper_flat50"] / cost["taper"])
@@ -337,7 +342,7 @@ def _dynamic(c: Manifest) -> None:
         firms = _one(r"m\s+([\d,]+)\s+[+-]", ln).group(1)
         c.add(f"dyn_{key}", art, label, [*vals, firms],
               f"{row} & " + " & ".join(_signed(v) for v in vals)
-              + f" & ${firms.replace(',', '{,}')}$ " + r"\\\\", tex)
+              + f" & ${firms.replace(',', '{,}')}$ " + r"\\", tex)
         if key == "rate10":
             c.add("dyn_offset_e017", art, label, [vals[0], vals[2]],
                   f"about \\pounds{vals[2] - vals[0]}m of the \\pounds{abs(vals[0])}m", tex)
@@ -393,8 +398,11 @@ def _bunching(c: Manifest) -> None:
     pla = _read(art)
     row = r"\s+([+-][\d.]+)\s+([\d,]+)\s+([+-][\d,]+)\s+([+-][\d.]+)"
     m = _one(r"^PLACEBO A \(seam-free\)" + row, pla)
-    c.add("placebo_a", art, m.re.pattern, [m.group(2), m.group(3), m.group(4)],
-          _placebo_phrase(m), tex, allow_zero=True)
+    gross, net, b = _num(m.group(2)), _num(m.group(3)), float(m.group(4))
+    if max(abs(gross), abs(net)) > 5 or abs(b) >= 0.001:
+        raise ValueError("placebo A no longer returns zero; update the prose claim")
+    c.add("placebo_a", art, m.re.pattern, [gross, net, b],
+          r"an excess of zero, gross and net, and $b_{\mathrm{LLAT}}=0.000$", tex, allow_zero=True)
     carried = "" if "rebuilt with this version" in pla else _one(r"Placebo B: (.*)\.$", pla).group(1)
     for m in re.finditer(r"^PLACEBO (B\d?) \([^)]*\)" + row, pla, re.M):
         c.add(f"placebo_{m.group(1).lower()}", art, "PLACEBO " + m.group(1), [m.group(3), m.group(4), m.group(5)],
@@ -406,16 +414,10 @@ def _bunching(c: Manifest) -> None:
     net = [float(x) for x in re.findall(r"^\s+[\d,]+\s+[\d,]+\s+[\d.]+%.*?([\d.]+)%\s+[+-][\d.]+$", rec, re.M)]
     if max(net) - min(net) >= 1.5:
         raise ValueError("net recovery varies across injections; update the prose claim")
-    c.add("recovery_net_pct", art, "net recovery column", net,
-          f"about {sum(net) / len(net):.0f}\\% in net excess", tex)
-    c.add("recovery_pcts", art, "recovery table", pcts,
-          ", ".join(f"{p:.0f}\\%" for p in pcts[:-1]) + f" and {pcts[-1]:.0f}\\%", tex)
-
-
-def _placebo_phrase(m: re.Match) -> str:
-    e, net, b = _num(m.group(2)), _num(m.group(3)), float(m.group(4))
-    return (f"$E={_tex_int(e)}$, a net excess of {_signed(net)} and "
-            f"$b_{{\\mathrm{{LLAT}}}}={b:.3f}$")
+    if max(pcts) - min(pcts) >= 1.5 or abs(sum(pcts) - sum(net)) >= 1.5:
+        raise ValueError("gross and net recovery differ; update the prose claim")
+    c.add("recovery_pct", art, "gross and net recovery columns", [*pcts, *net],
+          f"returns about {sum(net) / len(net):.0f}\\% of each", tex)
 
 
 def _region(c: Manifest) -> None:
@@ -464,7 +466,7 @@ def _region(c: Manifest) -> None:
         ("firms2", "Firms within the second width", "---", "n2", n),
         ("firms_total", "Firms within both", _tex_int(n1), "t", n),
     ):
-        c.add(f"region_{key}", art, lab, [x[k], y[k]], f"{lab} & {base} & {f(x[k])} & {f(y[k])} " + r"\\\\", tex)
+        c.add(f"region_{key}", art, lab, [x[k], y[k]], f"{lab} & {base} & {f(x[k])} & {f(y[k])} " + r"\\", tex)
     c.add("region_firms_pct", art, "TOTAL (baseline ...)", [x["tp"], y["tp"]],
           f"Change from baseline & & ${x['tp']:+.1f}\\%$ & ${y['tp']:+.1f}\\%$", tex)
     c.add("region_width_pct", art, "total width (baseline ...)", [x["wp"], y["wp"]],

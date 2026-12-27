@@ -24,13 +24,13 @@ use registered rows and ONS dimensions use frame rows. Source:
  & \multicolumn{2}{c}{2023--24} & \multicolumn{2}{c}{2024--25} \\
 Dimension & Before & After & Before & After \\
 \midrule
-@@caltable_hmrc_bands@@
-@@caltable_ons_pop@@
-@@caltable_employment@@
-@@caltable_sector@@
-@@caltable_liab@@
+HMRC turnover bands (registered) & 100.0\% & 100.0\% & 100.0\% & 100.0\% \\
+ONS enterprise total (frame) & 100.0\% & 99.7\% & 100.0\% & 99.9\% \\
+ONS employment bands (frame) & 99.7\% & 99.8\% & 99.4\% & 99.9\% \\
+HMRC sector counts (registered) & 67.7\% & 93.3\% & 67.4\% & 92.5\% \\
+HMRC net liability by band (registered) & 51.1\% & 96.9\% & 55.1\% & 98.1\% \\
 \midrule
-@@caltable_overall@@
+Overall (mean of five) & 83.7\% & 98.0\% & 84.4\% & 98.1\% \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -58,15 +58,15 @@ releases.}
  & \multicolumn{2}{c}{Traders} & \multicolumn{2}{c}{Net liability} \\
 Turnover band & Provisional & Revised & Provisional & Revised \\
 \midrule
-@@revision_0@@
-@@revision_1@@
-@@revision_2@@
-@@revision_3@@
-@@revision_4@@
-@@revision_5@@
-@@revision_6@@
-@@revision_7@@
-@@revision_8@@
+Negative or \pounds0 & 216{,}500 & 216{,}100 & $-2{,}640$ & $-2{,}510$ \\
+\pounds1 to \pounds85{,}000 & 678{,}350 & 671{,}100 & 1{,}460 & 1{,}510 \\
+\pounds85{,}000 to \pounds150{,}000 & 305{,}320 & 306{,}300 & 2{,}430 & 2{,}460 \\
+\pounds150{,}000 to \pounds300{,}000 & 334{,}470 & 336{,}500 & 4{,}590 & 4{,}660 \\
+\pounds300{,}000 to \pounds500{,}000 & 184{,}080 & 185{,}300 & 3{,}900 & 3{,}960 \\
+\pounds500{,}000 to \pounds1m & 180{,}500 & 181{,}600 & 6{,}170 & 6{,}230 \\
+\pounds1m to \pounds10m & 235{,}060 & 235{,}900 & 27{,}520 & 27{,}660 \\
+Over \pounds10m & 44{,}680 & 44{,}700 & 129{,}960 & 128{,}200 \\
+Unknown turnover & 0 & 141{,}300 & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -90,15 +90,15 @@ HMRC VAT annual statistics, Table~5a2 (December 2025 release), and
 \toprule
 Turnover band & HMRC & Model & Model / HMRC \\
 \midrule
-@@fine_10000@@
-@@fine_20000@@
-@@fine_30000@@
-@@fine_40000@@
-@@fine_50000@@
-@@fine_60000@@
-@@fine_70000@@
-@@fine_80000@@
-@@fine_90000@@
+\pounds1--\pounds10{,}000 & 158{,}700 & 66{,}400 & 0.42 \\
+\pounds10{,}000--\pounds20{,}000 & 89{,}700 & 67{,}400 & 0.75 \\
+\pounds20{,}000--\pounds30{,}000 & 76{,}300 & 66{,}800 & 0.88 \\
+\pounds30{,}000--\pounds40{,}000 & 68{,}600 & 67{,}000 & 0.98 \\
+\pounds40{,}000--\pounds50{,}000 & 64{,}000 & 66{,}900 & 1.05 \\
+\pounds50{,}000--\pounds60{,}000 & 59{,}800 & 87{,}300 & 1.46 \\
+\pounds60{,}000--\pounds70{,}000 & 56{,}800 & 87{,}300 & 1.54 \\
+\pounds70{,}000--\pounds80{,}000 & 55{,}300 & 87{,}200 & 1.58 \\
+\pounds80{,}000--\pounds90{,}000 & 54{,}600 & 87{,}400 & 1.60 \\
 \bottomrule
 \end{tabular}
 \end{table}
