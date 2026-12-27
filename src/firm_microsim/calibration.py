@@ -269,8 +269,10 @@ def build_target_matrix(
 
     sector_rows = hmrc_sector_df[hmrc_sector_df["Trade_Sector"] != "Total"].copy()
     if config.calibrate_vat_liability_sector:
+        # Cells HMRC suppressed are missing and cannot be targets.
         vat_liability_sector_rows = vat_liability_sector_df[
-            vat_liability_sector_df["Trade_Sector"] != "Total"
+            (vat_liability_sector_df["Trade_Sector"] != "Total")
+            & vat_liability_sector_df.iloc[:, -1].notna()
         ].copy()
     else:
         # Excluded from calibration: empty -> contributes zero target rows.
@@ -366,7 +368,8 @@ def build_target_matrix(
     population_target = float(ons_total)
 
     # HMRC sector counts include traders whose turnover band is "Unknown"
-    # (159,300 in 2024-25; none in 2023-24), who cannot enter the band rows.
+    # (159,300 in 2024-25; 141,300 in the revised 2023-24 figures; none in the
+    # provisional 2023-24 release), who cannot enter the band rows.
     # Allocate them proportionally so the sector rows and the band rows count
     # the same registered universe.
     sector_raw = [float(r.iloc[-1]) for _, r in sector_rows.iterrows()]
