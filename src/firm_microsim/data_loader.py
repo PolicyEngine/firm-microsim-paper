@@ -89,6 +89,23 @@ def _latest_vat_liability_bands(
     return {col: float(latest[col]) for col in HMRC_BAND_COLUMNS}
 
 
+def suppressed_sectors(hmrc_liability_sector: pd.DataFrame) -> list[str]:
+    """Trade sectors whose liability cell HMRC suppressed (empty in the CSV)."""
+    missing = hmrc_liability_sector.iloc[:, -1].isna()
+    return [
+        str(code).zfill(5) for code in hmrc_liability_sector.loc[missing, "Trade_Sector"]
+    ]
+
+
+def _require_complete(frames: Dict[str, pd.DataFrame]) -> None:
+    """Refuse missing values in any latest-year HMRC table used as a target."""
+    for key in ("hmrc_population_band", "hmrc_liability_band"):
+        if frames[key].iloc[-1].isna().any():
+            raise ValueError(f"{key}: missing value in the latest year")
+    if frames["hmrc_population_sector"].iloc[:, -1].isna().any():
+        raise ValueError("hmrc_population_sector: missing trader count")
+
+
 def _near_threshold_targets(config: Config) -> Optional[pd.DataFrame]:
     """OBR Chart C £1,000-band counts, interpolated to the 2023-24 data year.
 
@@ -151,13 +168,21 @@ def load_data(config: Config) -> LoadedData:
 
     Raises:
         FileNotFoundError: If any expected input CSV is missing.
+        ValueError: If a table used as a calibration target has a missing cell.
+            Only sector liability, a diagnostic, may have suppressed cells.
     """
-    logger.info("Loading processed input tables from %s", config.processed_dir)
+    logger.info(
+        "Loading HMRC tables from %s and ONS tables from %s",
+        config.input_path("hmrc_population_band").parent,
+        config.input_path("ons_turnover").parent,
+    )
 
     frames = {
         key: pd.read_csv(config.input_path(key))
         for key in config.input_files
     }
+
+    _require_complete(frames)
 
     ons_turnover = frames["ons_turnover"]
     ons_employment = frames["ons_employment"]
@@ -168,6 +193,11 @@ def load_data(config: Config) -> LoadedData:
 
     for name, frame in frames.items():
         logger.info("  %-24s %6d rows", name, len(frame))
+    if suppressed := suppressed_sectors(hmrc_liability_sector):
+        logger.info(
+            "Sector liability: %d cells suppressed by HMRC (%s)",
+            len(suppressed), ", ".join(suppressed),
+        )
 
     ons_total = _extract_ons_total(ons_turnover)
     hmrc_bands = _latest_hmrc_band_targets(hmrc_population_band)
