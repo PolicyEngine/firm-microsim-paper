@@ -25,7 +25,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from .config import PROCESSED_DATA_DIR, RESULTS_DIR, SYNTHETIC_DATA_DIR, VINTAGES
+from .config import Config, RESULTS_DIR, SYNTHETIC_DATA_DIR, VINTAGES
 
 # ---------------------------------------------------------------------------
 # House-style constants
@@ -77,7 +77,7 @@ def _save(fig, name: str) -> None:
 # ---------------------------------------------------------------------------
 def _load_ons_bands(vintage: str):
     """ONS firm counts (thousands) by turnover band, summed over SIC sectors."""
-    df = pd.read_csv(PROCESSED_DATA_DIR / vintage / "ons_firm_turnover.csv")
+    df = pd.read_csv(Config.for_vintage(vintage).input_path("ons_turnover"))
     # Drop the summary 'Total' row so firms are not double-counted.
     df = df[~df["Description"].astype(str).str.contains("Total", na=False)]
     return [df[c].sum() / 1000.0 for c in ONS_BANDS]
@@ -85,9 +85,7 @@ def _load_ons_bands(vintage: str):
 
 def _load_hmrc_bands(vintage: str, threshold_label: str):
     """HMRC VAT-registered firm counts (thousands) by turnover band, latest year."""
-    df = pd.read_csv(
-        PROCESSED_DATA_DIR / vintage / "hmrc_vat_population_by_turnover_band.csv"
-    )
+    df = pd.read_csv(Config.for_vintage(vintage).input_path("hmrc_population_band"))
     row = df.sort_values("Financial_Year").iloc[-1]
     values = [float(row[c]) / 1000.0 for c in HMRC_BANDS]
     labels = ["≤£0", f"£1-{threshold_label}", f"{threshold_label}-150k",
@@ -149,7 +147,8 @@ def plot_turnover_distribution(vintage: str) -> None:
         return
     df = pd.read_csv(path, usecols=["annual_turnover_k", "weight"])
 
-    edges = np.arange(0.5, 300.5, 1.0)
+    # Whole-pound-thousand edges, so that no bin straddles the threshold.
+    edges = np.arange(0.0, 301.0, 1.0)
     counts, _ = np.histogram(
         df["annual_turnover_k"], bins=edges, weights=df["weight"]
     )
@@ -158,7 +157,9 @@ def plot_turnover_distribution(vintage: str) -> None:
     fig, ax = plt.subplots(figsize=(10, 6))
     ax.bar(centres, counts, width=1.0, color=PRIMARY, zorder=3)
 
-    ymax = ax.get_ylim()[1]
+    # Head room, so that the two labels sit above the bars.
+    ymax = ax.get_ylim()[1] * 1.18
+    ax.set_ylim(0, ymax)
     for x, label in ((threshold, f"VAT threshold\n(£{int(threshold)}k)"),
                      (frs_ceiling, "HMRC band edge\n(£150k)")):
         ax.axvline(x, color=ACCENT, linestyle="--", linewidth=1.5, zorder=4)
