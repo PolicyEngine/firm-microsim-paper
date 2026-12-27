@@ -42,12 +42,10 @@ population. Resampling its rows would give a standard error that shrinks as more
 would describe the number of rows and not uncertainty about firms. The table and the grid below
 show how the estimates move with the estimator's own settings instead. Rebuilding the population with other random
 seeds measures the noise from the generator.
-%%SEED-START
 Across seeds 42, 7 and 99 the half-ranges are $\pm401$ on $E$, $\pm0.10$ on $b_{\mathrm{LLAT}}$,
 $\pm\pounds1.1$m on the cost of a \pounds100{,}000 threshold and $\pm\pounds0.63$bn on the base
 (\texttt{results/seed\_sensitivity.txt}). These come from an earlier build and were not rerun for this version. The
 quantities do not use the taper or the dominated width, which changed in this version.
-%%SEED-END
 
 Two conventions matter for reading Table~\ref{tab:boot}. Bins are \pounds1{,}000 wide and include their upper edge, so
 no bin straddles the threshold. $E$ sums positive gaps only, while $E_{\mathrm{net}}$ and

@@ -17,13 +17,11 @@ for enterprises by employment band. ONS turnover lags the edition by a year. The
 edition refers to 2022--23 and the 2025 edition to 2023--24, so the frame of the 2024--25 population
 predates the \pounds90{,}000 threshold. The VAT counts and liabilities come from HMRC's VAT annual
 statistics.
-%%HMRC-BASELINE-START
 The 2023--24 population uses the figures HMRC first published
 in November 2024 and labelled provisional: 2.18 million traders. The December 2025
 release revises 2023--24 to 2.32 million, including 141{,}300 traders of unknown turnover, and the
 revised bands of known turnover differ by about 1\%. The results below were not rerun on the revised
 figures; Appendix~\ref{app:data} sets the two sets of targets side by side.
-%%HMRC-BASELINE-END
 HMRC published a further release in December 2026, which this paper does not use.
 
 \paragraph{Two universes.} Each calibration target describes one of two overlapping
@@ -119,9 +117,7 @@ shape. It minimises a symmetric relative-error loss with target weights $\lambda
 The targets are HMRC trader counts by turnover band and by sector, HMRC net liability by
 turnover band, the ONS enterprise total and employment bands, and, for 2023--24, the OBR's near-threshold
 profile. HMRC's sector table includes traders of unknown turnover
-%%UNKNOWN-START
 (159{,}300 in 2024--25, none in the provisional 2023--24 release).
-%%UNKNOWN-END
 I spread them across bands in proportion. Two liability totals are reported but not
 fitted. Liability by sector is left out because input shares are not calibrated by sector. Liability
 below the threshold (\pounds1.46bn in 2023--24) is left out because it comes from voluntary registrants, who average about
