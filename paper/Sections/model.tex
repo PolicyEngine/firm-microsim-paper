@@ -41,8 +41,9 @@ jump. If the firm can pass part of the tax on to customers, the loss is smaller.
 
 \paragraph{Receipts and reported turnover.} The model's $y$ is receipts at customer prices. The
 turnover in the data, $z$, excludes VAT. For an unregistered firm the two are equal. For a registered
-firm $z=y/1.2$. The law tests $z$ for a registered trader, and the static costings use $z$ too. The
-distinction matters below, where I count firms.
+firm $z=y/1.2$. The law tests $z$ for a registered trader, and the static costings use $z$ too. The distinction
+matters for the firm counts below and for the static costings, which hold $z$ fixed when a firm leaves VAT
+(Section~\ref{sec:static}).
 
 \subsection{The dominated region}
 \label{ssec:dominated}
@@ -75,8 +76,8 @@ region is defined on receipts and the data hold VAT-exclusive turnover. Two coun
 of firms in the dominated region.
 \item About 135{,}100 registered frame firms report turnover between \pounds70{,}833 and
 \pounds85{,}000. For a registered firm that absorbs the tax, this is where receipts of \pounds85{,}000 to
-\pounds102{,}000 would appear. In the model these firms are registered by choice, and the model does not say
-why.
+\pounds102{,}000 would appear. The data flag these firms as registered while at or below the threshold on
+VAT-exclusive turnover. At unchanged customer prices their receipts are above it.
 \end{itemize}
 Both counts depend on the uniform fill of the turnover bands and on the OBR targets. No firm in the data chose its
 location.
@@ -109,7 +110,7 @@ now two notches. The first is at $T^{*}$. The second is at $T_1$, where the reli
   a' \;=\; T_{1}\,\frac{(1-\phi)\,\omega}{1-\omega} \;=\; T_1\,\tau\,(1-\phi) .
   \label{eq:dominated-secondary}
 \end{equation}
-Table~\ref{tab:relief_regions} gives the values. The first notch is smaller than today's.
+Table~\ref{tab:relief_regions} gives the values. The first notch is smaller than the baseline's.
 The two widths together are slightly larger than \pounds17{,}000: by 2.3\% for
 the 15\% band and 7.2\% for the 10\% band. The relief band splits the region and does not reduce its total
 width. The number of firms within these widths is lower than in the baseline, because the second region
@@ -124,7 +125,7 @@ Source: \texttt{results/dominated\_region\_mass.txt}.}
 \small
 \begin{tabularx}{\textwidth}{@{}Xrrr@{}}
 \toprule
- & Today & 15\% band ($\phi=0.75$) & 10\% band ($\phi=0.5$) \\
+ & Baseline & 15\% band ($\phi=0.75$) & 10\% band ($\phi=0.5$) \\
 \midrule
 Jump at \pounds85{,}000, no purchases & \pounds14{,}167 & \pounds10{,}625 & \pounds7{,}083 \\
 Jump at \pounds105{,}000, no purchases & --- & \pounds4{,}375 & \pounds8{,}750 \\
@@ -135,7 +136,7 @@ Total width & \pounds17{,}000 & \pounds17{,}393 & \pounds18{,}227 \\
 Firms within the first width & 125{,}900 & 95{,}500 & 60{,}700 \\
 Firms within the second width & --- & 20{,}900 & 41{,}500 \\
 Firms within both & 125{,}900 & 116{,}300 & 102{,}200 \\
-Change from today & & $-7.6\%$ & $-18.8\%$ \\
+Change from baseline & & $-7.6\%$ & $-18.8\%$ \\
 \bottomrule
 \end{tabularx}
 \end{table}

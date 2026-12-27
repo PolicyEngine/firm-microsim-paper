@@ -70,6 +70,8 @@ artifacts:
 	$(RUN) firm-microsim-verify-optimum
 	$(RUN) firm-microsim-formulation-a-optima
 	$(RUN) python analysis/recovery_bunching.py
+	$(RUN) firm-microsim-placebo
+	$(RUN) python -m firm_microsim.analysis.below_threshold_bands
 	$(MAKE) figures-sync
 
 results: artifacts
@@ -80,7 +82,7 @@ reproduce: etl build results
 
 reproduce-heavy: reproduce
 	$(RUN) python scripts/seed_sensitivity.py --seeds 42 7 99
-	$(RUN) firm-microsim-placebo
+	$(RUN) firm-microsim-placebo --rebuild
 	$(RUN) python scripts/claims.py
 	$(RUN) python scripts/claims.py --check
 
