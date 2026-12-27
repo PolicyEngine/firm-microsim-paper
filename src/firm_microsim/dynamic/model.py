@@ -186,27 +186,29 @@ def iso_profit(y, n, e, net):
 def recover_ability(y_obs, e, T=T_STAR, wedge=VAT_FRACTION):
     """Recover frictionless ability ``n`` from observed turnover under the notch.
 
-    ``y_obs < T*`` -> ``n = y_obs`` (unregistered);
-    ``y_obs >= T*`` -> ``n = y_obs / (1-wedge)**e`` (registered at taxed optimum).
+    ``y_obs <= T*`` -> ``n = y_obs`` (unregistered);
+    ``y_obs > T*`` -> ``n = y_obs / (1-wedge)**e`` (registered at taxed optimum).
 
     Accounting anchor that rationalises the observed allocation given ``e``; NOT
     structural identification.
     """
     y_obs = np.asarray(y_obs, dtype=float)
-    return np.where(y_obs < T, y_obs, y_obs / (1.0 - wedge) ** e)
+    return np.where(y_obs <= T, y_obs, y_obs / (1.0 - wedge) ** e)
 
 
 # ---------------------------------------------------------------------------
-# Reform schedules: effective-rate fraction (of the standard rate) at turnover y
+# Reform schedules: fraction of full liability at turnover y. A firm must
+# register when turnover has EXCEEDED the threshold (VATA 1994 Sch. 1 para
+# 1(1)), so a firm at exactly T is unregistered and bands are (T, top].
 # ---------------------------------------------------------------------------
 def schedule_notch(y, T=T_STAR):
-    """Hard notch: full standard rate at/above T*, zero below. Fraction in {0,1}."""
+    """Hard notch: full liability above T*, none at or below. Fraction in {0,1}."""
     y = np.asarray(y, dtype=float)
-    return (y >= T).astype(float)
+    return (y > T).astype(float)
 
 
-# Piecewise-flat region metadata: list of (lo, hi, fraction) half-open [lo, hi)
-# intervals covering [0, inf). ``None`` marks a schedule that is NOT piecewise
+# Piecewise-flat region metadata: list of (lo, hi, fraction) half-open (lo, hi]
+# intervals covering (0, inf). ``None`` marks a schedule that is NOT piecewise
 # flat (the taper), for which the region-confined intensive solve is undefined.
 schedule_notch.regions = [(0.0, T_STAR, 0.0), (T_STAR, np.inf, 1.0)]
 
@@ -226,7 +228,7 @@ def make_schedule_raise(T_new=100_000.0):
 
     def sched(y):
         y = np.asarray(y, dtype=float)
-        return (y >= T_new).astype(float)
+        return (y > T_new).astype(float)
 
     sched.regions = [(0.0, float(T_new), 0.0), (float(T_new), np.inf, 1.0)]
     return sched
@@ -281,7 +283,7 @@ def schedule_taper_marginal_relief(y, T=T_STAR, top=TAPER_TOP):
     y = np.asarray(y, dtype=float)
     T = float(T)
     top = float(top)
-    band = (y >= T) & (y <= top)
+    band = (y > T) & (y <= top)
     above = y > top
     f = np.zeros_like(y, dtype=float)
     # Guard division by zero at y == 0 (f stays 0 there since band/above are False).
@@ -331,7 +333,7 @@ def schedule_taper(y, T=T_STAR, top=TAPER_WIDE_TOP, wedge=VAT_FRACTION):
     y = np.asarray(y, dtype=float)
     T = float(T)
     top = float(top)
-    band = (y >= T) & (y <= top)
+    band = (y > T) & (y <= top)
     above = y > top
     f = np.zeros_like(y, dtype=float)
     # Guard division by zero at y == 0 (f stays 0 there since band/above are False).
@@ -380,7 +382,7 @@ def make_schedule_taper_flat(m: float = 0.5, T=T_STAR, wedge=VAT_FRACTION):
     def sched(y):
         y = np.asarray(y, dtype=float)
         T_ = float(T)
-        band = (y >= T_) & (y <= top)
+        band = (y > T_) & (y <= top)
         above = y > top
         f = np.zeros_like(y, dtype=float)
         safe_y = np.where(y > 0, y, 1.0)
@@ -406,7 +408,7 @@ def make_schedule_reduced_rate(tau_low, T=T_STAR, top=TAPER_TOP, tau_std=TAU_MAX
     def sched(y):
         y = np.asarray(y, dtype=float)
         f = np.zeros_like(y, dtype=float)
-        band = (y >= T) & (y <= top)
+        band = (y > T) & (y <= top)
         f[band] = frac_low
         f[y > top] = 1.0
         return f
@@ -494,20 +496,16 @@ def forward_solve_iso_batch(
     ratio = ((1.0 - wedge * f1) / (1.0 - wedge * f0)) ** e
     y_star = y_obs * ratio
 
-    # Clip into the reform region containing y_obs. Region membership follows
-    # the schedule callable itself (fraction match), so boundary conventions
-    # (e.g. an inclusive band top) agree exactly with the static evaluation.
+    # Clip into the reform region (lo, hi] containing y_obs. The upper edge
+    # belongs to the region; the lower edge does not, so a firm pushed down
+    # stops a penny above it.
     penny = 0.01
-    for lo, hi, frac in regions:
-        member = good & (np.abs(f1 - frac) < 1e-12) & (y_obs >= lo)
+    for lo, hi, _frac in regions:
+        member = good & (y_obs > lo) & (y_obs <= hi)
         if not np.any(member):
             continue
-        if np.isfinite(hi):
-            f_at_hi = float(np.asarray(schedule(np.array([hi])), dtype=float)[0])
-            hi_clip = hi if abs(f_at_hi - frac) < 1e-12 else hi - penny
-        else:
-            hi_clip = np.inf
-        y_star = np.where(member, np.clip(y_star, lo, hi_clip), y_star)
+        lo_clip = np.minimum(y_obs, lo + penny) if lo > 0 else 0.0
+        y_star = np.where(member, np.clip(y_star, lo_clip, hi), y_star)
 
     return np.where(good, y_star, y_obs)
 
@@ -682,7 +680,7 @@ def reform_revenue(
     n_moved = float(np.sum(w[moved]))
 
     def wmass(arr):
-        m = (arr >= near_lo) & (arr < near_hi)
+        m = (arr > near_lo) & (arr <= near_hi)
         return float(np.sum(w[m]))
 
     near_notch = wmass(t_notch)
@@ -809,7 +807,7 @@ def crosscheck(verbose=True, data_path=REFORM_DATA):
     t = df["turnover"].to_numpy()
     liab = df["liab"].to_numpy()
     w = df["weight"].to_numpy()
-    base = float(np.sum(liab[(t >= T_STAR)] * w[(t >= T_STAR)]))
+    base = float(np.sum(liab[(t > T_STAR)] * w[(t > T_STAR)]))
     record("baseline registered base", base / 1e9, " bn")
 
     reforms = build_reforms()

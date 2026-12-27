@@ -197,8 +197,8 @@ class NotchModel:
     def recover_productivity(self, y_obs):
         """Cobb-Douglas FOC inversion of observed turnover to productivity ``A``.
 
-        Unregistered (``y<T*``): ``A = y / (alpha)^(alpha/(1-alpha))``;
-        registered (``y>=T*``):  ``A = y / (alpha*(1-omega))^(alpha/(1-alpha))``.
+        Unregistered (``y<=T*``): ``A = y / (alpha)^(alpha/(1-alpha))``;
+        registered (``y>T*``):  ``A = y / (alpha*(1-omega))^(alpha/(1-alpha))``.
 
         DIAGNOSTIC ONLY. With ``alpha ~= 0.989`` the inversion exponent
         ``alpha/(1-alpha) ~= 90`` amplifies tiny output differences enormously,
@@ -207,7 +207,7 @@ class NotchModel:
         headline behavioural object is the iso-elastic marginal buncher above.
         """
         y_obs = np.asarray(y_obs, dtype=float)
-        net = np.where(y_obs >= self.t_star, 1.0 - self.wedge, 1.0)
+        net = np.where(y_obs > self.t_star, 1.0 - self.wedge, 1.0)
         return y_obs / (self.alpha * net) ** (self.alpha / (1.0 - self.alpha))
 
     def notch_predicted_optimum(self, ability, n_H, e: float = E_MEDIAN):

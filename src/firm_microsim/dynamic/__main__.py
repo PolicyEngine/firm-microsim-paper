@@ -71,7 +71,7 @@ def main(argv=None):
     print("\nLoading reform-costing dataset ...")
     df = load_reform_data()
     print(f"  {len(df):,} firm rows, weighted {df['weight'].sum():,.0f}.")
-    reg = df["turnover"] >= 85_000.0
+    reg = df["turnover"] > 85_000.0
     base_bn = float((df.loc[reg, "liab"] * df.loc[reg, "weight"]).sum() / 1e9)
     print(f"  baseline registered VAT base: £{base_bn:,.3f}bn.")
 

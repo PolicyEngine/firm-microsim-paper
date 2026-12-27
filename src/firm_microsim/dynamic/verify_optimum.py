@@ -297,11 +297,11 @@ def make_figure(path=None, *, e=0.17):
     nH, _ = marginal_buncher_iso(e)
     n_demo = nH  # the marginal buncher: indifferent between bunching/registering
     grid = np.linspace(60_000.0, 175_000.0, 1600)
-    # Notch net rate: 1 below T*, (1-wedge) at/above T*.
-    net = np.where(grid >= T_STAR, 1.0 - VAT_FRACTION, 1.0)
+    # Notch net rate: 1 up to T*, (1-wedge) above T*.
+    net = np.where(grid > T_STAR, 1.0 - VAT_FRACTION, 1.0)
     prof = iso_profit(grid, n_demo, e, net=net)
     # Split at the discontinuity so matplotlib does not bridge the jump.
-    below = grid < T_STAR
+    below = grid <= T_STAR
     axR.plot(grid[below] / 1000.0, prof[below] / 1000.0, color=PRIMARY, lw=2.4,
              label="unregistered ($\\omega$=0)")
     axR.plot(grid[~below] / 1000.0, prof[~below] / 1000.0, color=ACCENT, lw=2.4,

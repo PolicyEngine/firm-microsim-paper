@@ -102,7 +102,20 @@ def fig_notch_fit(df, e, *, lo=50_000.0, hi=160_000.0, name=None) -> Path:
     )
     ax.text((T_STAR + a / 2) / 1000.0, 43, "strictly dominated receipts",
             ha="center", va="center", fontsize=TICK_SIZE - 1, color=PALETTE[1])
-    ax.legend(frameon=False, fontsize=TICK_SIZE - 1, loc="upper left", ncol=2)
+    # Marginal buncher: an ABILITY in receipts, not an observed turnover. Shown
+    # for delta = 0 and delta = 0.6 under formulation A; a firm of ability n_H
+    # registers at n_H[(1-delta)(1-omega)]^e, well below n_H itself.
+    for d, ls in ((0.0, ":"), (0.6, "-.")):
+        n_h, _ = marginal_buncher_iso(e, delta=d)
+        ax.axvline(n_h / 1000.0, color=PALETTE[3], ls=ls, lw=1.6, zorder=3,
+                   label=f"Marginal-buncher ability (e={e}, δ={d}): £{n_h/1000:.0f}k")
+    hi_a = max(hi, 1.03 * n_h)  # n_h now holds the delta = 0.6 value
+    ax.plot([hi / 1000.0, hi_a / 1000.0],
+            [(1.0 - VAT_FRACTION) * hi / 1000.0, (1.0 - VAT_FRACTION) * hi_a / 1000.0],
+            color=PALETTE[1], lw=2.4)
+    ax.set_xlim(lo / 1000.0, hi_a / 1000.0)
+    ax.set_ylim(35, 210)
+    ax.legend(frameon=False, fontsize=TICK_SIZE - 2, loc="upper left", ncol=2)
     _style_ax(ax)
 
     turnover = df["turnover"].to_numpy(dtype=float)
@@ -115,16 +128,9 @@ def fig_notch_fit(df, e, *, lo=50_000.0, hi=160_000.0, name=None) -> Path:
                  label="2023–24 weighted synthetic firms (3-bin mean)")
     ax_dist.fill_between(centres, smooth_counts, color=PRIMARY, alpha=0.18)
     ax_dist.axvspan(T_STAR / 1000.0, (T_STAR + a) / 1000.0,
-                    color=PALETTE[5], alpha=0.55, zorder=2)
+                    color=PALETTE[5], alpha=0.55, zorder=2,
+                    label=f"One dominated width (£{a/1000:.0f}k) above the threshold")
     ax_dist.axvline(T_STAR / 1000.0, color=ACCENT, ls="--", lw=1.5, zorder=4)
-    # Marginal buncher: an ABILITY, not an observed turnover. Shown for the
-    # turnover-tax case (delta = 0) and the population-mean input share
-    # (delta = 0.6) under formulation A; a firm of ability n_H registers at
-    # n_H[(1-delta)(1-omega)]^e, well below n_H itself.
-    for d, ls in ((0.0, ":"), (0.6, "-.")):
-        n_h, _ = marginal_buncher_iso(e, delta=d)
-        ax_dist.axvline(n_h / 1000.0, color=PALETTE[1], ls=ls, lw=1.2, zorder=3,
-                        label=f"marginal-buncher ability n_H (e={e}, δ={d}): £{n_h/1000:.0f}k")
     ax_dist.set_ylabel("Weighted firms per £1k", fontsize=LABEL_SIZE)
     ax_dist.set_xlim(lo / 1000.0, hi / 1000.0)
     ax_dist.set_xlabel("(b) Reported annual turnover, excluding VAT (£k)", fontsize=LABEL_SIZE)
