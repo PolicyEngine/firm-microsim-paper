@@ -18,7 +18,7 @@ exactly \pounds85{,}000 counts as below. A polynomial fitted to the bins outside
 the threshold $y^{*}$ gives the counterfactual density:
 \[
   c_j \;=\; \sum_{l=0}^{q} \beta_l \, (y_j)^{l}
-  \;+\; \sum_{i \in [y^{*}_{-},\, y^{*}_{+}]} \gamma_i \, \mathbb{1}\{j = i\}
+  \;+\; \sum_{i \in [y^{*}_{-},\, y^{*}_{+}]} \gamma_i \, \mathbf{1}\{j = i\}
   \;+\; \varepsilon_j ,
 \]
 where $c_j$ is the count in bin $j$, $y_j$ its distance from the threshold, $q$ the polynomial degree and
@@ -42,7 +42,8 @@ negative in 8 of the 16 cells, and $b_{\mathrm{LLAT}}$ runs from about $-3.8$ to
 
 The 2024--25 population has no fine-band targets. At \pounds90{,}000 the estimator gives $E=13{,}802$ and
 $b_{\mathrm{LLAT}}=1.636$. Two of HMRC's coarse bands meet there, and the optimiser changes the weights at the
-edge. The value is close to the 1.361 that \citet{liuetal2021} report from administrative data. That is a coincidence.
+edge. The value is close to the 1.361 that \citet{liuetal2021} report from administrative data, but it comes from band edges and not from
+choices by firms.
 
 \begin{figure}[htbp]
 \centering
