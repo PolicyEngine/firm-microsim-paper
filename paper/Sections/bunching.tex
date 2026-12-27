@@ -1,162 +1,82 @@
-\section{Bunching and the limits of band-calibrated synthetic data}
+\section{What the synthetic data cannot show: bunching}
 \label{sec:bunching}
 
-This section applies the polynomial counterfactual-density estimator of
-\citet{chettyetal2011} and \citet{klevenwaseem2013}---as applied to UK VAT
-data by \citet{liuetal2021}---to the synthetic firm population. Its finding is
-about the data, not about firm behaviour: every sub-band feature of a
-band-calibrated synthetic population is exactly what its targets put there,
-and this section demonstrates the point using the 2023--24
-population. Its near-threshold density is calibrated to the OBR's published
-\pounds1{,}000-band profile (Section~\ref{sec:data}), and the estimator reads
-that profile back as excess mass---target inheritance, not behaviour. The
-results establish the section's transparency claim: band-calibrated synthetic
-data support no bunching inference in either direction, and any sub-band
-feature of such data should be traced to its calibration targets before it is
-read as economics. The behavioural evidence on UK VAT bunching remains the
-administrative estimate of \citet{liuetal2021}.
+This section applies the polynomial bunching estimator of \citet{chettyetal2011} and
+\citet{klevenwaseem2013}, as \citet{liuetal2021} use it for UK VAT, to the synthetic population. The
+aim is to test the data. In 2023--24 the density near the threshold is calibrated to the
+OBR's \pounds1{,}000 bands, and the estimator reads that profile back as excess
+mass. No synthetic firm chooses its location. The result therefore says nothing about
+behaviour.\footnote{A public draft of this paper reported an excess mass of $8{,}712$
+firms at \pounds85{,}000. It came from an error in the scale of net liability, which distorted the weights
+near the threshold while the overall fit barely moved. The repository's changelog records the
+correction.}
 
-The section also records a correction, because it is the sharpest available
-demonstration of the thesis. An earlier draft reported an excess mass of
-$8{,}712$ firms at \pounds85{,}000 that appeared to reproduce the
-administrative density step. It was an artifact of a liability mis-scaling in
-the generator (net liability set to value added rather than the standard rate
-on value added), which distorted how the weight optimiser distributed mass
-near the threshold; a later intermediate build produced a still larger,
-specification-robust artifact at the \pounds90{,}000 band edge from a
-mis-specified below-threshold liability target. Aggregate calibration scores
-barely moved under either defect, which is the point: aggregate fit does not
-discipline sub-band shape. The replication repository's changelog records
-each correction and its diagnosis.
+\subsection{Method}
 
-\subsection{Methodology}
-
-Following \citet{liuetal2021}, I group firms into fine turnover bins of
-\pounds1{,}000, with bin edges aligned to the threshold so that the bin just
-below it is $(y^{*}-\pounds1{,}000,\,y^{*}]$ and a firm at exactly $y^{*}$
-counts as below, and estimate a counterfactual density---the distribution that would
-obtain absent the registration notch---by polynomial regression on bin counts,
-excluding a manipulation window around the threshold $y^{*}$:
+I count firms in \pounds1{,}000 bins whose edges align with the threshold, so a firm at
+exactly \pounds85{,}000 counts as below. A polynomial fitted to the bins outside a window around
+the threshold $y^{*}$ gives the counterfactual density:
 \[
   c_j \;=\; \sum_{l=0}^{q} \beta_l \, (y_j)^{l}
   \;+\; \sum_{i \in [y^{*}_{-},\, y^{*}_{+}]} \gamma_i \, \mathbb{1}\{j = i\}
   \;+\; \varepsilon_j ,
 \]
-where $c_j$ is the number of firms in bin $j$, $y_j$ is the distance of bin $j$
-from the threshold, $q$ is the polynomial order, and $[y^{*}_{-},\,y^{*}_{+}]$
-is the excluded window. The fitted polynomial is then projected into the
-excluded region to recover the counterfactual density $g(y)$. The upper edge
-of the manipulation window, $y_R$, is then searched for by walking upward from
-the threshold until cumulative missing mass equals the excess mass below; when
-the missing mass inside the search window is insufficient---as in the 2023--24
-headline specification, where the fitted missing mass is zero---$y_R$ is censored at the
-window edge and reported as such (Appendix~\ref{app:inference}). Excess mass is
-the integrated positive part of the gap between the observed density $f$ and
-the counterfactual $g$ in the excluded window below the threshold,
+where $c_j$ is the count in bin $j$, $y_j$ its distance from the threshold, $q$ the polynomial degree and
+$[y^{*}_{-},y^{*}_{+}]$ the excluded window. I report three statistics. The gross excess mass
 \[
-  E \;=\; \int_{y^{*}-W}^{y^{*}} \bigl[f(y)-g(y)\bigr]_{+}\,\mathrm{d}y ,
+  E \;=\; \int_{y^{*}-W}^{y^{*}} \bigl[f(y)-g(y)\bigr]_{+}\,\mathrm{d}y
 \]
-a gross rather than net statistic. The normalised excess $b_{\mathrm{LLAT}}$
-follows equation~(20) of \citet{liuetal2021}: the signed excess over the
-excluded bins below the threshold, divided by the mean counterfactual bin
-count over the excluded window. It differs from theirs in one respect, that
-the window here is the symmetric $\pm W$ exclusion window rather than an
-estimated upper edge. Because it is signed it can be negative, so $E$ (gross)
-and $b_{\mathrm{LLAT}}$ (net) can disagree. Neither is an elasticity. The estimator
-delivers the raw geometry of any
-density step at the threshold; whether that step reflects firm behaviour is a
-separate question. The estimator reports geometry only ($b_{\mathrm{LLAT}}$,
-excess mass $E$, and the mass-conservation objects): no elasticity is computed from it, both
-because the identification critique of bunching designs applies
-\citep{blomquistetal2021,bertanhaetal2023} and because on these data there is
-no behavioural mass to convert.
+sums the positive gaps between the observed density $f$ and the counterfactual $g$ below the threshold. The net
+excess $E_{\mathrm{net}}$ also counts negative gaps. The ratio $b_{\mathrm{LLAT}}$ divides the net excess by the
+mean counterfactual count per bin, following equation~(20) of \citet{liuetal2021} but with a
+symmetric window. The upper edge $y_R$ is where the missing mass above the threshold matches the excess below, or
+the edge of the search window if it never does (Appendix~\ref{app:inference}). I do not compute an
+elasticity.
 
-\subsection{Results: diagnostics, not behavioural estimates}
+\subsection{Results}
 
-At the \pounds85{,}000 threshold (Figure~\ref{fig:bunch85}) the baseline specification returns
-$E=9{,}652$ weighted firms gross, a net excess of $+3{,}431$, and
-$b_{\mathrm{LLAT}}=0.363$ on the frame density. This reads back a profile
-calibrated to OBR fine-band targets; the generator contains no firm location
-choice, so it is not a behavioural estimate. Across the degree--window grid,
-$E$ ranges from about 3{,}500 to about 13{,}700 firms and the net excess
-changes sign, negative in 8 of the 16 cells ($b_{\mathrm{LLAT}}$ from about
-$-3.8$ to $+1.2$); the headline fitted missing mass above the threshold is
-zero, with $y_R$ censored at the search cap (Appendix~\ref{app:inference}). The 2024--25 population, which has no
-fine-band targets, makes the complementary point: at its \pounds90{,}000
-threshold the same estimator returns $E=13{,}802$ and
-$b_{\mathrm{LLAT}}=1.636$, an excess mass at \pounds90{,}000, where the two
-HMRC coarse bands meet and the calibration rows change; the weight optimiser,
-not firm behaviour, puts it there. That this value is near the administrative
-1.361 is a coincidence of construction, not a replication. Neither figure is evidence about
-firm responses; both are audits of what the estimator reads from the synthetic
-construction, and the second is the reason the $\pm\pounds5{,}000$ rows of
-Table~\ref{tab:static_revenue} are flagged as conditional on the within-band
-allocation. Two constructed-data exercises in the replication repository
-characterise the estimator itself. On a placebo population whose density is
-reweighted to a smooth profile across \pounds85{,}000, the estimator returns
-$E=0$ on this placebo; the net excess there is negative
-($b_{\mathrm{LLAT}}\approx-1.3$), because the reweighted window joins the
-untouched wings with density steps of about 16\% at \pounds65{,}000 and about 20\% at
-\pounds105{,}000, which the polynomial fit carries into the window, and that
-offset is larger in size than the headline's net excess. When a
-Kleven--Waseem-consistent relocation of known size is injected into that
-placebo, the estimator recovers 34\%, 68\% and 81\% of injected excess masses
-of $2{,}000$, $5{,}000$ and $8{,}000$ firms in gross $E$, and censors $y_R$ at
-the search cap, below the true marginal buncher at \pounds112{,}000. The
-shortfall is roughly constant (about 1{,}300 to 1{,}600 firms) and reflects
-the placebo's negative offset; measured as the change in net excess the
-estimator returns about 114\% of each injection, so in this design the
-exercise does not sign the estimator's bias
-(\texttt{results/placebo\_bunching.txt}, \texttt{results/recovery\_bunching.txt}).
+At \pounds85{,}000 (Figure~\ref{fig:bunch85}) the main specification gives $E=9{,}652$ firms, a net
+excess of $+3{,}431$ and $b_{\mathrm{LLAT}}=0.363$. The fitted missing mass above the threshold is zero. The estimates move with the specification. Across 16 combinations of degree and window,
+$E$ ranges from about 3{,}500 to about 13{,}700 firms, the net excess is
+negative in 8 of the 16 cells, and $b_{\mathrm{LLAT}}$ runs from about $-3.8$ to $+1.2$.
+
+The 2024--25 population has no fine-band targets. At \pounds90{,}000 the estimator gives $E=13{,}802$ and
+$b_{\mathrm{LLAT}}=1.636$. Two of HMRC's coarse bands meet there, and the optimiser changes the weights at the
+edge. The value is close to the 1.361 that \citet{liuetal2021} report from administrative data. That is a coincidence.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.78\textwidth]{figures/bunching_analysis_85k.png}
-\caption{Observed synthetic firm density and polynomial no-bunching
-counterfactual at the 2023--24 registration threshold. The
-2023--24 population reproduces the administratively observed bunching profile
-because it is calibrated to the OBR \pounds1{,}000-band targets; the
-estimator reads the target-inherited excess back as $E = 9{,}652$
-($b_{\mathrm{LLAT}} = 0.363$). This is not behavioural:
-the generator has no firm location-choice, so all sub-band structure is
-inherited from the targets and the weight optimiser.}
+\caption{Synthetic firm density and polynomial counterfactual at the 2023--24 threshold. The estimator
+returns $E = 9{,}652$ and $b_{\mathrm{LLAT}} = 0.363$. The excess comes from the OBR
+calibration targets and not from choices by firms.}
 \label{fig:bunch85}
 \end{figure}
+
+\paragraph{Tests on constructed data.}
+%%PLACEBO-START
+Two exercises describe the estimator itself. The first reweights the population to a smooth density over the
+estimation range, so that no excess exists. The estimator returns @@PLACEBO@@. The second moves a known number of
+firms in this smooth population from above the threshold to below it. The estimator recovers
+@@RECOVERY@@ of injected masses of $2{,}000$, $5{,}000$ and $8{,}000$ firms in gross $E$ and about @@RECNET@@ in net excess. The upper
+edge $y_R$ is cut off at the search limit, below its true value of \pounds112{,}000
+(\texttt{results/placebo\_bunching.txt}, \texttt{results/recovery\_bunching.txt}).
+%%PLACEBO-END
+
+%%PLACEBOB-START
+@@PLACEBOB@@
+%%PLACEBOB-END
 
 \subsection{Comparison with the literature}
 \label{ssec:bunch-lit}
 
-The behavioural fact in the literature is administrative. \citet{liuetal2021}
-(hereafter LLAT) document genuine bunching at the UK VAT registration notch in
-HMRC micro-data over 2004--05 to 2014--15, during which the threshold rose
-from \pounds58{,}000 to \pounds81{,}000, with an excess-bunching ratio of
-$b = 1.361$ (SE $0.202$) around the year-specific threshold and a manipulation
-window of $-\pounds14{,}000$ to $+\pounds24{,}000$. The synthetic baseline's
-$b_{\mathrm{LLAT}}=0.363$ is not a second estimate of their parameter: its
-sign and size change with the specification, and it reads back the target
-profile. What does
-carry across is institutional context: $43\%$ of companies with turnover below
-the threshold were VAT-registered in LLAT's sample of incorporated firms,
-2004--05 to 2014--15, which dampens
-observed bunching relative to a pure notch and which motivates the
-voluntary-retention sensitivity of Section~\ref{sec:static}. For wider
-order-of-magnitude context, \citet{obr2023vat} count firms holding turnover
-below the frozen threshold over a \emph{wide} band (rising from $23{,}000$ in
-2017--18 to about $44{,}000$ in 2025--26, with foregone turnover of
-\pounds110m rising to \pounds350m); this is a different object from a
-near-threshold spike and is cited only as context.
+\citet{liuetal2021} estimate an excess-bunching ratio of 1.361 (standard error 0.202) in HMRC
+records for 2004--05 to 2014--15, when the threshold rose from \pounds58{,}000 to \pounds81{,}000. Their window runs from
+\pounds14{,}000 below the threshold to \pounds24{,}000 above it. The synthetic value of 0.363 does not estimate the same
+quantity. The OBR counts firms that hold turnover below the threshold over a wide range:
+$23{,}000$ in 2017--18 and about $44{,}000$ in 2025--26 \citep{obr2023vat}. That is also a different
+object from the excess mass near the threshold.
 
-\subsection{Reduced-form evidence and the dominated region}
-
-These results sharpen, rather than weaken, the case for grounding the policy
-analysis in structure. The reduced-form density around the threshold cannot
-price reforms---it has no single point of excess mass to forward-map onto a
-change in the \emph{shape} of the schedule---and on band-calibrated synthetic
-data it cannot be read behaviourally at all, in either direction. What the
-structure of Section~\ref{sec:model} \emph{does} deliver exactly, for every
-reform considered, is the notch's dominated region and how each schedule
-change alters it. It is precisely because the reduced-form bunching is
-non-identifying here that the exact dominated region carries the distortion
-characterisation. The behavioural layer that re-prices each firm's turnover
-under counterfactual schedules---conditional on an assumed turnover
-elasticity---is developed in Section~\ref{sec:behavioural}.
+The reduced-form density cannot price a change in the shape of the schedule, and in
+band-calibrated synthetic data it cannot be read as behaviour. The next section therefore uses the
+schedule itself, which needs neither.

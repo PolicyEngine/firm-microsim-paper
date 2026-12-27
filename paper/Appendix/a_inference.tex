@@ -1,24 +1,12 @@
 \subsection{Inference for the bunching estimator}
 \label{app:inference}
 
-This appendix documents the inference procedure for the reduced-form bunching
-results of Section~\ref{sec:bunching}: the mass-conservation constraint that
-disciplines the counterfactual density, why no standard errors are reported,
-sensitivity to the polynomial degree and exclusion window. All numbers are
-produced by the released estimator run on the regenerated weighted synthetic
-2023--24 population; the retained machine-readable artifact is
-\path{results/bunching_inference.txt}. The estimator reports the geometry
-only---the bunching ratio $b$, its \citet{liuetal2021}-normalised counterpart
-$b_{\mathrm{LLAT}}$, the excess mass $E$, and the mass-conservation objects
-($\Delta_R$, $y_R$)---and computes no elasticities: the mapping from excess
-mass to an elasticity is not identified without functional-form assumptions
-\citep{blomquistetal2021,bertanhaetal2023}, and on these data there is no
-behavioural mass to convert in the first place.\footnote{Earlier versions of
-the estimator also printed a CES substitution elasticity and two
-wedge-normalised turnover elasticities, the latter inheriting an ad hoc
-$\tau/2$ normalisation from a deleted smoothed-schedule model. These outputs
-were labelled non-identified but were still reported; they have been removed
-from the code and the paper.}
+This appendix describes the constraint that disciplines the counterfactual density, explains why no
+standard errors are reported, and shows how the estimates move with the polynomial degree and the window. The
+numbers come from the released estimator on the synthetic populations
+(\path{results/bunching_inference.txt}). The estimator returns $b$, $b_{\mathrm{LLAT}}$, $E$, the missing mass $\Delta_R$ and the
+upper edge $y_R$. It returns no elasticity. Turning excess mass into an elasticity needs assumptions about the distribution of
+preferences \citep{blomquistetal2021,bertanhaetal2023}, and here the excess is not behaviour.
 
 \subsubsection*{Mass-conservation constraint}
 
@@ -43,45 +31,32 @@ upward from $T^{*}$ until it equals the excess mass below,
   \int_{T^{*}-W}^{T^{*}} \bigl[f^{\mathrm{obs}}(y)-f^{\mathrm{cf}}(y)\bigr]_{+}\,dy
   \;=\; E .
 \]
-On the 2023--24 population the baseline gives $E=9{,}652$,
-$\Delta_R=0$, and
-$y_R=\pounds100$k, the search cap. These
-mass-conservation outputs are estimator diagnostics, not evidence of a
-marginal behavioural buncher.
+On the 2023--24 population the main specification gives $E=9{,}652$, $\Delta_R=0$ and
+$y_R=\pounds100{,}000$, the edge of the search window. The main specification excludes
+\pounds15{,}000 on either side of the threshold and fits a polynomial of degree 7.
 
 \subsubsection*{Why no standard errors are reported}
 
-Earlier drafts attached bootstrap standard errors to the bunching statistics
-(resampling firm rows with replacement and re-running the estimator). Those
-numbers are not reported anywhere in this paper, because the exercise has no
-estimand: the synthetic file is a deterministic construction from published
-targets, not a sample from a population, and row-resampling dispersion scales
-as $1/\sqrt{n}$ in a row count the analyst chooses. A standard error that can
-be made arbitrarily small by generating more synthetic rows conveys precision
-that does not exist. The specification grids below instead show how point
-estimates move with the estimator's own choices. Generator Monte Carlo error is
-quantified separately, by rebuilding the full 2023--24 population under
-alternative generator seeds (\texttt{results/seed\_sensitivity.txt}): across
-seeds the half-ranges are $\pm401$ on $E$, $\pm0.10$ on
-$b_{\mathrm{LLAT}}$, $\pm\pounds1.1$m on the raise costing,
-$\pm\pounds1.1$m on the taper costing, and $\pm\pounds0.63$bn
-on the in-scope base---the last larger than in earlier builds because the
-scope flag is itself a seeded draw within each turnover band. Table~\ref{tab:boot}
-reports the point estimates. Two conventions matter for
-reading them. Bins are \pounds1k wide with edges aligned to the threshold,
-$(e,\,e+\pounds1\text{k}]$, so the bin just below it is
-$(T^{*}-\pounds1\text{k},\,T^{*}]$ and no bin straddles $T^{*}$; when $y_R$
-is not censored it is interpolated linearly inside its closing bin, and with
-no excess ($E=0$) it is $T^{*}$. And $E$ sums the \emph{positive part} of the
-observed-minus-counterfactual gap in the excluded window below the threshold,
-so it reads gross excess, while the net excess $E_{\mathrm{net}}$ and
+The synthetic file is built from published targets by a fixed procedure. It is not a sample from a
+population. Resampling its rows would give a standard error that shrinks as more rows are generated, and that
+would describe the number of rows and not uncertainty about firms. The table and the grid below
+show how the estimates move with the estimator's own settings instead. Rebuilding the population with other random
+seeds measures the noise from the generator.
+%%SEED-START
+Across seeds 42, 7 and 99 the half-ranges are $\pm401$ on $E$, $\pm0.10$ on $b_{\mathrm{LLAT}}$,
+$\pm\pounds1.1$m on the cost of a \pounds100{,}000 threshold and $\pm\pounds0.63$bn on the base
+(\texttt{results/seed\_sensitivity.txt}). These come from an earlier build and were not rerun for this version. The
+quantities do not use the taper or the dominated width, which changed in this version.
+%%SEED-END
+
+Two conventions matter for reading Table~\ref{tab:boot}. Bins are \pounds1{,}000 wide and include their upper edge, so
+no bin straddles the threshold. $E$ sums positive gaps only, while $E_{\mathrm{net}}$ and
 $b_{\mathrm{LLAT}}$ are signed.
 
 \begin{table}[t]
 \centering
-\caption{Headline bunching statistics (point estimates; degree-7 polynomial,
-$\pm\pounds15$k window). The specification grid characterises sensitivity;
-standard errors are not reported---see the text.}
+\caption{Bunching statistics, degree-7 polynomial and a window of \pounds15{,}000 on each side.
+Standard errors are not reported (see the text).}
 \label{tab:boot}
 \begin{tabular}{lrrrrr}
 \toprule
@@ -95,11 +70,9 @@ Vintage & $E$ & $E_{\mathrm{net}}$ & $\Delta_R$ & $b_{\mathrm{LLAT}}$ & $y_R$ (\
 
 \subsubsection*{Sensitivity to polynomial degree and exclusion window}
 
-Table entries for a grid of polynomial degree $\in\{5,6,7,8\}$ and symmetric
-exclusion window $\in\{\pounds10\text{k},\ldots,\pounds25\text{k}\}$ are in
-\texttt{results/bunching\_inference.txt}; the pattern matters more than the
-cells. In the 2023--24 grid, $E$ ranges from about 3{,}500 to about
+The grid covers degrees 5 to 8 and windows of \pounds10{,}000 to \pounds25{,}000
+(\texttt{results/bunching\_inference.txt}). In the 2023--24 grid, $E$ ranges from about 3{,}500 to about
 13{,}700 firms, the net excess is negative in 8 of the 16 cells, and
-$b_{\mathrm{LLAT}}$ runs from about $-3.83$ to about $+1.17$. This specification
-sensitivity, together with the absence of a location-choice mechanism in the
-generator, precludes interpreting the baseline as a behavioural estimate.
+$b_{\mathrm{LLAT}}$ runs from about $-3.83$ to about $+1.17$. A narrow window risks including the feature it is meant to
+exclude, and a wide one leaves less data for the fit. A higher degree fits the bins better but bends more in the
+tails. The estimates do not settle on a sign.

@@ -1,209 +1,171 @@
 \section{The notch and its dominated region}
 \label{sec:model}
 
-The behavioural response to the registration notch is documented in
-administrative data by \citet{liuetal2021}; the synthetic data contain no
-bunching signal to exploit (Section~\ref{sec:bunching}). To characterise the
-notch precisely I therefore turn to its analytic structure, which yields an
-exact distortion measure that needs no behavioural calibration. I set out the
-firm-level structure following \citet{klevenwaseem2013}, \citet{saez2010}, and
-\citet{kleven2016}, whose bunching framework \citet{liuetal2021} adapt to UK
-VAT. The UK registration threshold is a \emph{notch}, not a kink: once
-turnover crosses the threshold the firm becomes liable for VAT on its
-\emph{entire} base, not merely on the increment above it. The section's
-central deliverable is the notch's \emph{dominated region}---an exact,
-elasticity-free property of the schedule that indexes the distortion the
-threshold imposes (Section~\ref{ssec:dominated})---and its analytic response
-to each schedule reform, complementing the static reform costs of
-Section~\ref{ssec:schedule_costs}. Section~\ref{sec:behavioural} prices the
-intensive-margin response to each reform conditional on an assumed turnover
-elasticity; nothing in this section depends on that assumption.
+The static costings say what a reform costs. This section describes what it does to the
+notch. It follows \citet{klevenwaseem2013}, \citet{saez2010} and \citet{kleven2016}, whose
+framework \citet{liuetal2021} apply to UK VAT. The object of interest is the
+\emph{dominated region}: receipts just above the threshold that leave a firm worse off
+than stopping at the threshold. It depends on the schedule and on two assumptions: customer prices
+are fixed, and production costs do not fall as output rises.
 
-\paragraph{Scope.} The model prices the registration margin for firms that
-remit positive net VAT. Two populations are outside its scope and are treated
-as such throughout: below-threshold \emph{voluntary} registrants ($43\%$
-of companies with turnover below the threshold were VAT-registered in
-\citet{liuetal2021}'s sample of incorporated firms, 2004--05 to 2014--15), who have chosen registration and
-so face no notch at the threshold, and net-repayment traders (zero-rated
-exporters and similar), whose remittance is negative for rated-structure
-reasons the generator does not represent (Section~\ref{sec:data}).
+The analysis covers firms that owe positive net VAT once registered. It leaves out voluntary
+registrants, who face no notch, and traders with net repayments.
 
-\subsection{The firm's problem}
+\subsection{Cash flows on the statutory base}
+\label{ssec:base}
 
-Each firm $i$ chooses turnover $y_i$ to maximise after-tax profit. Let $c_i(y_i)$
-denote the cost of producing turnover $y_i$, $T^{*}$ the registration threshold,
-and $\tau$ the standard VAT rate. In the simplest statement VAT applies to the
-firm's entire turnover once it registers, so after-tax revenue is discontinuous
-and profit is
+Firm $i$ receives $y$ a year from customers for taxable supplies, and customer prices do not change if the firm
+registers. It spends $X=\delta_i y$ on purchases that carry VAT, including that VAT. The law
+values a supply at the amount which, with VAT added, equals the payment
+\citep[section~19(2)]{vata1994}. The VAT in a payment is therefore a fraction
 \begin{equation}
-  \pi_i(y_i) \;=\;
+  \omega \;=\; \frac{\tau}{1+\tau} \;=\; \frac{0.20}{1.20} \;=\; \frac{1}{6}
+  \label{eq:vat-fraction}
+\end{equation}
+of the payment. An unregistered firm keeps $y$, pays $X$ and reclaims nothing. A registered firm owes
+output tax $\omega y$ and reclaims input tax $\omega X$. Its net VAT is $\omega(y-X)$. In VAT-exclusive terms, with $z=y/(1+\tau)$ and
+$x=X/(1+\tau)$, this equals $\tau(z-x)$, the liability used in the data. With $c_i(y)$ for the firm's
+other costs, profit is
+\begin{equation}
+  \pi_i(y) \;=\;
   \begin{cases}
-    \;y_i - c_i(y_i), & y_i < T^{*} \quad \text{(unregistered)},\\[4pt]
-    \;(1-\tau)\,y_i - c_i(y_i), & y_i \ge T^{*} \quad \text{(registered)}.
+    \;(1-\delta_i)\,y - c_i(y), & y \le T^{*} \quad \text{(unregistered)},\\[4pt]
+    \;(1-\delta_i)(1-\omega)\,y - c_i(y), & y > T^{*} \quad \text{(registered)}.
   \end{cases}
   \label{eq:firm-problem}
 \end{equation}
-At $T^{*}$ after-tax revenue falls discretely by $\tau\,T^{*}$: a firm
-that nudges its turnover from just below to just above the threshold loses
-$\tau\,T^{*}$ of net revenue on turnover it was already earning. With the
-standard rate $\tau=0.20$ and threshold $T^{*}=\pounds85{,}000$ this discrete
-drop is $\tau\,T^{*}=\pounds17{,}000$ on whole turnover. Real VAT taxes value
-added, and the corrected data give each firm net liability
-$v_i=\tau(y_i-x_i)$ with deductible inputs $x_i=\delta_i y_i$
-(Section~\ref{sec:data}); profit is then
-$(1-\delta_i)y_i - \tilde c_i(y_i)$ unregistered and
-$(1-\delta_i)(1-\tau)y_i - \tilde c_i(y_i)$ registered---the deductible share
-multiplies \emph{both} branches, so the notch geometry
-of~\eqref{eq:firm-problem} carries over firm by firm, with the cash size of
-the jump scaled to $\tau(1-\delta_i)T^{*}$ (about \pounds6{,}800 at the mean
-value-added share of 40\%). This drop---absent from a kink, where only the
-\emph{marginal} rate changes at the threshold while average liability moves
-continuously---is the defining feature of a notch: it makes locating just
-below the cutoff strictly attractive and creates the empty band derived next.
-Throughout, the firm is assumed to bear the tax itself, with no pass-through
-to prices, and $\tau$ is applied to the firm's receipts $y$, the tax-inclusive
-form of \citet{klevenwaseem2013}. This is a convention, and it overstates the
-statutory wedge: UK VAT is charged at 20\% of the VAT-exclusive price, so with
-the customer price held fixed a registered firm remits $\tau/(1+\tau)=1/6$ of
-receipts. On that statutory base the whole-turnover jump at $T^{*}$ is
-$\tau T^{*}/(1+\tau)$, or \pounds14{,}167 rather than \pounds17{,}000, and the
-dominated width derived next is $\tau T^{*}$, or \pounds17{,}000 rather than
-\pounds21{,}250; the receipts
-convention makes the primary width larger by the factor $1/(1-\tau)$, and
-every width, marginal-buncher value and response factor below is stated on the
-same convention. With partial pass-through the jump and the width would be
-smaller still.
+At $T^{*}=\pounds85{,}000$ a firm with no VAT-bearing purchases loses
+$\omega T^{*}=\pounds14{,}167$ by crossing. A firm whose purchases take 60\% of its receipts loses
+$\omega(1-\delta)T^{*}=\pounds5{,}667$. A kink would change only the marginal rate and would produce no such
+jump. If the firm can pass part of the tax on to customers, the loss is smaller.
+
+\paragraph{Receipts and reported turnover.} The model's $y$ is receipts at customer prices. The
+turnover in the data, $z$, excludes VAT. For an unregistered firm the two are equal. For a registered
+firm $z=y/1.2$. The law tests $z$ for a registered trader, and the static costings use $z$ too. The
+distinction matters below, where I count firms.
 
 \subsection{The dominated region}
 \label{ssec:dominated}
 
-The notch creates a range of turnover just above $T^{*}$ that no
-profit-maximising firm chooses under the model. A firm just below the threshold
-earns net revenue $T^{*}$; a registered firm at $T^{*}+a$ earns
-$(1-\tau)(T^{*}+a)$. Before these net revenues become equal, the registered
-firm receives less net revenue while producing more. Thus, for any
-non-decreasing production cost, it earns strictly lower profit; no locally
-constant-cost approximation is required. Equating net revenues defines the
-boundary of this guaranteed dominated region:
+A firm at the threshold keeps $(1-\delta_i)T^{*}$. A registered firm with receipts $T^{*}+a$ keeps
+$(1-\delta_i)(1-\omega)(T^{*}+a)$. While the second amount is smaller, the registered firm produces more
+and keeps less, so its profit is lower for any cost function that does not
+fall with output. The factor $(1-\delta_i)$ cancels, and the region ends where
 \begin{equation}
-  (1-\tau)\,(T^{*}+a) \;=\; T^{*}
+  (1-\omega)\,(T^{*}+a) \;=\; T^{*}
   \quad\Longrightarrow\quad
-  a \;=\; T^{*}\,\frac{\tau}{1-\tau} .
+  a \;=\; T^{*}\,\frac{\omega}{1-\omega} \;=\; \tau\,T^{*} .
   \label{eq:dominated}
 \end{equation}
-This is the Kleven--Waseem guaranteed dominated-region width
-\citep{klevenwaseem2013}. At
-my parameters it gives $a = \pounds85{,}000\times 0.20/0.80 = \pounds21{,}250$,
-so the dominated region is
-$(T^{*},\,T^{*}+a)=(\pounds85{,}000,\ \pounds106{,}250)$, shown in
-Figure~\ref{fig:notch_fit}.
+This is the Kleven--Waseem width with the VAT fraction $\omega$ as the tax rate. At a threshold of \pounds85{,}000 it gives
+$a=\pounds17{,}000$ and the region $(\pounds85{,}000,\ \pounds102{,}000)$, shown in
+Figure~\ref{fig:notch_fit}.\footnote{Earlier versions of this paper applied 20\% to receipts instead of to
+the VAT-exclusive price. That gave a width of \pounds21{,}250, a region ending at
+\pounds106{,}250 and a taper band ending at \pounds141{,}667. No UK firm faces that
+schedule at fixed customer prices, and the figures are withdrawn.} The width is the same for
+every firm with positive value added. It does not depend on an elasticity. It does depend on
+fixed customer prices.
 
-Two properties make this band a transparent index of the distortion. First, it
-is \emph{exact and elasticity-free}, and---less obviously---\emph{invariant to
-the firm's input share}. Under the value-added formulation above, the
-indifference condition at the edge of the region is
-$(1-\delta_i)(T^{*}) = (1-\delta_i)(1-\tau)(T^{*}+a)$: the deductible share
-$(1-\delta_i)$ cancels, so every firm with positive value added faces the
-\emph{same} dominated width $a=T^{*}\tau/(1-\tau)$, whatever its input
-intensity. (A per-firm width built from the net remittance rate, such as
-$T^{*}\tau_{0i}/(1-\tau_{0i})$, corresponds to a different technology in which
-marginal turnover carries no input cost, and is not used here.) The width
-depends on $\tau$ and $T^{*}$ alone---not on the cost specification beyond
-monotonicity, any
-behavioural elasticity, or any smoothing parameter. Who escapes the notch is a
-matter of scope, not of input shares (the invariance is a property of the
-formulation: $x_i$ is the firm's input spend including VAT, so an
-unregistered firm's irrecoverable input VAT is already inside its costs, and
-registration adds the credit $\tau x_i$ against output VAT $\tau y_i$): voluntary registrants escape by choice,
-and net-repayment traders have no positive remittance to jump
-(the Scope paragraph above). Second, the region is an order of magnitude wider
-than the $\sim\pounds1$k region implied by a smoothed \emph{kink}
-approximation, and it spans a populous part of the firm distribution: about
-142{,}800 weighted in-scope firms in the calibrated synthetic population lie
-in the $\pounds85{,}000$--$\pounds106{,}250$ band
-(\texttt{results/dominated\_region\_mass.txt}; out-of-scope enterprises face
-no notch and are excluded). Because the generator has no location choice, this
-counts the firms the data \emph{place} in the band---indexing the size of the
-population exposed to the distortion---rather than firms that optimally locate
-there; the count is conditional on the uniform within-band fill inside the
-coarse ONS bands (Section~\ref{sec:data}) and would shift under a different
-within-band shape. It is the width $a$, not the count, that is exact.
+\paragraph{How many firms are near the region.} The data cannot say how many firms are inside it, because the
+region is defined on receipts and the data hold VAT-exclusive turnover. Two counts are informative
+(\texttt{results/dominated\_region\_mass.txt}).
+\begin{itemize}
+\item About 125{,}900 in-scope firms report turnover within one width above the threshold, between
+\pounds85{,}000 and \pounds102{,}000. This measures how dense the distribution is there. It is not a count
+of firms in the dominated region.
+\item About 135{,}100 registered frame firms report turnover between \pounds70{,}833 and
+\pounds85{,}000. For a registered firm that absorbs the tax, this is where receipts of \pounds85{,}000 to
+\pounds102{,}000 would appear. In the model these firms are registered by choice, and the model does not say
+why.
+\end{itemize}
+Both counts depend on the uniform fill of the turnover bands and on the OBR targets. No firm in the data chose its
+location.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.96\textwidth]{figures/dynamic_notch_fit_e017.png}
-\caption{The VAT notch and the firm distribution. Panel (a) shows net revenue before production costs: immediately above \pounds85{,}000, VAT reduces it from $y$ to $0.8y$, making turnover in $(\pounds85{,}000,\,\pounds106{,}250)$ strictly dominated. Panel (b) shows the three-bin moving mean of weighted 2023--24 in-scope synthetic firm counts, with the same interval shaded. The distribution is descriptive and target-inherited, not the outcome of behavioural optimisation; its step at \pounds100{,}000 reflects the boundary between coarse ONS source bands, not an empty turnover interval. The vertical lines mark the marginal-buncher \emph{ability} $n_H$ at $e=0.17$ for deductible shares $\delta=0$ and $\delta=0.6$ (Section~\ref{sec:behavioural}); a firm of that ability registers at $n_H[(1-\delta)(1-\tau)]^{e}$, so the lines are not observed-turnover locations. The model-implied dominated width is $a=\pounds21{,}250$.}
+\caption{The notch and the firm distribution. Panel~(a) has receipts at customer prices on the
+horizontal axis and net revenue before production costs on the vertical axis. Above \pounds85{,}000 net revenue drops from $y$
+to $y/1.2$, and receipts between \pounds85{,}000 and \pounds102{,}000 are dominated (shaded). Panel~(b)
+has reported, VAT-exclusive turnover on the horizontal axis and shows the three-bin moving mean of weighted in-scope firm counts
+in 2023--24. The same interval is shaded for reference only, since the two axes
+measure different things. The step at \pounds100{,}000 is an ONS band edge. The vertical lines mark the marginal-buncher ability
+$n_H$ at $e=0.17$ for input shares $\delta=0$ and $\delta=0.6$ (Section~\ref{sec:behavioural}).
+Ability is not observed turnover.}
 \label{fig:notch_fit}
 \end{figure}
 
-\paragraph{How each reform changes the dominated region.} Because the width
-$a=T^{*}\tau/(1-\tau)$ depends on the threshold and the rate alone, the effect of
-each schedule reform of Section~\ref{ssec:schedule_costs} on the dominated
-region is exact and follows directly from the notch arithmetic
-of~\eqref{eq:dominated} and~\eqref{eq:dominated-secondary}, with no dependence on
-the cost specification beyond monotonicity, any behavioural elasticity, or any simulated
-re-optimisation. Raising the threshold to \pounds100{,}000 leaves the rate
-unchanged and therefore \emph{relocates} the region---and, because the width is
-proportional to the threshold, \emph{widens} it: at $T^{*}=\pounds100{,}000$,
-$a=\pounds100{,}000\times0.20/0.80=\pounds25{,}000$, so the dominated region
-becomes $(\pounds100{,}000,\ \pounds125{,}000)$. Only the proportional width
-$a/T^{*}=25\%$ is unchanged; the absolute band grows by \pounds3{,}750. A banded reduced
-rate does \emph{not} remove the distortion. It reduces the \emph{largest single}
-notch---the jump at $T^{*}$ falls from $\tau T^{*}=\pounds17{,}000$ to
-$r\,T^{*}=\pounds12{,}750$ at a $15\%$ band rate---but, because the band reverts to
-the standard rate $\tau$ at its upper edge $T_{1}=\pounds105{,}000$, it introduces a
-\emph{secondary} notch there, and hence a second dominated region the simple
-``$a$ shrinks with $\tau$'' reasoning omits. The primary region at $T^{*}$ (the
-band rate $r$ on whole turnover) has the usual width
-$a=T^{*}r/(1-r)$: $\pounds85{,}000\times0.15/0.85=\pounds15{,}000$ at $15\%$ and
-$\pounds85{,}000\times0.10/0.90=\pounds9{,}444$ at $10\%$. The secondary region at
-the band top---where the schedule steps from $r$ back to $\tau$ on whole
-turnover---has width
+\subsection{How each reform changes the region}
+\label{ssec:reforms-region}
+
+\paragraph{Higher threshold.} The width is proportional to the threshold. At \pounds100{,}000 it is
+\pounds20{,}000, and the region is $(\pounds100{,}000,\ \pounds120{,}000)$. The region moves and grows by
+\pounds3{,}000.
+
+\paragraph{Relief band.} In a relief band the firm remits a fraction $\phi$ of net VAT, so the
+effective fraction of receipts is $\phi\omega$ up to $T_1=\pounds105{,}000$ and $\omega$ above it. There are
+now two notches. The first is at $T^{*}$. The second is at $T_1$, where the relief ends:
 \begin{equation}
-  a' \;=\; T_{1}\,\frac{\tau-r}{1-\tau},
+  a \;=\; T^{*}\,\frac{\phi\,\omega}{1-\phi\,\omega}, \qquad
+  a' \;=\; T_{1}\,\frac{(1-\phi)\,\omega}{1-\omega} \;=\; T_1\,\tau\,(1-\phi) .
   \label{eq:dominated-secondary}
 \end{equation}
-giving $\pounds105{,}000\times0.05/0.80=\pounds6{,}563$ at $15\%$ and
-$\pounds105{,}000\times0.10/0.80=\pounds13{,}125$ at $10\%$. The \emph{total}
-dominated-turnover width is therefore $a+a'=\pounds21{,}563$ at $15\%$ and
-$\pounds22{,}569$ at $10\%$---both marginally \emph{above} the $\pounds21{,}250$
-baseline, not below it. The reduced rate splits one wide empty band into two
-narrower ones rather than shrinking the total: it lowers the largest single notch
-(to $\pounds12{,}750$ at $15\%$) at the price of adding a secondary notch of
-$(\tau-r)\,T_{1}=\pounds5{,}250$. The firm counts confirm this
-(\texttt{results/dominated\_region\_mass.txt}): the primary regions hold about
-117{,}800 ($15\%$) and 74{,}400 ($10\%$) weighted in-scope firms, the
-secondary regions add about 26{,}300 and 51{,}400, and the
-totals---144{,}200 and 125{,}800---lie 0.9\% above and 11.9\%
-below the 142{,}800-firm baseline band. The total dominated \emph{width} is
-larger under both reduced rates; the firm count is lower at $10\%$ only because
-the density declines across the wider secondary band, not because any part of
-the distortion is removed. A graduated taper, by contrast, can remove the
-dominated region entirely---provided its schedule keeps net revenue monotone,
-and that condition is restrictive. Any band-confined schedule whose effective
-rate reaches the full $\tau$ by \pounds105{,}000 leaves net revenue
-$(1-\tau)\times\pounds105{,}000=\pounds84{,}000$ at the band top, below the
-\pounds85{,}000 available at the threshold itself, so net revenue must fall over
-some range inside the band---a smoothly dominated interval in place of the
-cliff. Monotonicity requires the marginal remittance rate $m(y)$ to stay below
-one, and band confinement requires liability to meet the standard-rate line
-$\tau y$ at the band top $U$. For a constant marginal rate $m>\tau$ these two
-conditions pin $U(m)=mT^{*}/(m-\tau)$: the band top is a property of the
-schedule's \emph{shape}, falling from \pounds141{,}667 at $m=50\%$ towards
-the infimum $T^{*}/(1-\tau)=\pounds106{,}250$ as $m\to100\%$, where net
-revenue is flat across the band and the region is only weakly dominated. The
-linear taper costed in Section~\ref{ssec:schedule_costs} phases $m$ from $0$ to
-$100\%$ over $[\pounds85{,}000,\,T^{*}/(1-2\tau)]=[\pounds85{,}000,\pounds141{,}667]$;
-the constant-rate taper costed alongside it holds $m=50\%$ over the same band.
-Both leave liability continuous at both band edges and net revenue
-non-decreasing throughout, so the band of dominated turnover, with the discrete
-incentive to suppress turnover, is removed entirely. The price of removal is a
-wide band and, for the linear design, a marginal remittance rate that reaches
-$100\%$ at its top; the constant-rate design caps the marginal rate at $50\%$
-and costs a third less. On the dominated-region metric,
-then, only the taper removes the distortion; the reduced rate splits it and the
-level move relocates and widens it. The metric indexes the misallocation distortion
-only---what it omits, and how the reforms compare on cost, is taken up in
-Section~\ref{sec:conclusion}. The dominated region is the paper's exact,
-elasticity-free measure of the distortion the notch imposes, and the analytic
-statement above is exactly how much of that distortion each reform of
-Section~\ref{ssec:schedule_costs} removes.
+Table~\ref{tab:relief_regions} gives the values. The first notch is smaller than today's.
+The two widths together are slightly larger than \pounds17{,}000: by 2.3\% for
+the 15\% band and 7.2\% for the 10\% band. The relief band splits the region and does not reduce its total
+width. The number of firms within these widths is lower than in the baseline, because the second region
+lies where the distribution is less dense.
+
+\begin{table}[htbp]
+\centering
+\caption{Dominated regions under the relief bands. Firm counts are in-scope firms whose
+reported turnover lies within the stated width above each notch, a measure of density as in the text.
+Source: \texttt{results/dominated\_region\_mass.txt}.}
+\label{tab:relief_regions}
+\small
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+ & Today & 15\% band ($\phi=0.75$) & 10\% band ($\phi=0.5$) \\
+\midrule
+Jump at \pounds85{,}000, no purchases & \pounds14{,}167 & \pounds10{,}625 & \pounds7{,}083 \\
+Jump at \pounds105{,}000, no purchases & --- & \pounds4{,}375 & \pounds8{,}750 \\
+Width above \pounds85{,}000 & \pounds17{,}000 & \pounds12{,}143 & \pounds7{,}727 \\
+Width above \pounds105{,}000 & --- & \pounds5{,}250 & \pounds10{,}500 \\
+Total width & \pounds17{,}000 & \pounds17{,}393 & \pounds18{,}227 \\
+\midrule
+Firms within the first width & 125{,}900 & 95{,}500 & 60{,}700 \\
+Firms within the second width & --- & 20{,}900 & 41{,}500 \\
+Firms within both & 125{,}900 & 116{,}300 & 102{,}200 \\
+Change from today & & $-7.6\%$ & $-18.8\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Taper.} A taper makes VAT rise gradually with receipts above the threshold. Let $m(y)$ be the
+marginal remittance rate on receipts before input credit. Net revenue does not fall anywhere in the
+band if $m(y)\le1$, and there is then no dominated interval. The tax joins the standard schedule where the
+amount due reaches $\omega y$. With a constant $m$ this happens at
+\begin{equation}
+  U(m) \;=\; \frac{m\,T^{*}}{m-\omega} .
+  \label{eq:taper-top}
+\end{equation}
+The top of the band is a design choice. A higher marginal rate buys a narrower band. At $m=50\%$ the band ends at
+\pounds127{,}500. At $m=87.5\%$ it ends at \pounds105{,}000. The narrowest monotone band ends at
+\pounds102{,}000, with $m=100\%$, where the firm keeps nothing extra across the band. The linear taper
+raises $m$ from 0\% to 100\% across the band and ends at $T^{*}/(1-2\omega)=1.5\,T^{*}=\pounds127{,}500$.
+Section~\ref{ssec:schedule_costs} costs the linear taper and the constant 50\% taper, which share this
+band. The fraction $f(y)$ used there is the amount due under the taper divided by $\omega y$.
+
+A monotone taper leaves no dominated interval. That is a result about net revenue. It does not mean that
+the taper leaves location choices unaffected. The constant taper raises the marginal rate from zero to
+50\% at the threshold, a kink at which firms may still bunch. Both tapers lower the marginal rate to one sixth at
+the top of the band. A firm near the top can then have two best choices,
+one inside the band and one above it.\footnote{An example with the constant 50\% taper: input share 0.6, elasticity 0.17 and ability
+\pounds159{,}862 in the model of Section~\ref{sec:behavioural}. Receipts of \pounds121{,}596 and
+\pounds132{,}628 give the same profit, on either side of the \pounds127{,}500 band top.} I do not
+price either effect.
+
+\paragraph{What the width leaves out.} The width compares schedules on one property. It is not a
+measure of welfare or of lost output, and it leaves out compliance costs, prices and the
+effects of high marginal rates inside a taper. On this one property the higher threshold widens the region, the
+relief bands split it, and the monotone tapers leave none. Only the tapers do so, at the largest static costs in
+Table~\ref{tab:schedule_costs}.
