@@ -50,9 +50,9 @@ def _cut_side_label(ax, y: float) -> None:
 
 
 def _gbp_m(value: float) -> str:
-    """Signed £m label with the minus sign before the pound sign."""
+    """Signed label with the minus sign before the pound sign (the axis says £m)."""
     n = int(round(value))
-    return f"{'−' if n < 0 else ''}£{abs(n)}m"
+    return f"{'−' if n < 0 else ''}£{abs(n)}"
 
 
 def plot_revenue_impact(model: StaticVATModel, year: str = "2025-26") -> None:

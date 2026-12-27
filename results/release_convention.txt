@@ -1,0 +1,15 @@
+FIRMS RELEASED BY A RISE FROM GBP 85,000 TO GBP 100,000, TWO PRICE CONVENTIONS
+vintage = 2023-24, unaged, in-scope firms; no costing uses the second row
+==============================================================================
+group                                                    firms  liability GBPm
+------------------------------------------------------------------------------
+Static costings: (85,000, 100,000] excl. VAT           117,844         742.3
+Fixed customer prices: registered (70,833, 83,333]     114,470         703.7
+In both groups                                               0           0.0
+------------------------------------------------------------------------------
+Static costings: a released firm keeps its VAT-exclusive turnover, so the
+tax saving goes to customers. Fixed customer prices: a firm that leaves
+takes in 1.2 times its VAT-exclusive turnover, and that must not exceed
+GBP 100,000. The interval in brackets is turnover excluding VAT.
+
+script: python -m firm_microsim.analysis.release_convention
