@@ -8,7 +8,7 @@ of the paper. It plots the value-added (formulation~A) profit
 
 for the VAT fraction ``omega = tau/(1+tau)`` (1/6 at 20%) and a fixed ability ``n`` and turnover
 elasticity ``e``, under two reform schedules ``f(y)`` -- the hard registration
-notch and the graduated taper -- and three deductible-input shares
+notch and the linear taper -- and three deductible-input shares
 ``delta in {0.0, 0.4, 0.8}``.  Each curve's local maxima are marked with dots and
 its global optimum with a star; a dashed vertical line marks the
 \\pounds85{,}000 threshold.  The value-added factor ``(1 - delta)`` simply scales
@@ -66,7 +66,7 @@ Y_MIN, Y_MAX, Y_STEP = 30_000.0, 180_000.0, 25.0
 
 SCHEDULES = (
     ("hard notch", schedule_notch),
-    ("graduated taper", schedule_taper),
+    ("linear taper", schedule_taper),
 )
 
 

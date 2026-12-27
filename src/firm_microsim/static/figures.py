@@ -43,6 +43,18 @@ def _current_threshold_marker(ax) -> None:
             fontsize=TICK_SIZE, color="#444444", ha="left", va="top")
 
 
+def _cut_side_label(ax, y: float) -> None:
+    """The cut rows count every never-registered firm as liable: the upper end."""
+    ax.text(70, y, "Cuts: upper end of range", fontsize=TICK_SIZE,
+            color="#444444", ha="left", va="top")
+
+
+def _gbp_m(value: float) -> str:
+    """Signed £m label with the minus sign before the pound sign."""
+    n = int(round(value))
+    return f"{'−' if n < 0 else ''}£{abs(n)}m"
+
+
 def plot_revenue_impact(model: StaticVATModel, year: str = "2025-26") -> None:
     """Static revenue change (£m) vs registration threshold (£k)."""
     print(f"Generating revenue_impact_{year.replace('-', '_')}.png...")
@@ -56,6 +68,7 @@ def plot_revenue_impact(model: StaticVATModel, year: str = "2025-26") -> None:
     ax.set_ylabel("Revenue (£m)", fontsize=LABEL_SIZE)
     _style_ax(ax)
     _current_threshold_marker(ax)
+    _cut_side_label(ax, 0.06 * ax.get_ylim()[0])
     _save(fig, f"revenue_impact_{year.replace('-', '_')}.png")
 
 
@@ -72,6 +85,7 @@ def plot_firms_impact(model: StaticVATModel, year: str = "2025-26") -> None:
     ax.set_ylabel("Change in number of firms (thousands)", fontsize=LABEL_SIZE)
     _style_ax(ax)
     _current_threshold_marker(ax)
+    _cut_side_label(ax, 0.06 * ax.get_ylim()[0])
     _save(fig, f"firms_impact_{year.replace('-', '_')}.png")
 
 
@@ -81,9 +95,9 @@ def plot_hmrc_comparison(model: StaticVATModel) -> None:
     df = model.anchor_reform()
     ret = model.anchor_reform(retention=0.43)
     x = np.arange(len(df))
-    w = 0.27
+    w = 0.31
 
-    fig, ax = plt.subplots(figsize=(10, 6))
+    fig, ax = plt.subplots(figsize=(12, 6.5))
     b1 = ax.bar(x - w, df["hmrc_impact_m"], w, label="HMRC", color=HMRC_COLOR, zorder=3)
     b2 = ax.bar(x, df["policyengine_impact_m"], w, label="Model: full deregistration",
                 color=PRIMARY, zorder=3)
@@ -100,8 +114,8 @@ def plot_hmrc_comparison(model: StaticVATModel) -> None:
         for bar in bars:
             h = bar.get_height()
             ax.text(bar.get_x() + bar.get_width() / 2, h + (5 if h > 0 else -5),
-                    f"£{int(round(h))}m", ha="center",
-                    va="bottom" if h > 0 else "top", fontsize=TICK_SIZE - 2)
+                    _gbp_m(h), ha="center",
+                    va="bottom" if h > 0 else "top", fontsize=10)
 
     ax.set_xticks(x)
     ax.set_xticklabels(df["year"])
