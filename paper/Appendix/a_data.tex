@@ -24,7 +24,13 @@ use registered rows and ONS dimensions use frame rows. Source:
  & \multicolumn{2}{c}{2023--24} & \multicolumn{2}{c}{2024--25} \\
 Dimension & Before & After & Before & After \\
 \midrule
-@@CALROWS@@
+@@caltable_hmrc_bands@@
+@@caltable_ons_pop@@
+@@caltable_employment@@
+@@caltable_sector@@
+@@caltable_liab@@
+\midrule
+@@caltable_overall@@
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -34,7 +40,36 @@ The test suite checks that turnover stays inside its source band, that employmen
 sectors and that the voluntary registration total is met.
 
 %%REVISION-TABLE-START
-@@REVISIONTABLE@@
+\paragraph{Provisional and revised 2023--24 targets.} The 2023--24 population is calibrated to the figures HMRC
+first published in November 2024 and labelled provisional. The release of December 2025 revised them. Table~\ref{tab:revision} shows both. The
+counts of known turnover move by about 1\% or less. The larger change is 141{,}300 traders of unknown turnover, which the
+provisional release did not show. No result in this paper was rerun on the revised figures. The revised tables are in
+the repository, and one setting in the configuration switches to them.
+
+\begin{table}[htbp]
+\centering
+\caption{HMRC targets for 2023--24, provisional release (November 2024) and December 2025 release. Net liability
+is in \pounds m and is not published for traders of unknown turnover. Sources: HMRC VAT annual statistics, the two
+releases.}
+\label{tab:revision}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Traders} & \multicolumn{2}{c}{Net liability} \\
+Turnover band & Provisional & Revised & Provisional & Revised \\
+\midrule
+@@revision_0@@
+@@revision_1@@
+@@revision_2@@
+@@revision_3@@
+@@revision_4@@
+@@revision_5@@
+@@revision_6@@
+@@revision_7@@
+@@revision_8@@
+\bottomrule
+\end{tabular}
+\end{table}
 %%REVISION-TABLE-END
 
 \paragraph{Registered traders below the threshold.} HMRC's Table~5a2 counts registered traders in \pounds10{,}000
@@ -48,14 +83,22 @@ targets.
 \centering
 \caption{Registered traders by turnover band below the \pounds90{,}000 threshold, 2024--25. Sources:
 HMRC VAT annual statistics, Table~5a2 (December 2025 release), and
-\texttt{@@FINEFILE@@}.}
+\path{results/below_threshold_fine_bands.txt}.}
 \label{tab:fine_bands}
 \small
 \begin{tabular}{lrrr}
 \toprule
 Turnover band & HMRC & Model & Model / HMRC \\
 \midrule
-@@FINEROWS@@
+@@fine_10000@@
+@@fine_20000@@
+@@fine_30000@@
+@@fine_40000@@
+@@fine_50000@@
+@@fine_60000@@
+@@fine_70000@@
+@@fine_80000@@
+@@fine_90000@@
 \bottomrule
 \end{tabular}
 \end{table}

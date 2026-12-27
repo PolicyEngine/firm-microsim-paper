@@ -35,6 +35,10 @@ def tree(tmp_path: Path) -> Path:
     for sub in ("results", "paper"):
         shutil.copytree(REPO / sub, tmp_path / sub,
                         ignore=shutil.ignore_patterns("*.png", "*.pdf", "site", "out"))
+    for f in (REPO / "data" / "processed").glob("20*/hmrc_*.csv"):
+        dest = tmp_path / f.relative_to(REPO)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(f, dest)
     shutil.copy(REPO / "README.md", tmp_path / "README.md")
     return tmp_path
 
