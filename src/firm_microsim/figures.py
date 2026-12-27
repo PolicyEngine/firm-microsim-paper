@@ -130,7 +130,7 @@ def plot_vat_firms_by_turnover_band(vintage: str) -> None:
 
 
 def plot_turnover_distribution(vintage: str) -> None:
-    """Full-range weighted synthetic turnover distribution (£1k bins).
+    """Weighted synthetic turnover distribution of frame firms (£1k bins).
 
     Marks the VAT registration threshold and the £150k HMRC turnover-band
     edge (a calibration-target boundary, not a feature of the firm
@@ -145,7 +145,9 @@ def plot_turnover_distribution(vintage: str) -> None:
     if not path.exists():
         print(f"  [skip] synthetic data not found: {path}")
         return
-    df = pd.read_csv(path, usecols=["annual_turnover_k", "weight"])
+    df = pd.read_csv(path, usecols=["annual_turnover_k", "weight", "in_frame"])
+    # Traders with zero or negative turnover are appended outside the ONS frame.
+    df = df[df["in_frame"].astype(bool)]
 
     # Whole-pound-thousand edges, so that no bin straddles the threshold.
     edges = np.arange(0.0, 301.0, 1.0)
