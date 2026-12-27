@@ -2,7 +2,8 @@ STATIC RESULTS DUMP
 ==========================================================================
 
 Anchor reform (85k -> 90k, 2023-24 vintage = HMRC's pre-reform basis)
-model vs HMRC published costing (Spring Budget 2024), by fiscal year;
+model (liability-year totals) vs HMRC published costing (Spring Budget 2024,
+National Accounts basis), by fiscal year; the paper does not convert between them;
 baseline column = counterfactual threshold path (85/85/87/89/92k).
 --------------------------------------------------------------------------
    year  hmrc_impact_m  policyengine_impact_m
@@ -21,8 +22,8 @@ baseline threshold but not under GBP90k, by data-year status):
   2028-29: released 0 firms; voluntary-at-data-year 0.0m, mandatory-at-data-year 0.0m, not-registered-at-data-year 0.0m
 
 Deregistration-threshold sensitivity: the headline releases registered
-firms only below the GBP88k deregistration threshold ([85k, 88k) in the
-raise years). Releasing the whole [baseline, 90k) band instead (gap = 0):
+firms only up to the GBP88k deregistration threshold ((85k, 88k] in the
+raise years). Releasing the whole (baseline, 90k] band instead (gap = 0):
   2024-25: whole-band release -346.3m
   2025-26: whole-band release -382.4m
   2026-27: whole-band release -217.7m
@@ -41,13 +42,22 @@ retained, the impact scales accordingly:
 
 Fixed-preference sensitivity: baseline voluntary registrants keep their
 registration wherever the threshold moves (treats the frame's ~89% below-
-threshold registered share as revealed preference; frame-selection bias
-makes this a lower bound on the revenue loss):
+threshold registered share as revealed preference; part of that share
+arises because VAT registration is itself a route into the frame):
   2024-25: fixed-preference -42.6m
   2025-26: fixed-preference -37.5m
   2026-27: fixed-preference -23.6m
   2027-28: fixed-preference -6.9m
   2028-29: fixed-preference +13.5m
+
+Not-registered firms (anchor, both ends): the headline treats every frame
+firm not registered at the data year as liable once above a threshold. If
+none of them ever becomes liable, the impact is:
+  2024-25: certain-liability -249.9m, never-liable -225.6m
+  2025-26: certain-liability -234.4m, never-liable -196.8m
+  2026-27: certain-liability -200.1m, never-liable -176.5m
+  2027-28: certain-liability -65.2m, never-liable -58.2m
+  2028-29: certain-liability +122.9m, never-liable +109.4m
 
 Threshold sweep (2024-25 vintage, GBP 90k baseline, 2025-26 fiscal year)
 method: direct mechanical reclassification of in-scope VAT firms; voluntary
@@ -67,12 +77,27 @@ it released unless gap-protected; turnover and liability aged together
        115.0      -1014.211759     -141.037416
        120.0      -1190.137379     -161.691908
 
+Sweep rows at both ends of the not-registered assumption (GBPm, 000s firms):
+  GBP 70k: never-liable +0.0m (+0.0k firms), certain-liability +186.8m (+29.4k firms)
+  GBP 75k: never-liable +0.0m (+0.0k firms), certain-liability +143.6m (+21.9k firms)
+  GBP 80k: never-liable +0.0m (+0.0k firms), certain-liability +97.7m (+14.4k firms)
+  GBP 85k: never-liable +0.0m (+0.0k firms), certain-liability +50.4m (+7.2k firms)
+  GBP 90k: never-liable +0.0m (+0.0k firms), certain-liability +0.0m (+0.0k firms)
+  GBP 95k: never-liable -171.6m (-24.7k firms), certain-liability -190.9m (-27.4k firms)
+  GBP 100k: never-liable -425.9m (-63.3k firms), certain-liability -445.1m (-65.9k firms)
+  GBP 105k: never-liable -668.4m (-97.3k firms), certain-liability -687.7m (-99.9k firms)
+  GBP 110k: never-liable -828.6m (-118.3k firms), certain-liability -847.9m (-120.9k firms)
+  GBP 115k: never-liable -995.0m (-138.4k firms), certain-liability -1,014.2m (-141.0k firms)
+  GBP 120k: never-liable -1,170.9m (-159.0k firms), certain-liability -1,190.1m (-161.7k firms)
+  Rows below GBP 90k: within the frame the certain-liability figure is an
+  upper bound; businesses outside the frame are not costed.
+
 Total VAT revenue at GBP 90k, 2025-26: 185.2bn
 Total VAT revenue at GBP 90k, 2026-27: 190.0bn
 
 Bases and calibration-target comparison
 --------------------------------------------------------------------------
-  2023-24: in-scope base (>= threshold, unaged) = 175.1bn; model-implied voluntary below-threshold remittance = 2.5bn (not calibrated)
-  2024-25: in-scope base (>= threshold, unaged) = 181.5bn; model-implied voluntary below-threshold remittance = 2.6bn (not calibrated)
+  2023-24: in-scope base (> threshold, unaged) = 175.1bn; model-implied voluntary below-threshold remittance = 2.5bn (not calibrated)
+  2024-25: in-scope base (> threshold, unaged) = 181.5bn; model-implied voluntary below-threshold remittance = 2.6bn (not calibrated)
 
 Sweep thresholds: [70000, 75000, 80000, 85000, 90000, 95000, 100000, 105000, 110000, 115000, 120000]

@@ -8,3 +8,8 @@ seed 7               8,906    0.17     743.4    1407.9     173.8
 seed 99              8,851    0.17     744.6    1408.5     175.0
 
 half-range across seeds: E ±401 | b_llat ±0.10 | raise ±£1.1m | taper ±£1.1m | base ±£0.63bn
+
+Not rerun on this commit: values from the #64 builds on HMRC's provisional
+2023-24 release. The taper column uses the earlier base (20% of receipts, band
+to £141,667); on the statutory base the seed-42 population gives £1,106.4m.
+The other columns do not depend on that change.
