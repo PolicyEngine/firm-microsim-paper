@@ -8,18 +8,22 @@ net. The flag $q_i$ marks firms registered in the data year, and $r_i$ marks tho
 turnover at or below the data-year threshold $T_0$ (voluntary registrants).
 
 \paragraph{The registration rule.} A firm must register when its turnover \emph{exceeds} the threshold
-$T$. A registered firm stays registered while its turnover exceeds the deregistration
-threshold $T-g$, where $g=\pounds2{,}000$ \citep[Schedule~1, paragraphs~1 and~4]{vata1994}. Revenue is
+$T$. A firm that has become liable stays registered while its turnover exceeds the deregistration
+threshold $T-g$, where $g=\pounds2{,}000$ \citep[Schedule~1, paragraphs~1 and~4]{vata1994}. I apply that test to every firm
+registered in the data year. Revenue is
 \[
   R(T) \;=\; \sum_i w_i\, v_i\, s_i \,
   \mathbf{1}\bigl\{\, z_i > T \;\lor\; (q_i \land z_i > T-g)
   \;\lor\; (r_i \land z_i \le T_0) \,\bigr\},
 \]
 which gives the data-year registered set at $T=T_0$. Out-of-scope firms never pay. The
-costings rest on five conventions.
+costings rest on six conventions.
 \begin{enumerate}
 \item A firm that may deregister does so. Deregistration is the trader's choice, so this
-is a convention. The anchor comparison below shows two alternatives.
+is a convention. Table~\ref{tab:anchor} shows alternatives.
+\item The deregistration threshold holds every firm registered in the data year. The Act holds only firms that have become
+liable to register. A voluntary registrant that never passed the threshold may cancel on request, whatever its turnover below
+the threshold \citep[Schedule~1, paragraph~13(1)]{vata1994}. Table~\ref{tab:anchor} gives the figures under the Act's test as well.
 \item Voluntary registrants stay registered while their turnover is at or below $T_0$. One whose turnover grows
 past $T_0$ is treated like any other registered firm.
 \item An unregistered frame firm below the threshold becomes liable once a
@@ -31,12 +35,16 @@ year while thresholds stay fixed. The factors are my assumptions: 1.031, 1.052, 
 for 2024--25 to 2028--29, relative to 2023--24.
 \item A released firm is tested on its VAT-exclusive turnover, which stays at $z_i$ after it leaves. This
 means that the firm lowers its prices by the VAT it no longer charges. If customer prices stayed the
-same, its turnover would be 20\% higher once it left, because nothing in the price would be VAT.
+same, its turnover would be 20\% higher once it left, because nothing in the price would be VAT. In the same way, a firm that
+a lower threshold brings in adds 20\% to its prices. If its customer prices stayed the same, its output VAT would be one sixth
+of its receipts, and the upper figure for a cut to \pounds70{,}000 in Table~\ref{tab:static_revenue} would be \pounds78m lower.
 \end{enumerate}
 
 The last convention matters. Under a \pounds100{,}000 threshold, every registered firm with turnover above
 \pounds85{,}000 has customer receipts above \pounds102{,}000. At unchanged customer prices none of them could leave VAT
-without cutting sales. The same holds for the April 2024 increase. The static costings are therefore
+without cutting sales. The firms that could leave are those with turnover between \pounds70{,}833 and \pounds83{,}333: 114{,}500
+registered firms with \pounds704m of liability, against 117{,}800 firms and \pounds742m in the static costing. No firm is in both
+groups (\texttt{results/release\_convention.txt}). The same point holds for the April 2024 increase. The static costings are therefore
 totals of the liability in a turnover band, which is also how HMRC's note describes its method.
 They do not follow from the fixed-price model of Section~\ref{sec:model}, and I do not cost the
 difference.
@@ -70,8 +78,8 @@ bases: the model gives liability for the year, and I do not convert between the 
 \begin{table}[htbp]
 \centering
 \caption{Raising the threshold from \pounds85{,}000 to \pounds90{,}000: published costing and model
-conventions (\pounds m). Source: Spring Budget 2024 policy costings and
-\texttt{results/static\_sweep.txt}.}
+conventions (\pounds m). Sources: Spring Budget 2024 policy costings; \texttt{results/static\_sweep.txt}; last row,
+\texttt{results/engine\_crosscheck.txt}.}
 \label{tab:anchor}
 \small
 \begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
@@ -85,13 +93,15 @@ Unregistered firms never become liable & $-226$ & $-197$ & $-176$ & $-58$ & $+10
 43\% of released liability retained & $-142$ & $-134$ & $-114$ & $-37$ & $+123$ \\
 No deregistration threshold & $-346$ & $-382$ & $-218$ & $-65$ & $+130$ \\
 Voluntary registrants all stay & $-43$ & $-38$ & $-24$ & $-7$ & $+14$ \\
+The Act's test for who may leave & $-250$ & $-371$ & $-218$ & $-65$ & $+103$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 The model's 2025--26 figure is $-\pounds234$m when every released firm deregisters and $-\pounds134$m with 43\%
-of released liability retained. HMRC's is $-\pounds185$m. I chose the conventions, so this is a
-consistency check on scale and sign, not a validation. The 43\% is a share of \emph{firms} among
+of released liability retained. HMRC's is $-\pounds185$m. The other
+conventions give between $-\pounds38$m and $-\pounds382$m. I chose the conventions, so this is a
+consistency check, not a validation. The 43\% is a share of \emph{firms} among
 companies below the threshold in \citet{liuetal2021}'s sample. I apply it to
 \emph{liability}, and to firms just released, which is a different quantity.
 
@@ -100,10 +110,11 @@ so the firms between \pounds85{,}000 and \pounds88{,}000 were mostly below \poun
 year. Of the liability released in 2025--26, 84\% belongs to firms that were already registered voluntarily, and the rest to
 firms not registered in the data year. If the second group never becomes liable, the 2025--26
 figure falls to $-\pounds197$m. If every voluntary registrant stays
-registered, only $-\pounds38$m is left. The model releases about 36{,}000 firms in 2024--25,
+registered, only $-\pounds38$m is left. The last row applies the Act's test and still assumes that every firm free to leave does. In
+2025--26 the firms between \pounds88{,}000 and \pounds90{,}000 are then mostly free to go, and the figure is $-\pounds371$m. The model releases about 36{,}000 firms in 2024--25,
 against HMRC's 28{,}000.
 The model also has too many registered firms just below the threshold in the one year
-HMRC lets me check (Table~\ref{tab:fine_bands}), which points to a released group that is too
+HMRC lets me check (Table~\ref{tab:fine_bands}). If the same holds in 2023--24, the released group is too
 large.
 
 \begin{figure}[htbp]
@@ -127,10 +138,15 @@ costs \pounds1.19bn, or 0.64\% of the base.
 A cut raises between nothing and the figure shown. At \pounds70{,}000 the range is \pounds0 to
 \pounds187m. All of the revenue from a cut comes from unregistered frame firms, because
 voluntary registrants already pay. The upper end assumes that all of these firms are liable. The
-lower end assumes that none are. Within the frame, the figure shown is therefore an upper limit. Businesses outside
-the frame are not costed at all, and a lower threshold would reach
-some of them. The sign of the net error is unknown.
-The same firms matter less for the increases. If none of them is liable, each increase in the table costs
+lower end assumes that none are. The figure shown is not a bound on the true yield. Liability below
+the threshold is not calibrated, businesses outside the frame are not costed, and a lower threshold would reach some of
+them.
+
+
+The cut to \pounds85{,}000 is not the April 2024 increase in reverse. The 2024--25 population counts registered firms below
+\pounds90{,}000 as voluntary, and they pay at both thresholds. In Table~\ref{tab:anchor} most of the released liability belongs to
+firms of that kind, which leave. Unregistered firms
+matter less for the increases. If none of them is liable, each increase in the table costs
 about \pounds19m less.
 
 The rows within \pounds5{,}000 of the threshold also depend on the uniform fill of turnover
@@ -183,7 +199,8 @@ unregistered frame firm is liable; the lower end is zero.}
 This section compares five reforms on one baseline: the \pounds85{,}000 threshold in 2023--24, with a base
 of \pounds175.1bn. The base differs from the \pounds185.2bn above, which is for 2025--26 at a
 \pounds90{,}000 threshold. The reforms are static, apply to in-scope firms at
-their data-year turnover, and leave out the deregistration threshold. Table~\ref{tab:schedule_costs}
+their data-year turnover, and leave out the deregistration threshold. (With the present gap of \pounds2{,}000, the increase to
+\pounds100{,}000 costs \pounds640m.) Table~\ref{tab:schedule_costs}
 gives the results. I found no official costing of a \pounds100{,}000 threshold, a taper or a relief band to
 compare them with.
 
@@ -192,8 +209,7 @@ firms with turnover between \pounds85{,}000 and \pounds100{,}000 and costs
 \pounds742m. The calibration fixes the total liability of the \pounds85{,}000--\pounds150{,}000 band. How that total is spread within the band
 is a modelling outcome. A smooth profile fitted above the threshold gives
 \pounds616m and 96{,}500 firms, 17\% less. The \pounds742m
-follows from the concentration of firms just above the threshold that the OBR targets
-create.
+reflects the high density up to \pounds100{,}000, where an ONS turnover band ends.
 
 \paragraph{Relief bands.} In a relief band, firms with turnover above \pounds85{,}000 and up to \pounds105{,}000 remit a
 fraction $\phi=r/\tau$ of the net VAT they would otherwise owe. I cost $\phi=0.5$ and $\phi=0.75$
@@ -212,7 +228,7 @@ top from the marginal rate. I cost two designs on the same band,
 \pounds85{,}000 to \pounds127{,}500. In the \emph{linear} taper the marginal rate rises from 0\% to 100\% of receipts across
 the band. In the \emph{constant} taper it is 50\% throughout. They cost \pounds1{,}106m and
 \pounds784m, and about 224{,}300 in-scope firms are in the band. The linear taper
-gives more relief low in the band and has a higher marginal rate at the top. The
+gives more relief throughout the band and has a higher marginal rate in its upper half. The
 constant taper costs 29\% less. The costings read the band on reported turnover, as they do for every
 reform here.
 

@@ -45,8 +45,8 @@ check-pdf:
 #     data/processed/obr_vat_bunching.csv (scripts/plot_obr_bunching.py;
 #     figures-sync prints "no results/obr_vat_bunching_85k.png" for it);
 #   - the Microcosm/Ledger comparison (firm-microsim-microcosm-ledger);
-#   - the rules-engine cross-check (`make crosscheck`, needs a local
-#     policyengine-uk checkout: PE_UK=/path/to/policyengine-uk).
+#   - the rules-engine cross-check (`make crosscheck`, needs local
+#     policyengine-uk and policyengine-core checkouts: PE_UK=... PE_CORE=...).
 # The Paper workflow in CI also renders the PDF; see paper/README.md.
 # ---------------------------------------------------------------------------
 etl:
@@ -72,6 +72,7 @@ artifacts:
 	$(RUN) python analysis/recovery_bunching.py
 	$(RUN) firm-microsim-placebo
 	$(RUN) python -m firm_microsim.analysis.below_threshold_bands
+	$(RUN) python -m firm_microsim.analysis.release_convention
 	$(MAKE) figures-sync
 
 results: artifacts
@@ -89,8 +90,10 @@ reproduce-heavy: reproduce
 rebase: reproduce-heavy
 
 crosscheck:
-	@test -n "$(PE_UK)" || { echo "set PE_UK=/path/to/policyengine-uk"; exit 1; }
-	$(RUN) python scripts/engine_crosscheck.py --pe-uk-path "$(PE_UK)"
+	@test -n "$(PE_UK)" -a -n "$(PE_CORE)" || { \
+	  echo "set PE_UK and PE_CORE to checkouts at the commits named in scripts/engine_crosscheck.py"; exit 1; }
+	"$(PE_UK)/.venv/bin/python" scripts/engine_crosscheck.py \
+	  --pe-uk-path "$(PE_UK)" --core-path "$(PE_CORE)"
 
 figures-sync:
 	@for f in paper/figures/*.png; do \

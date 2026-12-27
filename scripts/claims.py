@@ -473,6 +473,43 @@ def _region(c: Manifest) -> None:
           f"by {x['wp']:.1f}\\% for the 15\\% band and {y['wp']:.1f}\\% for the 10\\% band", tex)
 
 
+def _conventions(c: Manifest) -> None:
+    """Static results under other conventions: the release groups and the
+    figures that only the rules-engine cross-check computes."""
+    tex = "Sections/static.tex"
+    art = "release_convention.txt"
+    rel = _read(art)
+    row = {}
+    for key, lab in (("static", "Static costings"), ("fixed", "Fixed customer prices"), ("both", "In both groups")):
+        m = _one(re.escape(lab) + r".*?\s([\d,]+)\s+([\d,.]+)$", rel)
+        row[key] = _num(m.group(1)), _num(m.group(2))
+    if row["both"] != (0.0, 0.0):
+        raise ValueError("a firm is in both release groups; the text says that none is")
+    c.add("release_fixed", art, "Fixed customer prices", list(row["fixed"]),
+          f"{_tex_int(round(row['fixed'][0], -2))}\nregistered firms with \\pounds{row['fixed'][1]:.0f}m of liability", tex)
+    c.add("release_static", art, "Static costings", list(row["static"]),
+          f"against {_tex_int(round(row['static'][0], -2))} firms and \\pounds{row['static'][1]:.0f}m", tex)
+
+    art = "engine_crosscheck.txt"
+    eng = _read(art)
+    if "FAIL" in eng:
+        raise ValueError("the committed rules-engine cross-check has a failed check")
+    act = [float(x) for x in re.findall(r"^  20\d\d-\d\d(?:\s+-?[\d.]+){4}\s+(-?[\d.]+)$", eng, re.M)]
+    if len(act) != 5:
+        raise ValueError(f"statutory status: expected five years, found {len(act)}")
+    lab = "The Act's test for who may leave"
+    c.add("anchor_act", art, "column 'statutory status'", act,
+          f"{lab} & " + " & ".join(_signed(round(v)) for v in act) + r" \\", tex)
+    c.add("anchor_act_2526", art, "column 'statutory status', 2025-26", act[1],
+          f"the figure is {_signed_pounds(act[1])}", tex)
+    m = _one(r"^  deregistration at GBP98,000\s+-([\d.]+)", eng)
+    c.add("raise_with_gap", art, m.re.pattern, m.group(1),
+          f"costs \\pounds{float(m.group(1)):.0f}m.)", tex)
+    m = _one(r"Effect of that on the cut rows, not included above: 70k -([\d.]+)", eng)
+    c.add("cut_70k_value", art, m.re.pattern, m.group(1),
+          f"would be \\pounds{float(m.group(1)):.0f}m lower", tex, allow_short=True)
+
+
 def _seeds(c: Manifest) -> None:
     art, tex = "seed_sensitivity.txt", "Appendix/a_inference.tex"
     m = _one(r"half-range across seeds: E ±(\d+) \| b_llat ±([\d.]+) \| raise ±£([\d.]+)m .*?\| base ±£([\d.]+)bn",
@@ -487,7 +524,7 @@ def _seeds(c: Manifest) -> None:
 
 def build_claims() -> list[dict]:
     c = Manifest()
-    for part in (_calibration, _official, _static, _menu, _dynamic, _bunching, _region, _seeds):
+    for part in (_calibration, _official, _static, _menu, _dynamic, _bunching, _region, _conventions, _seeds):
         part(c)
     return list(c)
 

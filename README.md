@@ -148,7 +148,7 @@ on a recent laptop with free memory. It does not regenerate these:
   [Microcosm/Ledger migration check](#microcosmledger-migration-check));
 - `results/seed_sensitivity.txt` (three full builds) and the placebo runs that
   rebuild a population, which `make reproduce-heavy` adds;
-- the rules-engine cross-check (`make crosscheck PE_UK=/path/to/policyengine-uk`).
+- the rules-engine cross-check (`make crosscheck PE_UK=... PE_CORE=...`, two pinned checkouts).
 
 `results/claims.json` marks each number that was carried forward from an earlier
 build and was not rerun.
@@ -199,7 +199,12 @@ gave £21,250 and £141,667.
 
 ## Rules-engine cross-check
 
-@@README_ENGINE@@
+`make crosscheck` recomputes the static VAT accounting with the firm VAT rules of
+[policyengine-uk](https://github.com/PolicyEngine/policyengine-uk), a separate
+encoding of the VAT Act 1994, for the synthetic firms with turnover of £50,000 to
+£150,000. It writes `results/engine_crosscheck.txt`. Those rules are an unmerged
+draft, read at a pinned commit, so the check is not part of `make reproduce`. It
+tests rule logic only. Both sides use the same synthetic firms and weights.
 
 ## Citation and licensing
 

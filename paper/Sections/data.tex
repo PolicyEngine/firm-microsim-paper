@@ -18,11 +18,10 @@ edition refers to 2022--23 and the 2025 edition to 2023--24, so the frame of the
 predates the \pounds90{,}000 threshold. The VAT counts and liabilities come from HMRC's VAT annual
 statistics.
 The 2023--24 population uses the figures HMRC first published
-in November 2024 and labelled provisional: 2.18 million traders. The December 2025
-release revises 2023--24 to 2.32 million, including 141{,}300 traders of unknown turnover, and the
-revised bands of known turnover differ by about 1\%. The results below were not rerun on the revised
-figures; Appendix~\ref{app:data} sets the two sets of targets side by side.
-HMRC published a further release in December 2026, which this paper does not use.
+in November 2024 and labelled provisional: 2.18 million traders. HMRC revised the year in December 2025. The revised release has 2{,}319{,}000 traders, including
+141{,}300 of unknown turnover, and net VAT of \pounds172{,}200m. Its counts in the bands of known turnover differ by about 1\% or less. The results below were not rerun on the revised
+figures. Appendix~\ref{app:data} sets the two sets of targets side by side.
+
 
 \paragraph{Two universes.} Each calibration target describes one of two overlapping
 populations (Table~\ref{tab:universes}). The \emph{frame} is the ONS register of enterprises with a
@@ -80,9 +79,10 @@ sector shifts, limited to $[0.1, 0.95]$, with a mean of about 0.6. It is an assu
 found no official source that gives it by turnover band. HMRC's Table~9 allows one comparison of
 totals. Input tax was \pounds737.3bn and output tax \pounds909.5bn in 2023--24, a ratio of
 0.81 \citep{hmrc_vatstats2025}. The registered firms in the model have a weighted ratio of
-0.59. Part of the gap is the open top band. It stops at \pounds50 million, so the model carries about
-\pounds2.2 trillion of registered turnover, far less than HMRC's output tax implies, and its liabilities are fitted to
-band totals through the weights. HMRC's output tax also includes import VAT accounted for through postponed
+0.59. Input shares in the
+model do not depend on size, so real shares may be higher in general or higher in large firms. The model's turnover also
+stops at \pounds50 million. It carries about \pounds2.2 trillion of registered turnover, far less than HMRC's output tax
+implies, and its liabilities are fitted to band totals through the weights. HMRC's output tax also includes import VAT accounted for through postponed
 accounting.
 
 The formula is wrong for several groups. Firms with zero-rated, reduced-rated or exempt
@@ -161,8 +161,8 @@ Results for narrow bands can depend on a few heavily weighted rows.
 HMRC also publishes registered traders in \pounds10{,}000 bands below the threshold for 2024--25
 (Table~5a2). The model does not use them, and it does not reproduce them. In the two bands
 just below the threshold it has about 59\% more registered traders than HMRC, and in the
-lowest band fewer than half (Table~\ref{tab:fine_bands}). The uniform fill causes this. The 2023--24 population uses the same fill, which matters for the
-anchor comparison in Section~\ref{sec:static}, where firms just below \pounds85{,}000 grow
+lowest band fewer than half (Table~\ref{tab:fine_bands}). The uniform fill causes this. The 2023--24 population uses the same fill, which matters for
+the comparison with HMRC's costing in Section~\ref{sec:static}, where firms just below \pounds85{,}000 grow
 across the threshold.
 
 \paragraph{The threshold in the data.} Figure~\ref{fig:turnover_dist} shows the 2023--24
@@ -177,20 +177,12 @@ targeted. No synthetic firm chooses it.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.74\textwidth]{figures/turnover_distribution_85k.png}
-\caption{Synthetic firm turnover distribution (weighted firm counts,
-\pounds1{,}000 bins), 2023--24. The near-threshold profile---rising into the
-\pounds85{,}000 threshold and stepping down across it---is calibrated to the
-OBR's published \pounds1{,}000-band counts and does not show behaviour
-(Section~\ref{sec:bunching}). Levels reflect the ONS
-VAT/PAYE-registered frame: unregistered businesses---most of the
-below-threshold mass, and most of the cross-threshold cliff, in all-business
-administrative charts---are outside it, so level comparisons to such charts
-are not like-for-like. The steps at \pounds90{,}000 (about $10{,}200$ firms
-per \pounds1{,}000 in the last OBR-pinned bin against about $14{,}400$ in the
-first unpinned bin, where the density reverts to the frame's coarse-band
-level) and \pounds150{,}000 are calibration-target boundaries---the top of the
-OBR fine-band window and an HMRC band edge respectively---not features of the
-underlying firm distribution. The
-\pounds90{,}000 boundary lies inside the fit range of the bunching estimator.}
+\caption{Synthetic firm turnover, 2023--24: weighted firm counts in \pounds1{,}000 bins. The rise towards
+\pounds85{,}000 and the step down across it are calibrated to the shape of the OBR's \pounds1{,}000 bands and do not show
+behaviour (Section~\ref{sec:bunching}). The levels are those of the ONS frame, so they cannot be compared with
+charts of all businesses. The other steps are also edges of the published bands: \pounds90{,}000, where the
+OBR bands end and the count goes from about $10{,}200$ to $14{,}400$ firms per \pounds1{,}000; \pounds50{,}000,
+\pounds100{,}000 and \pounds250{,}000 (ONS); and \pounds150{,}000 (HMRC). The \pounds90{,}000 step lies inside the fit range of the
+bunching estimator.}
 \label{fig:turnover_dist}
 \end{figure}
