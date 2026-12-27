@@ -1,9 +1,17 @@
-"""Calibration-accuracy validation against ONS + HMRC targets.
+"""Calibration fit against ONS + HMRC targets.
 
 Compares the weighted synthetic population against its targets on the two
 declared universes (issue #37): HMRC turnover bands, sector counts and
 VAT-liability targets are scored on VAT-registered rows; the ONS total and
 employment bands on ONS-frame rows. Reporting uses the logging framework.
+
+Three of the five calibrated dimensions hold almost by construction (HMRC band
+counts, the ONS total, employment bands): the generator draws one row per ONS
+enterprise and the registered share of each band is set to the HMRC count. A
+high score there does not show fit. ``validate`` can therefore also score the
+population at other weights, in particular the unit weights the optimiser
+starts from, with the registered share per band reset to the HMRC count in the
+same way. The informative dimensions are sector counts and liability by band.
 
 Band edges are driven by the single configurable VAT threshold.
 """
@@ -12,7 +20,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -29,7 +37,7 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class ValidationReport:
-    """Accuracy scores (0-1) for each dimension.
+    """Fit scores (0-1) for each dimension: ``max(0, 1 - relative error)``.
 
     Five dimensions are calibration targets; ``vat_liability_sector`` is an
     *informational diagnostic only* — it is no longer fed to the optimizer
@@ -46,6 +54,8 @@ class ValidationReport:
     vat_liability_below_threshold: float  # informational diagnostic, NOT calibrated
     vat_liability_band: float
     total_population: float
+    # Sector-liability cells HMRC suppressed, left out of the diagnostic.
+    vat_liability_sector_suppressed: int = 0
 
     @property
     def overall(self) -> float:
@@ -75,46 +85,44 @@ def _accuracy(synthetic: float, target: float) -> float:
     return max(0.0, 1.0 - relative_error)
 
 
-def _hmrc_band_name(turnover_k: float, threshold: float) -> str:
-    """Map a turnover value to its HMRC band name."""
-    if turnover_k <= 0:
-        return "Negative_or_Zero"
-    if turnover_k <= threshold:
-        return "£1_to_Threshold"
-    if turnover_k <= 150:
-        return "£Threshold_to_£150k"
-    if turnover_k <= 300:
-        return "£150k_to_£300k"
-    if turnover_k <= 500:
-        return "£300k_to_£500k"
-    if turnover_k <= 1000:
-        return "£500k_to_£1m"
-    if turnover_k <= 10000:
-        return "£1m_to_£10m"
-    return "Greater_than_£10m"
+HMRC_BAND_NAMES = [
+    "Negative_or_Zero", "£1_to_Threshold", "£Threshold_to_£150k",
+    "£150k_to_£300k", "£300k_to_£500k", "£500k_to_£1m", "£1m_to_£10m",
+    "Greater_than_£10m",
+]
+_EMPLOYMENT_EDGES = [4, 9, 19, 49, 99, 249]
 
 
-def _employment_band_name(employment: float) -> str:
-    """Map an employment count to its ONS band name."""
-    if employment <= 4:
-        return "0-4"
-    if employment <= 9:
-        return "5-9"
-    if employment <= 19:
-        return "10-19"
-    if employment <= 49:
-        return "20-49"
-    if employment <= 99:
-        return "50-99"
-    if employment <= 249:
-        return "100-249"
-    return "250+"
+def _band_index(turnover_k: np.ndarray, threshold: float) -> np.ndarray:
+    """Index into ``HMRC_BAND_NAMES``; upper band edges are inclusive."""
+    edges = [0.0, threshold, 150.0, 300.0, 500.0, 1000.0, 10000.0]
+    return np.digitize(turnover_k, edges, right=True)
+
+
+def registered_weights(
+    band_index: np.ndarray,
+    weights: np.ndarray,
+    in_frame: np.ndarray,
+    hmrc_bands: Dict[str, float],
+) -> np.ndarray:
+    """Expected registered weight per row when each band's registered share is
+    the HMRC count over the frame's weighted mass in that band (capped at one),
+    the rule the calibration itself uses. Appended rows are all registered."""
+    share = np.zeros(len(weights))
+    for b in range(1, 8):
+        mask = in_frame & (band_index == b)
+        mass = float(weights[mask].sum())
+        if mass > 0:
+            share[mask] = min(1.0, float(hmrc_bands[HMRC_BAND_NAMES[b]]) / mass)
+    share[~in_frame] = 1.0
+    return weights * share
 
 
 def validate(
     synthetic_df: pd.DataFrame,
     data: LoadedData,
     config: Config,
+    weights: Optional[np.ndarray] = None,
 ) -> ValidationReport:
     """Validate the synthetic population against all official targets.
 
@@ -124,25 +132,41 @@ def validate(
             vat_registered).
         data: Loaded source frames + derived targets.
         config: Run configuration (threshold).
+        weights: Score the population at these row weights instead of its
+            calibrated ones. The stored registration flags were drawn for the
+            calibrated weights, so the registered share of each HMRC band is
+            then reset with :func:`registered_weights`.
 
     Returns:
         A :class:`ValidationReport` with per-dimension and overall accuracy.
     """
+    turnover = synthetic_df["annual_turnover_k"].to_numpy(dtype=float)
     threshold = config.vat_threshold
-    df = synthetic_df.copy()
-    df["hmrc_band"] = df["annual_turnover_k"].apply(lambda t: _hmrc_band_name(t, threshold))
-    df["vat_liability_k"] = STANDARD_VAT_RATE * (df["annual_turnover_k"] - df["annual_input_k"])
-    df["sic_numeric"] = df["sic_code"].astype(int)
-    df["weighted_liability_m"] = df["vat_liability_k"] * df["weight"] / 1000.0
+    band_index = _band_index(turnover, threshold)
     # Two universes (issue #37): HMRC margins are scored on VAT-registered
     # rows; ONS margins on ONS-frame rows (appended negative/zero-turnover
     # traders are outside the frame).
-    if "in_frame" in df.columns:
-        frame = df[df["in_frame"].astype(bool)]
+    if "in_frame" in synthetic_df.columns:
+        in_frame = synthetic_df["in_frame"].to_numpy(dtype=bool)
     else:  # legacy files: appended rows carry exactly zero turnover
-        frame = df[df["annual_turnover_k"] > 0]
-    vat_registered = df[df["vat_registered"].astype(bool)]
-    reg_bands = vat_registered.groupby("hmrc_band")["weight"].sum()
+        in_frame = turnover > 0
+    if weights is None:
+        w = synthetic_df["weight"].to_numpy(dtype=float)
+        w_reg = np.where(synthetic_df["vat_registered"].astype(bool), w, 0.0)
+    else:
+        w = np.asarray(weights, dtype=float)
+        w_reg = registered_weights(band_index, w, in_frame, data.hmrc_bands)
+    value_added_k = turnover - synthetic_df["annual_input_k"].to_numpy(dtype=float)
+    liability_m = STANDARD_VAT_RATE * value_added_k * w_reg / 1000.0
+    sic = synthetic_df["sic_code"].astype(int).to_numpy()
+
+    def band_sums(values: np.ndarray) -> Dict[str, float]:
+        return dict(zip(HMRC_BAND_NAMES, np.bincount(band_index, values, minlength=8)))
+
+    def sector_sums(values: np.ndarray) -> Dict[int, float]:
+        return pd.Series(values).groupby(sic).sum().to_dict()
+
+    reg_bands = band_sums(w_reg)
 
     # --- HMRC turnover-band accuracy: registered traders, all 8 bands.
     hmrc_accs: List[float] = []
@@ -152,7 +176,7 @@ def validate(
     hmrc_accuracy = float(np.mean(hmrc_accs)) if hmrc_accs else 0.0
 
     # --- ONS frame population accuracy.
-    total_weighted = float(frame["weight"].sum())
+    total_weighted = float(w[in_frame].sum())
     ons_accuracy = _accuracy(total_weighted, float(data.ons_total))
 
     # --- Employment-band accuracy.
@@ -165,8 +189,9 @@ def validate(
         else 0.0
         for band in EMPLOYMENT_BANDS
     }
-    frame = frame.assign(employment_band=frame["employment"].apply(_employment_band_name))
-    synth_emp = frame.groupby("employment_band")["weight"].sum()
+    emp_index = np.digitize(
+        synthetic_df["employment"].to_numpy()[in_frame], _EMPLOYMENT_EDGES, right=True)
+    synth_emp = dict(zip(EMPLOYMENT_BANDS, np.bincount(emp_index, w[in_frame], minlength=7)))
     emp_accs = [
         _accuracy(float(synth_emp.get(band, 0.0)), emp_targets[band])
         for band in EMPLOYMENT_BANDS
@@ -177,7 +202,7 @@ def validate(
     sector_rows = data.hmrc_population_sector[
         data.hmrc_population_sector["Trade_Sector"] != "Total"
     ]
-    synth_sector = vat_registered.groupby("sic_numeric")["weight"].sum()
+    synth_sector = sector_sums(w_reg)
     # Same universe as calibration: HMRC 'Unknown'-band traders allocated
     # proportionally so sector totals equal the band total.
     band_total = float(sum(data.hmrc_bands.values()))
@@ -196,7 +221,10 @@ def validate(
     liab_sector_rows = data.hmrc_liability_sector[
         data.hmrc_liability_sector["Trade_Sector"] != "Total"
     ]
-    synth_liab_sector = vat_registered.groupby("sic_numeric")["weighted_liability_m"].sum()
+    # Cells HMRC suppressed are missing in the table: skipped and counted.
+    suppressed = liab_sector_rows.iloc[:, -1].isna()
+    liab_sector_rows = liab_sector_rows[~suppressed]
+    synth_liab_sector = sector_sums(liability_m)
     liab_sector_accs = [
         _accuracy(
             float(synth_liab_sector.get(int(r["Trade_Sector"]), 0.0)),
@@ -209,7 +237,7 @@ def validate(
     )
 
     # --- VAT liability by turnover band (£m), VAT-registered firms only.
-    synth_liab_band = vat_registered.groupby("hmrc_band")["weighted_liability_m"].sum()
+    synth_liab_band = band_sums(liability_m)
     liab_band_accs = [
         _accuracy(
             float(synth_liab_band.get(band, 0.0)),
@@ -241,7 +269,10 @@ def validate(
         vat_liability_below_threshold=below_acc,
         vat_liability_band=vat_liability_band_accuracy,
         total_population=total_weighted,
+        vat_liability_sector_suppressed=int(suppressed.sum()),
     )
+    if weights is not None:
+        return report
 
     logger.info("=== CALIBRATION SUMMARY (threshold £%.0fk) ===", threshold)
     logger.info("HMRC Turnover Bands:     %.1f%%", report.hmrc_bands * 100)
@@ -249,12 +280,12 @@ def validate(
     logger.info("Employment Bands:        %.1f%%", report.employment * 100)
     logger.info("Sector Distribution:     %.1f%%", report.sector * 100)
     logger.info("VAT Liability by Band:   %.1f%%", report.vat_liability_band * 100)
-    logger.info("Overall Accuracy (5 calibrated dims): %.1f%%", report.overall * 100)
+    logger.info("Overall fit (5 calibrated dims): %.1f%%", report.overall * 100)
     logger.info(
         "VAT Liability by Sector: %.1f%%  [informational, NOT calibrated]",
         report.vat_liability_sector * 100,
     )
     logger.info("ONS-frame population:    %s firms (all rows %s)",
-                f"{total_weighted:,.0f}", f"{float(df['weight'].sum()):,.0f}")
+                f"{total_weighted:,.0f}", f"{float(w.sum()):,.0f}")
 
     return report

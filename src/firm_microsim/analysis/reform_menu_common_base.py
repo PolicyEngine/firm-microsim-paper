@@ -8,23 +8,28 @@ Puts the ENTIRE schedule-reform menu on the SAME basis:
     * threshold   : the GBP85,000 notch
     * VAT base    : computed from the repo-generated 2023-24 synthetic data
 
-Four reforms, all anchored at the repo-generated GBP85k baseline:
-    1. Raise threshold to GBP100,000          (LOCATION)   -- recomputed here
-    2. Graduated taper [85k, 141.7k]          (SHAPE)      -- recomputed here
-       (wide-band monotone: marginal rate 0 -> 100% over the band, top =
-        T/(1-2*tau) = GBP141,667, band-confined with no relief above the top)
-    3. Banded reduced rate 10% [85k, 105k]    (RATE)       -- recomputed here
-    4. Banded reduced rate 15% [85k, 105k]    (RATE)       -- recomputed here
+Five reforms, all anchored at the repo-generated GBP85k baseline:
+    1. Raise threshold to GBP100,000          (LOCATION)
+    2. Graduated taper [85k, 127.5k]          (SHAPE)
+       (marginal rate 0 -> 100% over the band, top = T/(1-2*omega) =
+        GBP127,500 with omega = 1/6; no relief above the top)
+    3. Constant 50% marginal taper, same band (SHAPE)
+    4. Reduced-rate band 10% [85k, 105k]      (RATE)
+    5. Reduced-rate band 15% [85k, 105k]      (RATE)
+
+Reforms 2-5 are reliefs on net VAT remitted: a firm in the band remits a
+fraction of the net VAT it would otherwise owe (0.5 and 0.75 for the 10% and
+15% bands). Invoice rates and input credits are unchanged.
 
 Two costings of the relocation are reported:
     (A) DIRECT band-sum: revenue lost = sum of weighted liabilities of firms
-        with turnover in [85k, 100k). This is the clean object here, because the
+        with turnover in (85k, 100k]. This is the clean object here, because the
         released band sits ABOVE the GBP85k registration threshold, so the band
         is cleanly populated with already-registered firms (the same reasoning
         as StaticVATModel.anchor_reform: no de-bunching needed above 85k).
     (B) SMOOTH counterfactual: the static-sweep method
         (StaticVATModel._counterfactual_bins) fits the clean above-threshold
-        per-GBP1k profile and integrates it over [85k, 100k). Reported for
+        per-GBP1k profile and integrates it over (85k, 100k]. Reported for
         comparability with the GBP90k sweep table; it differs trivially from (A)
         because the band is already clean above 85k.
 
@@ -59,8 +64,8 @@ BAND_TOP = 105000.0       # taper / reduced-rate band top
 
 TABLE_LABELS = {
     "raise100k": "Raise threshold to GBP100,000",
-    "taper": "Graduated taper [85k,141.7k]",
-    "taper_flat50": "Flat 50% marginal taper [85k,141.7k]",
+    "taper": "Graduated taper [85k,127.5k]",
+    "taper_flat50": "Flat 50% marginal taper [85k,127.5k]",
     "rate10": "Reduced rate 10% [85k,105k]",
     "rate15": "Reduced rate 15% [85k,105k]",
 }
@@ -76,11 +81,11 @@ LEVERS = {
 def smooth_counterfactual_release(tk_k, liab_pounds, w, baseline_k, new_k,
                                   bin_k=1.0, lo_k=60.0, hi_k=160.0,
                                   fit_pad_k=2.0, fit_top_k=150.0, degree=1):
-    """Smooth-counterfactual release of the [baseline, new) band, mirroring
+    """Smooth-counterfactual release of the (baseline, new] band, mirroring
     StaticVATModel._counterfactual_bins + threshold_sweep (UNAGED).
 
     Fits the clean above-threshold per-GBP1k profile of VAT-paying firms and of
-    liability and integrates the fit over bins in [baseline, new)."""
+    liability and integrates the fit over bins in (baseline, new]."""
     edges = np.arange(lo_k, hi_k + bin_k, bin_k)
     centres = (edges[:-1] + edges[1:]) / 2.0
     paying = liab_pounds > 0
@@ -121,10 +126,10 @@ def main():
     reform_df = pd.DataFrame({"turnover": t, "liab": liab, "weight": w})
 
     # --- verify the common base ------------------------------------------
-    reg = t >= T_STAR
+    reg = t > T_STAR
     base_bn = (liab[reg] * w[reg]).sum() / 1e9
-    firms_band_85_105 = w[(t >= T_STAR) & (t < BAND_TOP)].sum()
-    firms_band_taper = w[(t >= T_STAR) & (t < TAPER_WIDE_TOP)].sum()
+    firms_band_85_105 = w[(t > T_STAR) & (t <= BAND_TOP)].sum()
+    firms_band_taper = w[(t > T_STAR) & (t <= TAPER_WIDE_TOP)].sum()
 
     # --- Compute every static reform through the shared dynamic schedule code.
     static_rows = {}
@@ -137,7 +142,7 @@ def main():
         }
 
     # --- (A) DIRECT relocation 85k -> 100k -------------------------------
-    rel_band = (t >= T_STAR) & (t < T_NEW)
+    rel_band = (t > T_STAR) & (t <= T_NEW)
     rev_direct_m = -(liab[rel_band] * w[rel_band]).sum() / 1e6
     firms_direct_k = -w[rel_band].sum() / 1000.0
     if abs(rev_direct_m - static_rows["raise100k"]["cost_m"]) > 1e-6:
@@ -158,11 +163,11 @@ def main():
     p("Base: GBP85k notch, 2023-24 microdata, UNAGED")
     p("=" * 72)
     p(f"Dataset            : {display_path(data)}  (in-scope VAT firms only)")
-    p(f"VAT base (>=85k)   : GBP {base_bn:.3f} bn")
-    p(f"Firms in [85k,105k): {firms_band_85_105:,.0f}")
+    p(f"VAT base (>85k)    : GBP {base_bn:.3f} bn")
+    p(f"Firms in (85k,105k]: {firms_band_85_105:,.0f}")
     p("")
     p("--- Threshold relocation GBP85k -> GBP100k (recomputed) -------------")
-    p(f"  (A) DIRECT band-sum [85k,100k) :  {rev_direct_m:+.1f} m   "
+    p(f"  (A) DIRECT band-sum (85k,100k] :  {rev_direct_m:+.1f} m   "
       f"firms {firms_direct_k:+.1f} (000s)")
     p(f"      as % of VAT base           :  {pct_direct:+.3f}%")
     p(f"  (B) SMOOTH counterfactual      :  {rev_smooth_m:+.1f} m   "
@@ -187,9 +192,9 @@ def main():
     p("=" * 72)
     p("")
     p("Firm-in-band counts:")
-    p(f"  Raise-to-100k band [85k,100k): {-firms_direct_k*1000:,.0f} firms released")
-    p(f"  Reduced-rate band [85k,105k): {firms_band_85_105:,.0f} firms")
-    p(f"  Taper band [85k,141.7k): {firms_band_taper:,.0f} firms")
+    p(f"  Raise-to-100k band (85k,100k]: {-firms_direct_k*1000:,.0f} firms released")
+    p(f"  Reduced-rate band (85k,105k]: {firms_band_85_105:,.0f} firms")
+    p(f"  Taper band (85k,127.5k]: {firms_band_taper:,.0f} firms")
 
     text = "\n".join(lines)
     print(text)

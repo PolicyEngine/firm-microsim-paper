@@ -55,7 +55,7 @@ def plot_notch_fit(notch: NotchModel, vintage: str) -> None:
 
     fig, ax = plt.subplots(figsize=(10, 6))
     ax.axvspan(t_star, t_star + a_kw, color=SHADE, zorder=0,
-               label=f"Dominated region (£{int(a_kw)}k wide)")
+               label=f"One dominated width above threshold (£{a_kw:.0f}k)")
     ax.bar(centres[m], obs[m], width=1.0, color=PALETTE[4], zorder=2,
            label="Observed density")
     ymax = float(obs[m].max()) * 1.18
