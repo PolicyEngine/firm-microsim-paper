@@ -8,13 +8,18 @@ Puts the ENTIRE schedule-reform menu on the SAME basis:
     * threshold   : the GBP85,000 notch
     * VAT base    : computed from the repo-generated 2023-24 synthetic data
 
-Four reforms, all anchored at the repo-generated GBP85k baseline:
-    1. Raise threshold to GBP100,000          (LOCATION)   -- recomputed here
-    2. Graduated taper [85k, 141.7k]          (SHAPE)      -- recomputed here
-       (wide-band monotone: marginal rate 0 -> 100% over the band, top =
-        T/(1-2*tau) = GBP141,667, band-confined with no relief above the top)
-    3. Banded reduced rate 10% [85k, 105k]    (RATE)       -- recomputed here
-    4. Banded reduced rate 15% [85k, 105k]    (RATE)       -- recomputed here
+Five reforms, all anchored at the repo-generated GBP85k baseline:
+    1. Raise threshold to GBP100,000          (LOCATION)
+    2. Graduated taper [85k, 127.5k]          (SHAPE)
+       (marginal rate 0 -> 100% over the band, top = T/(1-2*omega) =
+        GBP127,500 with omega = 1/6; no relief above the top)
+    3. Constant 50% marginal taper, same band (SHAPE)
+    4. Reduced-rate band 10% [85k, 105k]      (RATE)
+    5. Reduced-rate band 15% [85k, 105k]      (RATE)
+
+Reforms 2-5 are reliefs on net VAT remitted: a firm in the band remits a
+fraction of the net VAT it would otherwise owe (0.5 and 0.75 for the 10% and
+15% bands). Invoice rates and input credits are unchanged.
 
 Two costings of the relocation are reported:
     (A) DIRECT band-sum: revenue lost = sum of weighted liabilities of firms
@@ -59,8 +64,8 @@ BAND_TOP = 105000.0       # taper / reduced-rate band top
 
 TABLE_LABELS = {
     "raise100k": "Raise threshold to GBP100,000",
-    "taper": "Graduated taper [85k,141.7k]",
-    "taper_flat50": "Flat 50% marginal taper [85k,141.7k]",
+    "taper": "Graduated taper [85k,127.5k]",
+    "taper_flat50": "Flat 50% marginal taper [85k,127.5k]",
     "rate10": "Reduced rate 10% [85k,105k]",
     "rate15": "Reduced rate 15% [85k,105k]",
 }
@@ -189,7 +194,7 @@ def main():
     p("Firm-in-band counts:")
     p(f"  Raise-to-100k band [85k,100k): {-firms_direct_k*1000:,.0f} firms released")
     p(f"  Reduced-rate band [85k,105k): {firms_band_85_105:,.0f} firms")
-    p(f"  Taper band [85k,141.7k): {firms_band_taper:,.0f} firms")
+    p(f"  Taper band [85k,127.5k): {firms_band_taper:,.0f} firms")
 
     text = "\n".join(lines)
     print(text)

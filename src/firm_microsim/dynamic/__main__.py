@@ -30,6 +30,8 @@ from .model import (
     build_reforms,
     crosscheck,
     load_reform_data,
+    TAPER_WIDE_TOP,
+    VAT_FRACTION,
     marginal_buncher,
     marginal_buncher_iso,
     reform_revenue,
@@ -75,8 +77,9 @@ def main(argv=None):
 
     lines = []
     lines.append("Iso-elastic (Kleven-Waseem) dynamic VAT-notch simulator — reform results")
-    lines.append(f"vintage={args.vintage}  T*=£85,000  tau_max=0.20  "
-                 f"reduced-rate band top=£105,000  taper top=£141,667")
+    lines.append(f"vintage={args.vintage}  T*=£85,000  standard rate=0.20  "
+                 f"VAT fraction of receipts={VAT_FRACTION:.4f}  "
+                 f"reduced-rate band top=£105,000  taper top=£{TAPER_WIDE_TOP:,.0f}")
     lines.append(f"Repo-generated baseline registered VAT base = £{base_bn:,.3f}bn.")
     lines.append("A SINGLE turnover elasticity e governs the response. The "
                  "behavioural cost is")
@@ -101,6 +104,16 @@ def main(argv=None):
             nH_d, _ = marginal_buncher_iso(e, delta=d)
             parts.append(f"n_H(delta={d})=£{nH_d/1000:6.1f}k")
         row = "   ".join(parts)
+        print(row)
+        lines.append(row)
+
+    # --- Response factors at each elasticity. -------------------------------
+    lines.append("\nTurnover response factors, ((1-omega f1)/(1-omega))^e - 1, omega = 1/6:")
+    for e in elasticities:
+        rel, r10, r15 = (100.0 * (((1 - VAT_FRACTION * f1) / (1 - VAT_FRACTION)) ** e - 1)
+                         for f1 in (0.0, 0.5, 0.75))
+        row = (f"  e={e:<5} released firm {rel:+.2f}%   10% band firm {r10:+.2f}%   "
+               f"15% band firm {r15:+.2f}%")
         print(row)
         lines.append(row)
 
@@ -146,7 +159,7 @@ def main(argv=None):
     lines.append("(released firms leave the base; no other firm's rate changes). "
                  "Reduced-rate bands")
     lines.append("get cheaper as e rises: band firms scale turnover up by "
-                 "((1-tau f1)/(1-tau f0))^e,")
+                 "((1-omega f1)/(1-omega f0))^e,")
     lines.append("widening the taxed base. The tapers have no behavioural row: "
                  "their rate varies")
     lines.append("continuously with turnover, outside the region-confined "

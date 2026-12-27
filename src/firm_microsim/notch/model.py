@@ -2,17 +2,24 @@
 
 A VAT *notch* (not a kink): once turnover ``y`` crosses the registration
 threshold ``T*`` the firm becomes liable for VAT on its ENTIRE turnover, not
-just the increment above ``T*``. After-tax revenue therefore drops discretely
-at ``T*`` by ``tau * T*``. Following Kleven & Waseem (2013) and Saez (2010) the
-firm's profit under a Cobb-Douglas cost ``c(y) = (y/A)^(1/alpha)`` is::
+just the increment above ``T*``.
 
-    pi(y) = y           - c(y)        for  y <  T*   (unregistered)
-    pi(y) = (1 - tau)*y - c(y)        for  y >= T*   (registered)
+``y`` is annual receipts at customer prices, which are held fixed. The value of
+a taxable supply is the amount which, with the VAT added, equals the price paid
+(VATA 1994 s.19(2)), so a registered firm owes ``tau/(1+tau)`` of its receipts:
+the VAT fraction ``omega``, 1/6 at the 20% rate. An unregistered firm charges
+no VAT, so its receipts are its turnover for the registration test (Schedule 1).
+After-tax revenue therefore drops discretely at ``T*`` by ``omega * T*``.
+Following Kleven & Waseem (2013) and Saez (2010) the firm's profit under a
+Cobb-Douglas cost ``c(y) = (y/A)^(1/alpha)`` is::
+
+    pi(y) = y             - c(y)      for  y <= T*   (unregistered)
+    pi(y) = (1 - omega)*y - c(y)      for  y >  T*   (registered)
 
 From this we obtain:
 
 * the **dominated region** ``(T*, T* + a)`` where no firm ever locates, with
-  the exact Kleven-Waseem width ``a = T* * tau / (1 - tau)``;
+  the exact Kleven-Waseem width ``a = T* * omega / (1 - omega) = tau * T*``;
 * the **marginal buncher** ``y_H`` — the firm whose frictionless optimum sits
   at the top of the bunching segment and is exactly indifferent between bunching
   at ``T*`` and registering at its post-notch interior optimum.
@@ -41,7 +48,7 @@ from firm_microsim.config import SYNTHETIC_DATA_DIR, VINTAGES
 # ---------------------------------------------------------------------------
 # Calibrated structural parameters
 # ---------------------------------------------------------------------------
-TAU = 0.20          # statutory UK VAT rate (full effective rate once registered)
+TAU = 0.20          # standard rate of VAT, charged on the VAT-exclusive price
 ALPHA = 0.989       # returns-to-scale (near-CRS; flags taxed-branch degeneracy)
 
 # ASSUMED turnover elasticities for the marginal-buncher solve. These are the
@@ -50,6 +57,16 @@ ALPHA = 0.989       # returns-to-scale (near-CRS; flags taxed-branch degeneracy)
 # the synthetic data and NOT derived from the reduced-form bunching outputs.
 E_MEDIAN = 0.17
 E_MEAN = 0.32
+
+
+def vat_fraction(tau: float = TAU) -> float:
+    """VAT fraction ``omega = tau / (1 + tau)``: output VAT per pound received.
+
+    VATA 1994 s.19(2): the value of a supply is the amount which, with the
+    addition of the VAT chargeable, equals the consideration. At fixed customer
+    prices a registered firm therefore owes ``tau/(1+tau)`` of its receipts.
+    """
+    return tau / (1.0 + tau)
 
 
 class NotchModel:
@@ -62,7 +79,8 @@ class NotchModel:
         firm CSV and the VAT threshold ``T*`` (£k) via
         :data:`firm_microsim.config.VINTAGES` — never hardcoded.
     tau:
-        Statutory VAT rate applied to the whole turnover once registered.
+        Statutory VAT rate on the VAT-exclusive price. The wedge on receipts
+        is ``self.wedge = tau / (1 + tau)``.
     alpha:
         Cobb-Douglas returns-to-scale parameter.
     """
@@ -74,6 +92,7 @@ class NotchModel:
             )
         self.vintage = vintage
         self.tau = float(tau)
+        self.wedge = vat_fraction(self.tau)
         self.alpha = float(alpha)
         # Threshold (£k) from the vintage — NOT a hardcoded 85.
         self.t_star = float(VINTAGES[vintage]["threshold"])
@@ -99,7 +118,7 @@ class NotchModel:
         return (y / A) ** self.exp
 
     def profit(self, y, A, net):
-        """Profit ``pi(y) = net*y - c(y)``; ``net`` = 1 below ``T*``, ``1-tau`` above."""
+        """Profit ``pi(y) = net*y - c(y)``; ``net`` = 1 up to ``T*``, ``1-omega`` above."""
         return net * y - self.cost(y, A)
 
     def interior_optimum(self, A, net):
@@ -118,14 +137,14 @@ class NotchModel:
 
     # -- (i) Dominated region width ----------------------------------------
     def dominated_region_width_kw(self) -> float:
-        """Exact Kleven-Waseem dominated-region width ``a = T* * tau/(1-tau)``.
+        """Exact dominated-region width ``a = T* * omega/(1-omega) = tau * T*``.
 
         ``T*+a`` is the post-notch turnover whose after-tax revenue just equals
         locating exactly at ``T*`` (unregistered):
-        ``(1 - tau)*(T* + a) = T*``  =>  ``a = T* * tau / (1 - tau)``. No firm
+        ``(1 - omega)*(T* + a) = T*``  =>  ``a = T* * omega / (1 - omega)``. No firm
         ever chooses turnover in ``(T*, T*+a)``.
         """
-        return self.t_star * self.tau / (1.0 - self.tau)
+        return self.t_star * self.wedge / (1.0 - self.wedge)
 
     def dominated_region_width_numeric(self, A_at_tstar) -> float:
         """Cost-adjusted dominated-region upper edge (numeric cross-check).
@@ -135,7 +154,7 @@ class NotchModel:
         """
         pi_bunch = self.profit(self.t_star, A_at_tstar, net=1.0)
         grid = np.linspace(1e-6, 2.0 * self.dominated_region_width_kw(), 400000)
-        pi_reg = self.profit(self.t_star + grid, A_at_tstar, net=1.0 - self.tau)
+        pi_reg = self.profit(self.t_star + grid, A_at_tstar, net=1.0 - self.wedge)
         below = pi_reg < pi_bunch
         if below[0] and not below[-1]:
             return float(grid[np.argmax(~below)])
@@ -149,21 +168,21 @@ class NotchModel:
         indexed by ability ``n`` (the firm's frictionless, no-tax optimum is
         ``y = n``)::
 
-            u(y;n) = (1 - tau*1[y>=T*]) y - (n/(1+1/e)) (y/n)^(1+1/e).
+            u(y;n) = (1 - omega*1[y>T*]) y - (n/(1+1/e)) (y/n)^(1+1/e).
 
         The marginal buncher ``n_H`` solves the indifference between bunching at
         ``T*`` (unregistered) and registering at its post-notch interior optimum
-        ``y1 = n (1-tau)^e``. Its frictionless optimum ``y_H = n_H`` sits at the
+        ``y1 = n (1-omega)^e``. Its frictionless optimum ``y_H = n_H`` sits at the
         top of the bunching segment, so ``dy_star = y_H - T*``.
         """
         p = 1.0 + 1.0 / e
         t = self.t_star
-        tau = self.tau
+        wedge = self.wedge
 
         def gap(n):
             u_bunch = t - (n / p) * (t / n) ** p
-            y1 = n * (1.0 - tau) ** e
-            u_tax = (1.0 - tau) * y1 - (n / p) * (y1 / n) ** p
+            y1 = n * (1.0 - wedge) ** e
+            u_tax = (1.0 - wedge) * y1 - (n / p) * (y1 / n) ** p
             return u_bunch - u_tax
 
         n_lo = t * (1.0 + 1e-6)
@@ -179,7 +198,7 @@ class NotchModel:
         """Cobb-Douglas FOC inversion of observed turnover to productivity ``A``.
 
         Unregistered (``y<T*``): ``A = y / (alpha)^(alpha/(1-alpha))``;
-        registered (``y>=T*``):  ``A = y / (alpha*(1-tau))^(alpha/(1-alpha))``.
+        registered (``y>=T*``):  ``A = y / (alpha*(1-omega))^(alpha/(1-alpha))``.
 
         DIAGNOSTIC ONLY. With ``alpha ~= 0.989`` the inversion exponent
         ``alpha/(1-alpha) ~= 90`` amplifies tiny output differences enormously,
@@ -188,7 +207,7 @@ class NotchModel:
         headline behavioural object is the iso-elastic marginal buncher above.
         """
         y_obs = np.asarray(y_obs, dtype=float)
-        net = np.where(y_obs >= self.t_star, 1.0 - self.tau, 1.0)
+        net = np.where(y_obs >= self.t_star, 1.0 - self.wedge, 1.0)
         return y_obs / (self.alpha * net) ** (self.alpha / (1.0 - self.alpha))
 
     def notch_predicted_optimum(self, ability, n_H, e: float = E_MEDIAN):
@@ -198,13 +217,13 @@ class NotchModel:
 
         * ``n < T*``          : stay unregistered at ``n``;
         * ``T* <= n <= n_H``  : bunch at ``T*`` (dominated region stays empty);
-        * ``n > n_H``         : register at the post-notch optimum ``n*(1-tau)^e``.
+        * ``n > n_H``         : register at the post-notch optimum ``n*(1-omega)^e``.
         """
         ability = np.asarray(ability, dtype=float)
         return np.where(
             ability < self.t_star,
             ability,
-            np.where(ability <= n_H, self.t_star, ability * (1.0 - self.tau) ** e),
+            np.where(ability <= n_H, self.t_star, ability * (1.0 - self.wedge) ** e),
         )
 
     # -- Public results ----------------------------------------------------
@@ -223,6 +242,7 @@ class NotchModel:
             "vintage": self.vintage,
             "t_star": self.t_star,
             "tau": self.tau,
+            "wedge": self.wedge,
             "alpha": self.alpha,
             "a_kw": a_kw,
             "region_lo": self.t_star,
