@@ -14,7 +14,7 @@ import pytest
 import torch
 
 from firm_microsim.calibration import build_target_matrix
-from firm_microsim.config import DEFAULT_CONFIG
+from firm_microsim.config import DEFAULT_CONFIG, Config
 from firm_microsim.data_loader import load_data
 
 THRESHOLD = 85.0
@@ -195,3 +195,35 @@ def test_inverse_dropout_scaling_is_unbiased() -> None:
     mask = torch.rand_like(weights) < keep
     dropped = weights * mask / keep
     assert float(dropped.mean()) == pytest.approx(1.0, abs=0.003)
+
+
+def test_suppressed_liability_cells_are_never_targets():
+    """With the sector-liability target switched on, cells HMRC suppressed add
+    no target row and no missing value."""
+    cfg = Config.for_vintage("2024-25", calibrate_vat_liability_sector=True)
+    data = load_data(cfg)
+    turnover, sic, inputs, emp, base_weights = _tiny_firms()
+    _, values, spec = build_target_matrix(
+        cfg, turnover, sic, inputs, emp, data.hmrc_bands, data.ons_total,
+        data.hmrc_population_sector, data.ons_employment,
+        data.hmrc_liability_sector, data.vat_liability_bands,
+        base_weights=base_weights,
+    )
+    assert spec.n_vat_sectors == 88 - 4
+    assert bool(torch.isfinite(values).all())
+
+
+def test_unknown_turnover_traders_are_allocated_in_the_revised_targets():
+    """The revised 2023-24 sector rows include 141,300 traders of unknown
+    turnover. Scaled, they count the same traders as the known bands."""
+    cfg = Config.for_vintage("2023-24", hmrc_release="2025-12")
+    data = load_data(cfg)
+    turnover, sic, inputs, emp, base_weights = _tiny_firms()
+    _, values, spec = build_target_matrix(
+        cfg, turnover, sic, inputs, emp, data.hmrc_bands, data.ons_total,
+        data.hmrc_population_sector, data.ons_employment,
+        data.hmrc_liability_sector, data.vat_liability_bands,
+        base_weights=base_weights,
+    )
+    sectors = values[spec.sector_start: spec.sector_start + spec.n_sectors]
+    assert float(sectors.sum()) == pytest.approx(2_318_800 - 141_300, rel=1e-5)

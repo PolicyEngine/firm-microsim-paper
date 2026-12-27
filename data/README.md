@@ -13,7 +13,8 @@ data/
 │   └── hmrc/           <- HMRC Annual UK VAT Statistics: 2023-24 (.xls) + 2024-25 (.ods)
 ├── processed/          <- small derived CSV band tables, organised by data vintage
 │   ├── 2023-24/        <- ONS 2024 + HMRC 2023-24  (VAT threshold £85k) — paper baseline
-│   └── 2024-25/        <- ONS 2025 + HMRC 2024-25  (VAT threshold £90k) — latest gov data
+│   ├── 2023-24_revised_2025-12/  <- HMRC 2023-24 as revised in December 2025
+│   └── 2024-25/        <- ONS 2025 + HMRC 2024-25  (VAT threshold £90k)
 ├── synthetic/          <- generated synthetic firm population (NOT committed; see below)
 └── README.md           <- this file
 ```
@@ -27,7 +28,7 @@ year and the VAT registration threshold they embed:
 | Vintage | ONS edition (turnover reference year) | HMRC edition | VAT threshold | Role |
 | --- | --- | --- | --- | --- |
 | `2023-24` | UK Business 2024 (FY2022/23) | Annual VAT 2023-24, provisional release of 6 Nov 2024 | **£85,000** (frozen since Apr 2017) | Baseline that matches the existing paper, bunching and notch model |
-| `2024-25` | UK Business 2025 (FY2023/24) | Annual VAT 2024-25, release of 3 Dec 2025 | **£90,000** (raised 1 Apr 2024) | Latest HMRC data; forward-looking robustness |
+| `2024-25` | UK Business 2025 (FY2023/24) | Annual VAT 2024-25, release of 3 Dec 2025 | **£90,000** (raised 1 Apr 2024) | £90,000 threshold; robustness |
 
 Switching vintage in the generator is a one-liner — `firm-microsim --vintage
 2024-25`, or `Config.for_vintage("2024-25")`, or set `DATA_VINTAGE` —
@@ -45,13 +46,50 @@ frame turnover distribution therefore predates the £90,000 threshold of April
 2024; only its HMRC tables are £90k-era. The ONS 2026 edition (turnover for
 FY2024/25) is not used here.
 
-**HMRC 2023-24 is the provisional release.** The `2023-24` HMRC tables come from
-the release first published on 6 November 2024, which labels 2023-24
-"Provisional" (2,178,950 traders, none of unknown turnover). The 2024-25 release
-of 3 December 2025 revises 2023-24 to 2,319,000 traders, including 141,300 of
-unknown turnover; the known turnover bands move by at most about 1%. The
-`2023-24` vintage is kept on the provisional release so the paper's numbers
-reproduce.
+**HMRC 2023-24 exists in two versions.** The `2023-24/` HMRC tables come from the
+release first published on 6 November 2024, which labels 2023-24 "Provisional"
+(2,178,950 traders, none of unknown turnover). The 2024-25 release of 3 December
+2025 revises 2023-24 to 2,319,000 traders, including 141,300 of unknown turnover.
+Those revised tables are in `2023-24_revised_2025-12/`. The `2023-24` vintage
+reads the provisional tables by default.
+
+HMRC published a newer release, for 2025-26, on 16 December 2026. It is not in
+this repository, and whether it revises 2023-24 or 2024-25 again has not been
+checked. "Revised" here always means the December 2025 release.
+
+| Turnover band | Traders, provisional | Traders, revised | Net VAT £m, provisional | Net VAT £m, revised |
+| --- | --: | --: | --: | --: |
+| Negative or £0 | 216,500 | 216,100 | −2,640 | −2,510 |
+| £1 to £85,000 | 678,350 | 671,100 | 1,460 | 1,510 |
+| £85,000 to £150,000 | 305,320 | 306,300 | 2,430 | 2,460 |
+| £150,000 to £300,000 | 334,470 | 336,500 | 4,590 | 4,660 |
+| £300,000 to £500,000 | 184,080 | 185,300 | 3,900 | 3,960 |
+| £500,000 to £1m | 180,500 | 181,600 | 6,170 | 6,230 |
+| £1m to £10m | 235,060 | 235,900 | 27,520 | 27,660 |
+| Over £10m | 44,680 | 44,700 | 129,960 | 128,200 |
+| Unknown | 0 | 141,300 | not published | not published |
+| Published total | 2,178,950 | 2,319,000 | 173,380 | 172,200 |
+
+### Changing a source
+
+Each vintage in `src/firm_microsim/config.py` (`VINTAGES`) names its HMRC release
+(`hmrc_release`) and its ONS edition (`ons_edition`). The loader finds the CSVs
+from those keys, so a rebase changes one key.
+
+- **2023-24 on the revised HMRC figures**: set `"hmrc_release": "2025-12"` for
+  the `2023-24` vintage and rebuild the population. For a single run, use
+  `Config.for_vintage("2023-24", hmrc_release="2025-12")`. The setting `"2024-11"`
+  is the provisional release.
+- **2024-25 on the ONS 2026 edition**: save the workbook as
+  `raw/ons/ukbusinessworkbook2026.xlsx`, run `scripts/etl_ons_tables.py` (it
+  writes `processed/ons_2026/` and stops if the layout differs from earlier
+  editions), and set `"ons_edition": "2026"` for the `2024-25` vintage. The
+  workbook is not in the repository.
+
+HMRC's sector table counts traders of unknown turnover and its band rows do not.
+The generator scales the sector rows to the total of the known bands, which
+allocates the Unknown traders in proportion. This applies to 2024-25 (159,300
+traders) and to the revised 2023-24 figures (141,300).
 
 ## Official sources
 
@@ -63,12 +101,19 @@ reproduce.
 | HMRC | Annual UK VAT Statistics 2024 to 2025 | 2024-25 | https://www.gov.uk/government/statistics/value-added-tax-vat-annual-statistics |
 
 The raw workbooks are the authoritative inputs. Everything in `processed/` is a
-faithful extract of tables inside those workbooks (no modelling applied, except
-the documented fills and totals noted under each table below), kept as
-CSV so the package can read them without an Excel engine. The two ONS tables per
-vintage are produced by `scripts/etl_ons_tables.py` (run `--check` to verify the
-checked CSVs against the workbooks); the HMRC tables are manual extracts of the
-named sheets described below.
+faithful extract of tables inside those workbooks (no modelling applied; band
+re-aggregation and totals are noted under each table below), kept as
+CSV so the package can read them without an Excel engine. Two scripts
+produce them, and `--check` verifies the committed CSVs against the workbooks:
+
+- `scripts/etl_ons_tables.py`: the two ONS tables per edition.
+- `scripts/etl_hmrc_tables.py`: the HMRC tables for 2024-25 and for the revised
+  2023-24 figures, both from the 2024-25 workbook. Each output directory has a
+  `HMRC_SOURCES.json` with the workbook, its SHA-256, the release date, the sheet
+  behind each CSV, the published totals and the suppressed cells.
+
+The provisional 2023-24 HMRC tables in `2023-24/` are manual extracts from the
+earlier release and have no script.
 
 ### Statistical units and universes
 
@@ -108,8 +153,8 @@ HMRC "Annual UK VAT Statistics" releases — **2023-24** (.xls; £85k threshold)
 net VAT liability tables, broken down by annual turnover band, by trade sector,
 and by financial year. The `processed/<vintage>/hmrc_*` CSVs are extracts of
 these tables (see the re-aggregation note above for the 2024-25 £1m+ bands).
-The HMRC CSVs are manual extracts; unlike the ONS tables there is no extract
-script or `--check`.
+The 2024-25 workbook also holds HMRC's revised series back to 2004-05, which is
+where the revised 2023-24 tables come from.
 
 The 2023-24 `.xls` is a format conversion of the published `.ods`, not the
 publisher's file. It is cell-identical in Tables 2, 4a/4b and 5a/5b to both
@@ -187,8 +232,8 @@ workbook for the vintage.
 
 Number of VAT-registered traders by **annual turnover band**, from HMRC Annual
 VAT Statistics. The `2023-24/` file has one row per financial year (2004-05
-through 2023-24); the `2024-25/` file has a single 2024-25 row (the source's
-revised 2004-05 to 2024-25 series is not extracted).
+through 2023-24); the files from the scripted extract have a single row for
+their data year.
 
 - Columns: `Financial_Year`, then one count column per turnover band, then
   `Total`.
@@ -207,8 +252,9 @@ revised 2004-05 to 2024-25 series is not extracted).
   recent years and rose to £90,000 in 2024-25), so the `£1_to_Threshold` and
   `£Threshold_to_£150k` boundaries are year-dependent.
 - `Total`: in `2023-24/` the published HMRC total (2,178,950, against a band sum
-  of 2,178,960); in `2024-25/` the sum of the rounded bands (2,330,500), not the
-  published total (2,330,400).
+  of 2,178,960). The scripted extract writes the sum of the rounded bands instead:
+  2,330,500 in `2024-25/` (published 2,330,400) and 2,318,800 in
+  `2023-24_revised_2025-12/` (published 2,319,000).
 
 ### `hmrc_vat_liability_by_turnover_band.csv`
 
@@ -229,8 +275,9 @@ Annual VAT Statistics, with the same year coverage as the population table
 - Values are in £ million and may be negative (net repayment positions, e.g. the
   `Negative_or_Zero` band).
 - `Total`: in `2023-24/` the published total (£173,380m, against a band sum of
-  £173,390m); in `2024-25/` the sum of the rounded bands (£177,170m), not the
-  published total (£177,100m).
+  £173,390m). The scripted extract writes the sum of the rounded bands: £177,170m
+  in `2024-25/` (published £177,100m) and £172,170m in `2023-24_revised_2025-12/`
+  (published £172,200m).
 
 ### `hmrc_vat_population_by_sector.csv`
 
@@ -241,10 +288,10 @@ Number of VAT-registered traders by **trade sector** for the vintage's year
   `Trade_Sub_Sector` (sector description), and a single year column named after
   the vintage (`2023-24` or `2024-25`) holding the trader count.
 - Rows: one per trade sub-sector (codes 00001–00099). The `2023-24/` file ends
-  with the published `Total` row (2,178,950); the `2024-25/` file has no `Total`
-  row (published total 2,330,400).
-- HMRC's `Blank/Unknown` sector row is not extracted (250 traders in 2023-24,
-  360 in 2024-25), so the sector rows sum to slightly less than the published
+  with the published `Total` row (2,178,950); the scripted files have no `Total`
+  row.
+- HMRC's `Blank/Unknown` sector row is not extracted (250 traders in the
+  provisional 2023-24 release, 210 in the revised figures, 360 in 2024-25), so the sector rows sum to slightly less than the published
   total (2023-24: 2,178,750 against 2,178,950).
 - The package reads this value column positionally (last column), so it is
   robust to the year-named header.
@@ -259,11 +306,31 @@ Net VAT declared/liability (£ million) by **trade sector** for the vintage's ye
   net VAT liability in £ million.
 - Rows: one per trade sub-sector (codes 00001–00099). Values may be negative
   (net repayment sectors).
-- Four 2024-25 cells are suppressed in the source and are **not** source values:
+- Cells HMRC suppressed (`<30` or `SUPP`) are empty, never filled. In `2024-25/`:
   00007 Mining of metal ores, 00037 Sewerage and 00060 Programming and
-  broadcasting (`<30`), and 00012 Tobacco (`SUPP`). They carry the 2023-24 values
-  (−10, −10, −20 and 1,700). This table feeds only the sector-liability
-  diagnostic, which is not a calibration target.
+  broadcasting (`<30`), and 00012 Tobacco (`SUPP`). In `2023-24_revised_2025-12/`:
+  00005 Mining of coal and lignite and 00012 Tobacco (`SUPP`), 00037 and 00060
+  (`<30`). Before December 2026 the 2024-25 cells carried 2023-24 values. This
+  table feeds only the sector-liability diagnostic, which is not a calibration
+  target, so no calibrated population depends on it.
+
+### `hmrc_vat_population_below_threshold_fine.csv`
+
+Registered traders in £10,000 turnover bands up to the threshold, from **Table
+5a2**. HMRC publishes it for 2024-25 only, so it exists only in `2024-25/`. It is
+a comparison, not a calibration target.
+
+- Columns: `Financial_Year`, `Band` (HMRC's label), `Lower_£`, `Upper_£`,
+  `Traders`. The top band is labelled "to threshold"; its upper edge is £90,000,
+  the threshold from 1 April 2024.
+- The nine bands above zero sum to 683,800, against 683,700 in Table 5a1.
+
+### `hmrc_frs.csv` and `hmrc_input_output_tax.csv`
+
+By-year series from 2004-05 to the directory's data year. `hmrc_frs.csv` (**Table
+7**) has the traders eligible for and using the VAT flat rate scheme.
+`hmrc_input_output_tax.csv` (**Table 9**) has total input tax, output tax and net
+Home VAT liability in £ million. Neither is a calibration target.
 
 ---
 
