@@ -17,6 +17,7 @@ from firm_microsim.analysis.placebo_bunching import (
     seam_free_weights,
     smooth_profile,
 )
+from firm_microsim.analysis.release_convention import release_groups
 from firm_microsim.bunching.model import _run_estimator, bin_density
 
 
@@ -69,3 +70,15 @@ def test_placebo_is_smooth_over_the_whole_range() -> None:
     assert largest_adjacent_step(t, new) < 0.05
     r = _run_estimator(t, new, 85.0)
     assert abs(r["E_net"]) < 0.001 * w.sum()
+
+
+def test_release_groups_differ_by_price_convention() -> None:
+    df = pd.DataFrame({
+        "turnover": [70_000.0, 75_000.0, 83_333.0, 84_000.0, 85_000.0, 90_000.0, 100_000.0],
+        "liability": [1e6] * 7, "weight": [1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0],
+        "vat_scope": True, "vat_registered": True,
+    })
+    g = release_groups(df)
+    assert g["static"] == (96.0, 96.0)
+    assert g["fixed"] == (6.0, 6.0)
+    assert g["both"] == (0.0, 0.0)
