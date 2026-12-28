@@ -229,7 +229,15 @@ def _static(c: Manifest) -> None:
           f"figure falls to {_signed_pounds(never[1])}", tex)
     for key, v in (("anchor_2526", head[1]), ("anchor_ret_2526", ret[1])):
         for f in (tex, "Sections/intro.tex", "Sections/conclusion.tex"):
-            c.add(f"{key}_{f.split('/')[1][:-4]}", art, "2025-26", v, _signed_pounds(v), f)
+            # The introduction states costs, without a sign.
+            tex_v = f"\\pounds{abs(v):.0f}m when" if "intro" in f else _signed_pounds(v)
+            c.add(f"{key}_{f.split('/')[1][:-4]}", art, "2025-26", v, tex_v, f)
+    low, high = fixed[1], nogap[1]
+    for f, words in (("Sections/intro.tex", "\\pounds{}m and \\pounds{}m"),
+                     (tex, "$-\\pounds{}$m and $-\\pounds{}$m"),
+                     ("Sections/conclusion.tex", "$-\\pounds{}$m to $-\\pounds{}$m under other")):
+        c.add(f"anchor_range_{f.split('/')[1][:-4]}", art, "fixed-preference and whole-band 2025-26",
+              [low, high], words.format(f"{abs(low):.0f}", f"{abs(high):.0f}"), f)
     c.add("anchor_fixed_2526", art, "fixed-preference 2025-26", fixed[1], f"only {_signed_pounds(fixed[1])}", tex,
           allow_short=True)
     m = _one(r"2024-25: released ([\d,]+) firms", sw)
@@ -498,6 +506,10 @@ def _conventions(c: Manifest) -> None:
     if len(act) != 5:
         raise ValueError(f"statutory status: expected five years, found {len(act)}")
     lab = "The Act's test for who may leave"
+    # The text gives a range over the other conventions; the Act's test must lie in it.
+    outer = re.findall(r"2025-26: (?:whole-band release|fixed-preference) ([+-][\d.]+)m", _read("static_sweep.txt"))
+    if len(outer) != 2 or not min(map(float, outer)) <= act[1] <= max(map(float, outer)):
+        raise ValueError("the range of conventions for 2025-26 in the text no longer holds")
     c.add("anchor_act", art, "column 'statutory status'", act,
           f"{lab} & " + " & ".join(_signed(round(v)) for v in act) + r" \\", tex)
     c.add("anchor_act_2526", art, "column 'statutory status', 2025-26", act[1],
