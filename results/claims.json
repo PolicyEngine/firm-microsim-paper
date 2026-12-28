@@ -612,7 +612,7 @@
   {
     "key": "anchor_headline",
     "artifact": "static_sweep.txt",
-    "pattern": "Headline: every released firm deregisters",
+    "pattern": "Firms that could leave in 2024--25 are back on the register in 2025--26",
     "value": [
       -249.9,
       -234.4,
@@ -620,7 +620,7 @@
       -65.2,
       122.9
     ],
-    "tex": "Headline: every released firm deregisters & $-250$ & $-234$ & $-200$ & $-65$ & $+123$ \\\\",
+    "tex": "Firms that could leave in 2024--25 are back on the register in 2025--26 & $-250$ & $-234$ & $-200$ & $-65$ & $+123$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -704,7 +704,7 @@
     "artifact": "static_sweep.txt",
     "pattern": "2025-26",
     "value": -234.4,
-    "tex": "$-\\pounds234$m",
+    "tex": "gives $-\\pounds234$m. The second",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -714,7 +714,7 @@
     "artifact": "static_sweep.txt",
     "pattern": "2025-26",
     "value": -234.4,
-    "tex": "$-\\pounds234$m",
+    "tex": "The cost is \\pounds234m if",
     "tex_file": "paper/Sections/intro.tex",
     "note": "",
     "carried_forward": ""
@@ -724,37 +724,46 @@
     "artifact": "static_sweep.txt",
     "pattern": "2025-26",
     "value": -234.4,
-    "tex": "$-\\pounds234$m",
+    "tex": "$-\\pounds234$m if back",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
   },
   {
-    "key": "anchor_ret_2526_static",
+    "key": "anchor_range_intro",
     "artifact": "static_sweep.txt",
-    "pattern": "2025-26",
-    "value": -133.6,
-    "tex": "$-\\pounds134$m",
-    "tex_file": "paper/Sections/static.tex",
-    "note": "",
-    "carried_forward": ""
-  },
-  {
-    "key": "anchor_ret_2526_intro",
-    "artifact": "static_sweep.txt",
-    "pattern": "2025-26",
-    "value": -133.6,
-    "tex": "$-\\pounds134$m",
+    "pattern": "fixed-preference and whole-band 2025-26",
+    "value": [
+      -37.5,
+      -382.4
+    ],
+    "tex": "\\pounds38m and \\pounds382m",
     "tex_file": "paper/Sections/intro.tex",
     "note": "",
     "carried_forward": ""
   },
   {
-    "key": "anchor_ret_2526_conclusion",
+    "key": "anchor_range_static",
     "artifact": "static_sweep.txt",
-    "pattern": "2025-26",
-    "value": -133.6,
-    "tex": "$-\\pounds134$m",
+    "pattern": "fixed-preference and whole-band 2025-26",
+    "value": [
+      -37.5,
+      -382.4
+    ],
+    "tex": "$-\\pounds38$m and $-\\pounds382$m",
+    "tex_file": "paper/Sections/static.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "anchor_range_conclusion",
+    "artifact": "static_sweep.txt",
+    "pattern": "fixed-preference and whole-band 2025-26",
+    "value": [
+      -37.5,
+      -382.4
+    ],
+    "tex": "$-\\pounds38$m to $-\\pounds382$m across conventions",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
@@ -1928,6 +1937,167 @@
     ],
     "tex": "by 2.3\\% for the 15\\% band and 7.2\\% for the 10\\% band",
     "tex_file": "paper/Sections/model.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "release_fixed",
+    "artifact": "release_convention.txt",
+    "pattern": "Fixed customer prices",
+    "value": [
+      114470.0,
+      703.7
+    ],
+    "tex": "114{,}500\nregistered firms with \\pounds704m of liability",
+    "tex_file": "paper/Sections/static.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "release_static",
+    "artifact": "release_convention.txt",
+    "pattern": "Static costings",
+    "value": [
+      117844.0,
+      742.3
+    ],
+    "tex": "against 117{,}800 firms and \\pounds742m",
+    "tex_file": "paper/Sections/static.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "anchor_act",
+    "artifact": "engine_crosscheck.txt",
+    "pattern": "last anchor column",
+    "value": [
+      -249.9,
+      -370.7,
+      -217.7,
+      -65.1,
+      103.2
+    ],
+    "tex": "Every firm free to leave has left and stayed out & $-250$ & $-371$ & $-218$ & $-65$ & $+103$ \\\\",
+    "tex_file": "paper/Sections/static.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "anchor_act_2526_static",
+    "artifact": "engine_crosscheck.txt",
+    "pattern": "last anchor column, 2025-26",
+    "value": -370.7,
+    "tex": "gives $-\\pounds371$m. Cancellation",
+    "tex_file": "paper/Sections/static.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "anchor_act_2526_intro",
+    "artifact": "engine_crosscheck.txt",
+    "pattern": "last anchor column, 2025-26",
+    "value": -370.7,
+    "tex": "\\pounds371m if they",
+    "tex_file": "paper/Sections/intro.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "anchor_act_2526_conclusion",
+    "artifact": "engine_crosscheck.txt",
+    "pattern": "last anchor column, 2025-26",
+    "value": -370.7,
+    "tex": "$-\\pounds371$m if they stay out",
+    "tex_file": "paper/Sections/conclusion.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "anchor_mean_leaving_first",
+    "artifact": "engine_crosscheck.txt",
+    "pattern": "Firms leaving (weighted), headline",
+    "value": [
+      36308.0,
+      33784.0,
+      28914.0,
+      9286.0,
+      0.0
+    ],
+    "tex": "22{,}000 a year in the first row",
+    "tex_file": "paper/Sections/static.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "anchor_mean_leaving_second",
+    "artifact": "engine_crosscheck.txt",
+    "pattern": "Firms leaving (weighted), last column",
+    "value": [
+      36308.0,
+      53257.0,
+      30745.0,
+      9222.0,
+      0.0
+    ],
+    "tex": "26{,}000 in the second",
+    "tex_file": "paper/Sections/static.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "anchor_past_liability",
+    "artifact": "engine_crosscheck.txt",
+    "pattern": "both histories, 2026-27",
+    "value": [
+      -217.7,
+      -231.0
+    ],
+    "tex": "2026--27: $-\\pounds218$m if no firm",
+    "tex_file": "paper/Sections/static.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "anchor_past_liability_all",
+    "artifact": "engine_crosscheck.txt",
+    "pattern": "all had been liable, 2026-27",
+    "value": -231.0,
+    "tex": "$-\\pounds231$m if all had been",
+    "tex_file": "paper/Sections/static.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "anchor_act_retention",
+    "artifact": "engine_crosscheck.txt",
+    "pattern": "last anchor column, 2025-26, at the retention row's share",
+    "value": [
+      -370.7,
+      -133.6,
+      -234.4
+    ],
+    "tex": "into\n$-\\pounds211$m",
+    "tex_file": "paper/Sections/static.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "raise_with_gap",
+    "artifact": "engine_crosscheck.txt",
+    "pattern": "^  deregistration at GBP98,000\\s+-([\\d.]+)",
+    "value": "639.7",
+    "tex": "costs \\pounds640m.)",
+    "tex_file": "paper/Sections/static.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "cut_70k_value",
+    "artifact": "engine_crosscheck.txt",
+    "pattern": "Effect of that on the cut rows, not included above: 70k -([\\d.]+)",
+    "value": "78.2",
+    "tex": "would be \\pounds78m lower",
+    "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
   },

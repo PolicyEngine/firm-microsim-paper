@@ -504,20 +504,20 @@ def _conventions(c: Manifest) -> None:
         raise ValueError("the committed rules-engine cross-check has a failed check")
     act = [float(x) for x in re.findall(r"^  20\d\d-\d\d(?:\s+-?[\d.]+){4}\s+(-?[\d.]+)$", eng, re.M)]
     if len(act) != 5:
-        raise ValueError(f"statutory status: expected five years, found {len(act)}")
+        raise ValueError(f"every free firm out: expected five years, found {len(act)}")
     lab = "Every firm free to leave has left and stayed out"
     # The text gives a range over the conventions; this row must lie in it.
     outer = re.findall(r"2025-26: (?:whole-band release|fixed-preference) ([+-][\d.]+)m", _read("static_sweep.txt"))
     if len(outer) != 2 or not min(map(float, outer)) <= act[1] <= max(map(float, outer)):
         raise ValueError("the range of conventions for 2025-26 in the text no longer holds")
-    c.add("anchor_act", art, "column 'statutory status'", act,
+    c.add("anchor_act", art, "last anchor column", act,
           f"{lab} & " + " & ".join(_signed(round(v)) for v in act) + r" \\", tex)
     for f, words in ((tex, f"gives {_signed_pounds(act[1])}. Cancellation"),
                      ("Sections/intro.tex", f"\\pounds{abs(act[1]):.0f}m if they"),
                      ("Sections/conclusion.tex", f"{_signed_pounds(act[1])} if they stay out")):
-        c.add(f"anchor_act_2526_{f.split('/')[1][:-4]}", art, "column 'statutory status', 2025-26", act[1], words, f)
+        c.add(f"anchor_act_2526_{f.split('/')[1][:-4]}", art, "last anchor column, 2025-26", act[1], words, f)
     years = {}
-    for key, lab_ in (("first", "headline"), ("second", "statutory status")):
+    for key, lab_ in (("first", "headline"), ("second", "last column")):
         n = _one(rf"Firms leaving \(weighted\), {lab_}: (.+)$", eng).group(1)
         years[key] = [_num(x) for x in re.split(r",\s", n)]
         if len(years[key]) != 5:
@@ -526,18 +526,21 @@ def _conventions(c: Manifest) -> None:
               f"{_tex_int(round(sum(years[key]) / 5, -3))}"
               + (" a year in the first row" if key == "first" else " in the second"), tex, allow_zero=True)
     # Past liability: the same path if every registrant had been liable before the data year.
-    m = _one(r"if every registrant had been liable before the data year: (-?[\d., -]+)$", eng)
-    liable = [float(x) for x in m.group(1).split(",")]
+    block = eng.split("under both histories before the data year:")[1]
+    both = [(float(a), float(b)) for a, b in re.findall(r"^  20\d\d-\d\d\s+(-?[\d.]+)\s+(-?[\d.]+)$", block, re.M)]
+    if [a for a, _ in both] != act:
+        raise ValueError("the table row no longer rests on 'none ever liable'; the text says that it does")
+    liable = [b for _, b in both]
     if [round(a) for a, b in zip(act, liable) if round(a) != round(b)] != [round(act[2])]:
         raise ValueError("past liability moves a year other than 2026-27; the text says only that one")
-    c.add("anchor_past_liability", art, m.re.pattern, [act[2], liable[2]],
+    c.add("anchor_past_liability", art, "both histories, 2026-27", [act[2], liable[2]],
           f"2026--27: {_signed_pounds(act[2])} if no firm", tex)
-    c.add("anchor_past_liability_all", art, m.re.pattern, liable[2],
+    c.add("anchor_past_liability_all", art, "all had been liable, 2026-27", liable[2],
           f"{_signed_pounds(liable[2])} if all had been", tex)
     ret = float(_one(r"2025-26: headline -[\d.]+m -> retention-adjusted (-[\d.]+)m", _read("static_sweep.txt")).group(1))
     head = float(_one(r"2025-26: headline (-[\d.]+)m -> retention", _read("static_sweep.txt")).group(1))
     kept = act[1] * ret / head
-    c.add("anchor_act_retention", art, "statutory status 2025-26 at the retention row's share", [act[1], ret, head],
+    c.add("anchor_act_retention", art, "last anchor column, 2025-26, at the retention row's share", [act[1], ret, head],
           f"into\n{_signed_pounds(kept)}", tex)
     m = _one(r"^  deregistration at GBP98,000\s+-([\d.]+)", eng)
     c.add("raise_with_gap", art, m.re.pattern, m.group(1),
