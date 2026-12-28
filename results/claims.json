@@ -298,6 +298,142 @@
     "carried_forward": ""
   },
   {
+    "key": "frame_firms",
+    "artifact": "frame_profile.txt",
+    "pattern": "(?m)^frame firms\\s+([\\d,]+)$",
+    "value": "2,719,656",
+    "tex": "ONS frame: enterprises with VAT or PAYE & 2.72m &",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "frame_registered",
+    "artifact": "frame_profile.txt",
+    "pattern": "(?m)^frame firms, registered\\s+([\\d,]+)$",
+    "value": "1,961,443",
+    "tex": "\\quad of which in the VAT net and registered & 1.96m &",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "frame_outside",
+    "artifact": "frame_profile.txt",
+    "pattern": "(?m)^registered, outside the frame\\s+([\\d,]+)$",
+    "value": "215,470",
+    "tex": "Traders with negative or zero turnover, outside the frame & 0.22m &",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "frame_all_registered",
+    "artifact": "frame_profile.txt",
+    "pattern": "(?m)^all registered\\s+([\\d,]+)$",
+    "value": "2,176,913",
+    "tex": "All registered traders & 2.18m &",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "frame_share_below",
+    "artifact": "frame_profile.txt",
+    "pattern": "\\(0, 85\\]\\s+[\\d,]+\\s+[\\d,]+\\s+([\\d.]+)%",
+    "value": "88.6",
+    "tex": "About 89\\% of",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "frame_share_rest",
+    "artifact": "frame_profile.txt",
+    "pattern": "\\(0, 85\\]\\s+[\\d,]+\\s+[\\d,]+\\s+([\\d.]+)%",
+    "value": "88.6",
+    "tex": "other 11\\% make taxable sales",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "frame_share_low",
+    "artifact": "frame_profile.txt",
+    "pattern": "\\(150, 300\\]\\s+[\\d,]+\\s+[\\d,]+\\s+([\\d.]+)%",
+    "value": "51.0",
+    "tex": "from 51\\% in the",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "frame_share_high",
+    "artifact": "frame_profile.txt",
+    "pattern": "\\(1,000, 10,000\\]\\s+[\\d,]+\\s+[\\d,]+\\s+([\\d.]+)%",
+    "value": "94.1",
+    "tex": "to 94\\% in the",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "frame_density",
+    "artifact": "frame_profile.txt",
+    "pattern": "firms per GBP 1,000",
+    "value": [
+      "8,914",
+      "6,998"
+    ],
+    "tex": "from about $8{,}900$ to $7{,}000$ over the same bands",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "frame_bin_below",
+    "artifact": "frame_profile.txt",
+    "pattern": "bin 84k to 85k",
+    "value": "14,573",
+    "tex": "about $14{,}600$ firms in the",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "frame_bin_above",
+    "artifact": "frame_profile.txt",
+    "pattern": "bin 85k to 86k",
+    "value": "11,637",
+    "tex": "and $11{,}600$ in the next",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "frame_bins_90",
+    "artifact": "frame_profile.txt",
+    "pattern": "bins 89k and 90k",
+    "value": [
+      "10,294",
+      "13,321"
+    ],
+    "tex": "from about $10{,}300$ to $13{,}300$ firms per",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "frame_step",
+    "artifact": "frame_profile.txt",
+    "pattern": "last bin to next: ([+-][\\d.]+)%",
+    "value": "-20.1",
+    "tex": "in the model is about $-20\\%$",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
     "key": "table9_input",
     "artifact": "data/processed/2024-25/hmrc_input_output_tax.csv",
     "pattern": "2023-24 input tax",

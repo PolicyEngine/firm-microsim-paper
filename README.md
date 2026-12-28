@@ -7,8 +7,9 @@ This repository builds an open, firm-level synthetic population of UK businesses
 distribution at the individual-firm level around the VAT registration threshold,
 where published statistics only report coarse bands. It supports static
 revenue costings and turnover responses for assumed elasticities. It also runs a bunching
-estimator as a test of the data. The excess it finds comes at least largely from the
-calibration targets and is not evidence of how firms behave.
+estimator as a test of the data. No synthetic firm chooses its turnover, so the excess it finds
+is not independent evidence of how firms behave. For 2023-24 it comes at least largely
+from the calibration targets.
 
 ## Layout
 

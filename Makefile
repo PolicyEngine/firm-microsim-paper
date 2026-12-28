@@ -73,6 +73,7 @@ artifacts:
 	$(RUN) firm-microsim-placebo
 	$(RUN) python -m firm_microsim.analysis.below_threshold_bands
 	$(RUN) python -m firm_microsim.analysis.release_convention
+	$(RUN) python -m firm_microsim.analysis.frame_profile
 	$(MAKE) figures-sync
 
 results: artifacts

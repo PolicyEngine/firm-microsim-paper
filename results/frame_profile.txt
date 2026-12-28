@@ -1,0 +1,28 @@
+FRAME COUNTS AND DENSITY, 2023-24 (weighted)
+============================================================
+frame firms                          2,719,656
+frame firms, registered              1,961,443
+registered, outside the frame          215,470
+all registered                       2,176,913
+
+turnover band (GBP k)            frame  registered     share
+------------------------------------------------------------
+(0, 85]                        757,666     671,100     88.6%
+(85, 150]                      454,845     306,300     67.3%
+(150, 300]                     659,505     336,500     51.0%
+(300, 500]                     307,556     185,340     60.3%
+(500, 1,000]                   234,710     181,601     77.4%
+(1,000, 10,000]                250,616     235,901     94.1%
+above 10,000                    54,760      44,701     81.6%
+all above the threshold      1,961,990   1,290,342     65.8%
+
+Frame firms per GBP 1,000 of turnover
+  GBP 0k to 85k: 8,914
+  GBP 85k to 150k: 6,998
+  bin GBP 84k to 85k: 14,573
+  bin GBP 85k to 86k: 11,637
+  bin GBP 89k to 90k: 10,294
+  bin GBP 90k to 91k: 13,321
+  step across the threshold, last bin to next: -20.1%
+
+script: python -m firm_microsim.analysis.frame_profile

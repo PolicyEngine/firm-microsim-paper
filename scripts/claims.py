@@ -164,6 +164,38 @@ def _calibration(c: Manifest) -> None:
           f"\\pounds{_num(m.group(2)) / 1000:.1f} trillion", "Sections/data.tex", allow_short=True)
 
 
+def _frame(c: Manifest) -> None:
+    """Rounded 2023-24 frame counts and densities in the data section."""
+    art, tex = "frame_profile.txt", "Sections/data.tex"
+    text = _read(art)
+
+    def grab(key, pattern, render, flags=dict(allow_short=True)):
+        m = _one(pattern, text)
+        c.add(key, art, pattern, m.group(1), render(_num(m.group(1))), tex, **flags)
+
+    for key, label, row in (
+        ("frame_firms", "frame firms", "ONS frame: enterprises with VAT or PAYE"),
+        ("frame_registered", "frame firms, registered", "\\quad of which in the VAT net and registered"),
+        ("frame_outside", "registered, outside the frame", "Traders with negative or zero turnover, outside the frame"),
+        ("frame_all_registered", "all registered", "All registered traders"),
+    ):
+        grab(key, rf"(?m)^{label}\s+([\d,]+)$", lambda v, row=row: f"{row} & {v / 1e6:.2f}m &")
+    share = r"\s+[\d,]+\s+[\d,]+\s+([\d.]+)%"
+    grab("frame_share_below", r"\(0, 85\]" + share, lambda v: f"About {v:.0f}\\% of")
+    grab("frame_share_rest", r"\(0, 85\]" + share, lambda v: f"other {100 - round(v)}\\% make taxable sales")
+    grab("frame_share_low", r"\(150, 300\]" + share, lambda v: f"from {v:.0f}\\% in the")
+    grab("frame_share_high", r"\(1,000, 10,000\]" + share, lambda v: f"to {v:.0f}\\% in the")
+    near = [_one(rf"{p}: ([\d,]+)", text).group(1) for p in (
+        "GBP 0k to 85k", "GBP 85k to 150k", "bin GBP 84k to 85k", "bin GBP 85k to 86k",
+        "bin GBP 89k to 90k", "bin GBP 90k to 91k")]
+    r = [f"${_tex_int(round(_num(v), -2))}$" for v in near]
+    c.add("frame_density", art, "firms per GBP 1,000", near[:2], f"from about {r[0]} to {r[1]} over the same bands", tex)
+    c.add("frame_bin_below", art, "bin 84k to 85k", near[2], f"about {r[2]} firms in the", tex)
+    c.add("frame_bin_above", art, "bin 85k to 86k", near[3], f"and {r[3]} in the next", tex)
+    c.add("frame_bins_90", art, "bins 89k and 90k", near[4:], f"from about {r[4]} to {r[5]} firms per", tex)
+    grab("frame_step", r"last bin to next: ([+-][\d.]+)%", lambda v: f"in the model is about ${v:.0f}\\%$")
+
+
 def _official(c: Manifest) -> None:
     """HMRC figures the text quotes, read from the extracted tables."""
     def row(path: str, year: str) -> dict:
@@ -589,7 +621,7 @@ def _seeds(c: Manifest) -> None:
 
 def build_claims() -> list[dict]:
     c = Manifest()
-    for part in (_calibration, _official, _static, _menu, _dynamic, _bunching, _region, _conventions, _seeds):
+    for part in (_calibration, _frame, _official, _static, _menu, _dynamic, _bunching, _region, _conventions, _seeds):
         part(c)
     return list(c)
 

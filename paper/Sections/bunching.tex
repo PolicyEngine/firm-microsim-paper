@@ -45,11 +45,10 @@ $E$ ranges from about 3{,}500 to about 14{,}500 firms, the net excess is
 negative in 8 of the 16 cells, and $b_{\mathrm{LLAT}}$ runs from about $-3.7$ to $+1.3$.
 
 The 2024--25 population has no fine-band targets. At \pounds90{,}000 the estimator gives $E=11{,}843$ and
-$b_{\mathrm{LLAT}}=1.405$. Two of HMRC's coarse bands meet there, and the optimiser changes the weights at the
-edge. Across the same 16 combinations $b_{\mathrm{LLAT}}$ runs from about $-1.3$ to $+2.4$. The main value is close to the 1.361 that
+$b_{\mathrm{LLAT}}=1.405$. Two of HMRC's coarse bands meet there, which is the likely source. I have not tested it. Across the same 16 combinations $b_{\mathrm{LLAT}}$ runs from about $-1.3$ to $+2.4$. The main value is close to the 1.361 that
 \citet{liuetal2021} report from administrative data. That is not evidence of a good fit. No firm in the file chooses its
-location, and with the ONS 2025 edition as the frame the same code gives 1.636. I have not tested the 2024--25 estimate with other seeds or with
-smoothed targets. So I cannot show how much of it comes from the
+location, and with the ONS 2025 edition as the frame the same code gives 1.636. I have not run the 2024--25 estimate with other seeds or with
+smoothed targets, so I cannot show how much of it comes from the
 targets. It is not evidence of behaviour either, because the generator contains no choice of location.
 
 \begin{figure}[htbp]
@@ -77,8 +76,9 @@ leaves an excess: $E=6{,}322$, a net excess of $+6{,}213$ and $b_{\mathrm{LLAT}}
 between HMRC's two published bands is smoothed as well: $E=641$, a net excess of $-1{,}810$ and $b_{\mathrm{LLAT}}=-0.182$. The fall between
 the two runs is far larger than the spread across seeds. The gap between the first run and the actual population is not.
 
-So the excess below the threshold in the synthetic data comes at least largely from the calibration targets.
-It is not independent evidence of how firms behave. Each run is a single build. I did not run one that smooths
+So the excess below the threshold in the synthetic data comes at least largely from the calibration targets. Once the
+OBR rows are dropped, one target carries it: the step between HMRC's two bands. HMRC's counts do reflect real firms. The synthetic data
+repeat that step and add no information to it, so the excess is not independent evidence of how firms behave. Each run is a single build. I did not run one that smooths
 HMRC's bands and keeps the OBR rows.
 
 \subsection{Comparison with the literature}
