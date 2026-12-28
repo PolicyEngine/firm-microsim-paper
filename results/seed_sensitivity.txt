@@ -3,13 +3,8 @@ two-universe build (#37): ONS-frame rows + HMRC registered-subset rows via
 per-band registration propensity; in-scope liabilities only; scope is a seeded draw
 ======================================================================
 run                      E  b_llat  raise £m  taper £m  base £bn
-seed 42 (paper)      9,652    0.36     742.4    1406.3     175.1
-seed 7               8,906    0.17     743.4    1407.9     173.8
-seed 99              8,851    0.17     744.6    1408.5     175.0
+seed 42 (paper)      9,827    0.42     746.3    1110.5     173.2
+seed 7               9,079    0.21     744.4    1111.7     173.6
+seed 99              8,576    0.10     748.3    1113.9     173.5
 
-half-range across seeds: E ±401 | b_llat ±0.10 | raise ±£1.1m | taper ±£1.1m | base ±£0.63bn
-
-Not rerun on this commit: values from the #64 builds on HMRC's provisional
-2023-24 release. The taper column uses the earlier base (20% of receipts, band
-to £141,667); on the statutory base the seed-42 population gives £1,106.4m.
-The other columns do not depend on that change.
+half-range across seeds: E ±626 | b_llat ±0.16 | raise ±£1.9m | taper ±£1.7m | base ±£0.18bn

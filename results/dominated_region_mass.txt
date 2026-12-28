@@ -25,7 +25,7 @@ rate / band            width a (GBP)    interval (GBP k)         OBS          CF
 10% band                       7,727        (85, 92.727]      60,617      56,273
 --------------------------------------------------------------------------------
 
-SECOND STEP at the reduced-rate band top (T1 = GBP 105,000):
+SECOND STEP at the relief band top (T1 = GBP 105,000):
   the wedge rises from phi omega to omega; width T1 tau (1 - phi).
   15% band  jumps GBP 10,625 at T* and GBP 4,375 at T1
   15% band  secondary (105, 110.250] width GBP 5,250  OBS = 20,810

@@ -178,7 +178,7 @@ def main() -> None:
         W(f"{r['label']:<22}{r['a']:>14,.0f}{band:>20}{r['obs']:>12,.0f}{cf[r['label']]:>12,.0f}")
     W("-" * len(hdr))
     W("")
-    W(f"SECOND STEP at the reduced-rate band top (T1 = GBP {TAPER_TOP:,.0f}):")
+    W(f"SECOND STEP at the relief band top (T1 = GBP {TAPER_TOP:,.0f}):")
     W("  the wedge rises from phi omega to omega; width T1 tau (1 - phi).")
     for r in rows[1:]:
         total, width = r["obs"] + r["obs_b"], r["a"] + r["b"]

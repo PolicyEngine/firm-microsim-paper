@@ -199,8 +199,8 @@ def fig_cost_vs_elasticity(df, name="dynamic_cost_vs_elasticity.png"):
 
     reforms = [
         ("Raise threshold to £100k", make_schedule_raise(100_000.0), PALETTE[0], "o"),
-        ("Reduced rate 10% (£85k–£105k)", make_schedule_reduced_rate(0.10), PALETTE[3], "s"),
-        ("Reduced rate 15% (£85k–£105k)", make_schedule_reduced_rate(0.15), ACCENT, "^"),
+        ("10% relief band (£85k–£105k)", make_schedule_reduced_rate(0.10), PALETTE[3], "s"),
+        ("15% relief band (£85k–£105k)", make_schedule_reduced_rate(0.15), ACCENT, "^"),
     ]
     es = np.array([0.0, 0.02, 0.05, 0.08, 0.12, 0.17, 0.22, 0.27, 0.32, 0.40])
 

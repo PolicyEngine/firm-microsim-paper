@@ -4,9 +4,9 @@ PLACEBO BUNCHING TEST — £85k UK VAT threshold (vintage 2023-24)
 Method
 ------
 The HMRC turnover-band targets are coarse: one count for <= £85k
-(£1_to_Threshold = 678,350) and one for £85k-£150k
-(£Threshold_to_£150k = 305,320). Their average per-£1k densities differ
-(7,981 vs 4,697 firms/£1k), so the calibration target ITSELF contains a
+(£1_to_Threshold = 671,100) and one for £85k-£150k
+(£Threshold_to_£150k = 306,300). Their average per-£1k densities differ
+(7,895 vs 4,712 firms/£1k), so the calibration target ITSELF contains a
 density step at exactly £85k. The generator has no firm location-choice,
 so any density discontinuity is inherited from this target.
 
@@ -29,8 +29,9 @@ population                         b            E        E_net   b_llat     y_R
 -------------------------------------------------------------------------------
 ACTUAL (control)             +0.0257        9,827       +4,008   +0.425  100.00 censored
 PLACEBO A (seam-free)        +0.0000            1           +1   +0.000  100.00 censored
-PLACEBO B (both changes)     -0.0182          384       -2,919   -0.292  100.00 censored
-Placebo B: not rerun on this commit; values from the #64 build, which dropped the OBR rows and smoothed the HMRC bands together.
+PLACEBO B1 (OBR only)        +0.0409        6,322       +6,213   +0.675  100.00 censored
+PLACEBO B2 (OBR, HMRC)       -0.0113          641       -1,810   -0.182  100.00 censored
+Placebo B: rebuilt with this version of the code, on HMRC release 2025-12.
 
 Density step at £85k ((80,85] vs (85,90] per £1k):
   ACTUAL   below=11,819 above=10,803 step=+9.4%

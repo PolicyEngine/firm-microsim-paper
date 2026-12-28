@@ -10,12 +10,12 @@ Puts the ENTIRE schedule-reform menu on the SAME basis:
 
 Five reforms, all anchored at the repo-generated GBP85k baseline:
     1. Raise threshold to GBP100,000          (LOCATION)
-    2. Graduated taper [85k, 127.5k]          (SHAPE)
+    2. Linear taper [85k, 127.5k]             (SHAPE)
        (marginal rate 0 -> 100% over the band, top = T/(1-2*omega) =
         GBP127,500 with omega = 1/6; no relief above the top)
     3. Constant 50% marginal taper, same band (SHAPE)
-    4. Reduced-rate band 10% [85k, 105k]      (RATE)
-    5. Reduced-rate band 15% [85k, 105k]      (RATE)
+    4. 10% relief band [85k, 105k]            (RELIEF)
+    5. 15% relief band [85k, 105k]            (RELIEF)
 
 Reforms 2-5 are reliefs on net VAT remitted: a firm in the band remits a
 fraction of the net VAT it would otherwise owe (0.5 and 0.75 for the 10% and
@@ -33,7 +33,7 @@ Two costings of the relocation are reported:
         comparability with the GBP90k sweep table; it differs trivially from (A)
         because the band is already clean above 85k.
 
-We adopt (A) as the headline relocation figure for the common-base menu.
+The paper uses (A) for the raise to GBP100,000.
 
 Run:  firm-microsim-reform-menu
 Writes: results/reform_menu_common_base.txt
@@ -60,21 +60,21 @@ OUT = RESULTS_DIR / "reform_menu_common_base.txt"
 
 T_STAR = 85000.0          # GBP85k notch baseline (common base)
 T_NEW = 100000.0          # raise-to threshold
-BAND_TOP = 105000.0       # taper / reduced-rate band top
+BAND_TOP = 105000.0       # relief band top
 
 TABLE_LABELS = {
     "raise100k": "Raise threshold to GBP100,000",
-    "taper": "Graduated taper [85k,127.5k]",
-    "taper_flat50": "Flat 50% marginal taper [85k,127.5k]",
-    "rate10": "Reduced rate 10% [85k,105k]",
-    "rate15": "Reduced rate 15% [85k,105k]",
+    "taper": "Linear taper [85k,127.5k]",
+    "taper_flat50": "Constant 50% taper [85k,127.5k]",
+    "rate10": "10% relief band [85k,105k]",
+    "rate15": "15% relief band [85k,105k]",
 }
 LEVERS = {
     "raise100k": "Location",
     "taper": "Shape (phase-in)",
     "taper_flat50": "Shape (constant marginal)",
-    "rate10": "Rate (step)",
-    "rate15": "Rate (step)",
+    "rate10": "Relief (remits 50%)",
+    "rate15": "Relief (remits 75%)",
 }
 
 
@@ -172,7 +172,7 @@ def main():
     p(f"      as % of VAT base           :  {pct_direct:+.3f}%")
     p(f"  (B) SMOOTH counterfactual      :  {rev_smooth_m:+.1f} m   "
       f"firms {firms_smooth_k:+.1f} (000s)")
-    p("  HEADLINE (adopt A)             :  "
+    p("  USED IN THE PAPER (A)          :  "
       f"{rev_direct_m:+.0f} m   firms {firms_direct_k:+.1f} (000s)")
     p("")
     p("--- Schedule reforms (computed on the SAME repo-generated base) -----")
@@ -182,7 +182,7 @@ def main():
           f"affected firms {row['firms_k']:+.1f} (000s)")
     p("")
     p("=" * 72)
-    p("CORRECTED tab:schedule_costs  (repo-generated GBP85k, 2023-24 unaged)")
+    p("Table tab:schedule_costs  (repo-generated GBP85k, 2023-24 unaged)")
     p("=" * 72)
     p(f"{'Reform':<42}{'Lever':<26}{'Static (GBPm)':>14}")
     p("-" * 82)
@@ -193,7 +193,7 @@ def main():
     p("")
     p("Firm-in-band counts:")
     p(f"  Raise-to-100k band (85k,100k]: {-firms_direct_k*1000:,.0f} firms released")
-    p(f"  Reduced-rate band (85k,105k]: {firms_band_85_105:,.0f} firms")
+    p(f"  Relief band (85k,105k]: {firms_band_85_105:,.0f} firms")
     p(f"  Taper band (85k,127.5k]: {firms_band_taper:,.0f} firms")
 
     text = "\n".join(lines)
