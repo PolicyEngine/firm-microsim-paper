@@ -427,7 +427,14 @@ def run_checks(full: dict, cut: dict, engine: Engine) -> dict:
     part = cut["2023-24"]
     headline = full["2023-24"].anchor_reform()["policyengine_impact_m"]
     kept = full["2023-24"].anchor_reform(retain_voluntary=True)["policyengine_impact_m"]
-    was_liable = {side: part.firms["mandatory"].to_numpy() for side in ("baseline", "policy")}
+    # ASSUMPTION: liability before the data year is not observed. ``statutory``
+    # takes no registrant at or below the data-year threshold to have ever been
+    # liable; ``statutory_all`` takes every one of them to have been. One year
+    # of data cannot say which is right, so both are run.
+    start = {"statutory": part.firms["mandatory"].to_numpy(),
+             "statutory_all": (part.firms["mandatory"] | part.firms["voluntary"]).to_numpy()}
+    was_liable = {(name, side): flag for name, flag in start.items()
+                  for side in ("baseline", "policy")}
     for i, fy in enumerate(FISCAL_YEARS):
         year = int(fy["year"][:4])
         case = Case(part, part._growth(fy["year"]))
@@ -444,8 +451,8 @@ def run_checks(full: dict, cut: dict, engine: Engine) -> dict:
             totals["paper", side] = paper_reg
             totals["headline", side] = out
             variants = {"kept": case.flags("kept"),
-                        # The Act: liable last year by its own turnover history.
-                        "statutory": (flags[0], was_liable[side])}
+                        # Paras 1 and 4 followed year by year from each start.
+                        **{name: (flags[0], was_liable[name, side]) for name in start}}
             for name, (vol, liable) in variants.items():
                 rows = np.flatnonzero(
                     case.scope & ((vol != flags[0]) | (liable != flags[1])))
@@ -460,12 +467,13 @@ def run_checks(full: dict, cut: dict, engine: Engine) -> dict:
                  != case.paper(t, GAP, retain_voluntary=True)).sum())
             # Paragraphs 1 and 4, year by year: liable above the threshold, or
             # still liable from last year above the deregistration threshold.
-            now = case.scope & ((case.y > t) | (was_liable[side] & (case.y > d)))
-            status = totals["statutory", side]["firm_vat_registered"]
-            off = status != (now | (flags[0] & case.scope))
-            seen[-1]["statutory_path"] = causes(case, off, t, d)
-            was_liable[side] = now
-        for name in ("headline", "kept", "statutory"):
+            for name in start:
+                now = case.scope & ((case.y > t) | (was_liable[name, side] & (case.y > d)))
+                status = totals[name, side]["firm_vat_registered"]
+                off = status != (now | (flags[0] & case.scope))
+                seen[-1][f"{name}_path"] = causes(case, off, t, d)
+                was_liable[name, side] = now
+        for name in ("headline", "kept", *start):
             line[f"engine_{name}_m"] = revenue_m(
                 case, totals[name, "policy"]["firm_vat"] - totals[name, "baseline"]["firm_vat"])
         # Statutory less headline, by the firm's status at the data year.
@@ -600,20 +608,28 @@ def report(res: dict, prov: dict) -> str:
     W("")
     W("Anchor: GBP90,000 against the counterfactual path, 2023-24 vintage")
     W(rule)
-    W(f"  {'':<9}{'headline':>20}{'voluntary kept':>20}{'statutory status':>18}")
-    W(f"  {'year':<9}{'paper':>10}{'engine':>10}{'paper':>10}{'engine':>10}{'engine':>18}")
+    W(f"  {'':<9}{'headline':>20}{'voluntary kept':>20}{'every firm free':>20}")
+    W(f"  {'':<49}{'to leave has left':>20}")
+    W(f"  {'year':<9}{'paper':>10}{'engine':>10}{'paper':>10}{'engine':>10}{'engine':>20}")
     for r in res["anchor"]:
         W(f"  {r['year']:<9}{r['paper_headline_all_firms_m']:>10.1f}{r['engine_headline_m']:>10.1f}"
           f"{r['paper_kept_all_firms_m']:>10.1f}{r['engine_kept_m']:>10.1f}"
-          f"{r['engine_statutory_m']:>18.1f}")
+          f"{r['engine_statutory_m']:>20.1f}")
     W("  Firms leaving (weighted), headline: " + ", ".join(
         f"{r['released_paper']:,.0f}" for r in res["anchor"]))
-    W("  Firms leaving (weighted), statutory status: " + ", ".join(
+    W("  Firms leaving (weighted), last column: " + ", ".join(
         f"{r['statutory_released_firms']:,.0f}" for r in res["anchor"]))
     for key, text in (("voluntary", "voluntary at the data year"),
                       ("mandatory", "above the threshold at the data year")):
-        W(f"  Statutory less headline, firms {text}: " + ", ".join(
+        W(f"  Last column less headline, firms {text}: " + ", ".join(
             f"{r[f'statutory_less_headline_{key}_m']:+.1f}" for r in res["anchor"]))
+    W("  The last column is one end of a range, not the Act applied to the data (see below).")
+    W("")
+    W("  Every firm free to leave has left, under both histories before the data year:")
+    W(f"  {'year':<9}{'none ever liable':>20}{'all had been liable':>22}")
+    for r in res["anchor"]:
+        W(f"  {r['year']:<9}{r['engine_statutory_m']:>20.1f}{r['engine_statutory_all_m']:>22.1f}")
+    W("  'None' and 'all' refer to registrants at or below the threshold at the data year.")
     W("")
     W("Differences and what the law says (VATA 1994; Sch. = Schedule 1)")
     W(rule)
@@ -633,18 +649,22 @@ def report(res: dict, prov: dict) -> str:
         "    either amount is not held registered, and one that registered by choice there",
         "    was never liable.",
         "  Single precision. Not a legal difference. The engine stores money in 32 bits.",
-        "  Who the deregistration threshold holds. A REAL DISAGREEMENT, in the anchor",
-        "    from 2025-26 on. The paper keeps every data-year registrant registered above the",
-        "    deregistration threshold, voluntary ones included. Para 4(1) covers a person",
-        "    who 'has become liable'. A voluntary registrant (para 9) whose supplies never",
-        "    passed the threshold in force has not, and may cancel on request (para 13(1)).",
-        "    Para 13(4) and (6) bar that only while it would otherwise have to register.",
-        "    A firm that left in an earlier year must register again only once its supplies",
-        "    exceed the higher threshold (para 1(1)); the paper brings it back at the lower.",
-        "    The law supports the engine's rule, whose flag is defined as liability, not",
-        "    registration. The column 'statutory status' sets that flag year by year from",
-        "    paras 1 and 4. The other columns feed the engine the paper's convention, so",
-        "    their agreement does not test that convention.",
+        "  Firms free to leave in an earlier year. A REAL DISAGREEMENT, in the anchor from",
+        "    2025-26 on. Most firms the paper holds between GBP88,000 and GBP90,000 in 2025-26",
+        "    had supplies of GBP88,000 or less in 2024-25. A liable trader ceased to be liable",
+        "    then (para 4(1)); one registered by choice (para 9) was not liable. Either could",
+        "    cancel on request (para 13(1), subject to 13(4) and (6)), and once off the",
+        "    register must return only when supplies exceed GBP90,000 (para 1(1)). The paper",
+        "    counts these firms as leaving in 2024-25 and as registered again in 2025-26.",
+        "    The last column follows paras 1 and 4 year by year and takes every firm free",
+        "    to leave to have left. Cancellation is on request, so for this group it is one",
+        "    end of a range. The headline is the other end: all of them on the register.",
+        "    ASSUMPTION that one year of data cannot test: no registrant at or below the",
+        "    data-year threshold had ever been liable. The second table also gives the",
+        "    opposite case. Past liability does not explain the gap to the headline in",
+        "    2025-26; whether firms that left are back on the register does.",
+        "    The first four columns feed the engine the paper's convention, so their",
+        "    agreement does not test that convention.",
         "  Menu row. The raise to GBP100,000 moves the deregistration threshold to",
         "    GBP100,000 too. The Act sets the two amounts separately (paras 1 and 4); by",
         "    order they have been GBP2,000 apart since April 2010. The second row keeps",
