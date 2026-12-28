@@ -7,57 +7,57 @@ National Accounts basis), by fiscal year; the paper does not convert between the
 baseline column = counterfactual threshold path (85/85/87/89/92k).
 --------------------------------------------------------------------------
    year  hmrc_impact_m  policyengine_impact_m
-2024-25         -150.0                 -249.9
-2025-26         -185.0                 -234.4
-2026-27         -125.0                 -200.1
-2027-28          -50.0                  -65.2
-2028-29           65.0                  122.9
+2024-25         -150.0                 -250.0
+2025-26         -185.0                 -236.1
+2026-27         -125.0                 -199.4
+2027-28          -50.0                  -64.9
+2028-29           65.0                  124.0
 
 Release decomposition (headline; liability GBPm of firms registered under the
 baseline threshold but not under GBP90k, by data-year status):
-  2024-25: released 36,308 firms; voluntary-at-data-year 207.2m, mandatory-at-data-year 18.3m, not-registered-at-data-year 24.3m
-  2025-26: released 33,784 firms; voluntary-at-data-year 196.8m, mandatory-at-data-year 0.0m, not-registered-at-data-year 37.5m
-  2026-27: released 28,914 firms; voluntary-at-data-year 176.5m, mandatory-at-data-year 0.0m, not-registered-at-data-year 23.6m
-  2027-28: released 9,286 firms; voluntary-at-data-year 58.2m, mandatory-at-data-year 0.0m, not-registered-at-data-year 6.9m
+  2024-25: released 36,342 firms; voluntary-at-data-year 204.0m, mandatory-at-data-year 18.6m, not-registered-at-data-year 27.3m
+  2025-26: released 34,031 firms; voluntary-at-data-year 195.0m, mandatory-at-data-year 0.0m, not-registered-at-data-year 41.1m
+  2026-27: released 28,911 firms; voluntary-at-data-year 174.6m, mandatory-at-data-year 0.0m, not-registered-at-data-year 24.8m
+  2027-28: released 9,289 firms; voluntary-at-data-year 57.8m, mandatory-at-data-year 0.0m, not-registered-at-data-year 7.1m
   2028-29: released 0 firms; voluntary-at-data-year 0.0m, mandatory-at-data-year 0.0m, not-registered-at-data-year 0.0m
 
 Deregistration-threshold sensitivity: the headline releases registered
 firms only up to the GBP88k deregistration threshold ((85k, 88k] in the
 raise years). Releasing the whole (baseline, 90k] band instead (gap = 0):
-  2024-25: whole-band release -346.3m
-  2025-26: whole-band release -382.4m
-  2026-27: whole-band release -217.7m
-  2027-28: whole-band release -65.1m
+  2024-25: whole-band release -347.8m
+  2025-26: whole-band release -382.9m
+  2026-27: whole-band release -217.3m
+  2027-28: whole-band release -65.0m
   2028-29: whole-band release +130.1m
 
 Voluntary-retention sensitivity (anchor, per year): headline assumes
 every released firm deregisters (full liability lost). If the Liu et
 al. (2021) voluntary share (43%) of released-firm liability is
 retained, the impact scales accordingly:
-  2024-25: headline -249.9m -> retention-adjusted -142.4m (HMRC -150m)
-  2025-26: headline -234.4m -> retention-adjusted -133.6m (HMRC -185m)
-  2026-27: headline -200.1m -> retention-adjusted -114.1m (HMRC -125m)
-  2027-28: headline -65.2m -> retention-adjusted -37.1m (HMRC -50m)
-  2028-29: headline +122.9m -> retention-adjusted +122.9m (HMRC +65m)
+  2024-25: headline -250.0m -> retention-adjusted -142.5m (HMRC -150m)
+  2025-26: headline -236.1m -> retention-adjusted -134.6m (HMRC -185m)
+  2026-27: headline -199.4m -> retention-adjusted -113.6m (HMRC -125m)
+  2027-28: headline -64.9m -> retention-adjusted -37.0m (HMRC -50m)
+  2028-29: headline +124.0m -> retention-adjusted +124.0m (HMRC +65m)
 
 Fixed-preference sensitivity: baseline voluntary registrants keep their
 registration wherever the threshold moves (treats the frame's ~89% below-
 threshold registered share as revealed preference; part of that share
 arises because VAT registration is itself a route into the frame):
-  2024-25: fixed-preference -42.6m
-  2025-26: fixed-preference -37.5m
-  2026-27: fixed-preference -23.6m
-  2027-28: fixed-preference -6.9m
-  2028-29: fixed-preference +13.5m
+  2024-25: fixed-preference -45.9m
+  2025-26: fixed-preference -41.1m
+  2026-27: fixed-preference -24.8m
+  2027-28: fixed-preference -7.1m
+  2028-29: fixed-preference +14.9m
 
 Not-registered firms (anchor, both ends): the headline treats every frame
 firm not registered at the data year as liable once above a threshold. If
 none of them ever becomes liable, the impact is:
-  2024-25: certain-liability -249.9m, never-liable -225.6m
-  2025-26: certain-liability -234.4m, never-liable -196.8m
-  2026-27: certain-liability -200.1m, never-liable -176.5m
-  2027-28: certain-liability -65.2m, never-liable -58.2m
-  2028-29: certain-liability +122.9m, never-liable +109.4m
+  2024-25: certain-liability -250.0m, never-liable -222.7m
+  2025-26: certain-liability -236.1m, never-liable -195.0m
+  2026-27: certain-liability -199.4m, never-liable -174.6m
+  2027-28: certain-liability -64.9m, never-liable -57.8m
+  2028-29: certain-liability +124.0m, never-liable +109.1m
 
 Threshold sweep (2024-25 vintage, GBP 90k baseline, 2025-26 fiscal year)
 method: direct mechanical reclassification of in-scope VAT firms; voluntary
@@ -65,39 +65,39 @@ registrants below the data-year threshold held registered, firms aged across
 it released unless gap-protected; turnover and liability aged together
 --------------------------------------------------------------------------
  threshold_k  revenue_change_m  firms_change_k
-        70.0        186.774792       29.355067
-        75.0        143.598059       21.880113
-        80.0         97.738237       14.448804
-        85.0         50.356711        7.244102
+        70.0        170.640014       26.649001
+        75.0        132.727802       20.094808
+        80.0         91.464630       13.440613
+        85.0         46.476778        6.653161
         90.0          0.000000        0.000000
-        95.0       -190.891620      -27.381047
-       100.0       -445.123111      -65.909644
-       105.0       -687.688868      -99.897289
-       110.0       -847.887547     -120.897448
-       115.0      -1014.211759     -141.037416
-       120.0      -1190.137379     -161.691908
+        95.0       -182.593594      -26.017235
+       100.0       -430.844977      -64.219277
+       105.0       -664.650052      -96.868095
+       110.0       -827.702787     -118.489968
+       115.0       -998.656868     -139.281430
+       120.0      -1175.407349     -160.072826
 
 Sweep rows at both ends of the not-registered assumption (GBPm, 000s firms):
-  GBP 70k: never-liable +0.0m (+0.0k firms), certain-liability +186.8m (+29.4k firms)
-  GBP 75k: never-liable +0.0m (+0.0k firms), certain-liability +143.6m (+21.9k firms)
-  GBP 80k: never-liable +0.0m (+0.0k firms), certain-liability +97.7m (+14.4k firms)
-  GBP 85k: never-liable +0.0m (+0.0k firms), certain-liability +50.4m (+7.2k firms)
+  GBP 70k: never-liable +0.0m (+0.0k firms), certain-liability +170.6m (+26.6k firms)
+  GBP 75k: never-liable +0.0m (+0.0k firms), certain-liability +132.7m (+20.1k firms)
+  GBP 80k: never-liable +0.0m (+0.0k firms), certain-liability +91.5m (+13.4k firms)
+  GBP 85k: never-liable +0.0m (+0.0k firms), certain-liability +46.5m (+6.7k firms)
   GBP 90k: never-liable +0.0m (+0.0k firms), certain-liability +0.0m (+0.0k firms)
-  GBP 95k: never-liable -171.6m (-24.7k firms), certain-liability -190.9m (-27.4k firms)
-  GBP 100k: never-liable -425.9m (-63.3k firms), certain-liability -445.1m (-65.9k firms)
-  GBP 105k: never-liable -668.4m (-97.3k firms), certain-liability -687.7m (-99.9k firms)
-  GBP 110k: never-liable -828.6m (-118.3k firms), certain-liability -847.9m (-120.9k firms)
-  GBP 115k: never-liable -995.0m (-138.4k firms), certain-liability -1,014.2m (-141.0k firms)
-  GBP 120k: never-liable -1,170.9m (-159.0k firms), certain-liability -1,190.1m (-161.7k firms)
+  GBP 95k: never-liable -165.2m (-23.6k firms), certain-liability -182.6m (-26.0k firms)
+  GBP 100k: never-liable -413.4m (-61.8k firms), certain-liability -430.8m (-64.2k firms)
+  GBP 105k: never-liable -647.2m (-94.5k firms), certain-liability -664.7m (-96.9k firms)
+  GBP 110k: never-liable -810.3m (-116.1k firms), certain-liability -827.7m (-118.5k firms)
+  GBP 115k: never-liable -981.2m (-136.9k firms), certain-liability -998.7m (-139.3k firms)
+  GBP 120k: never-liable -1,158.0m (-157.7k firms), certain-liability -1,175.4m (-160.1k firms)
   Rows below GBP 90k: within the frame the certain-liability figure is an
   upper bound; businesses outside the frame are not costed.
 
-Total VAT revenue at GBP 90k, 2025-26: 185.2bn
-Total VAT revenue at GBP 90k, 2026-27: 190.0bn
+Total VAT revenue at GBP 90k, 2025-26: 185.0bn
+Total VAT revenue at GBP 90k, 2026-27: 189.7bn
 
 Bases and calibration-target comparison
 --------------------------------------------------------------------------
-  2023-24: in-scope base (> threshold, unaged) = 175.1bn; model-implied voluntary below-threshold remittance = 2.5bn (not calibrated)
-  2024-25: in-scope base (> threshold, unaged) = 181.5bn; model-implied voluntary below-threshold remittance = 2.6bn (not calibrated)
+  2023-24: in-scope base (> threshold, unaged) = 173.2bn; model-implied voluntary below-threshold remittance = 2.4bn (not calibrated)
+  2024-25: in-scope base (> threshold, unaged) = 181.2bn; model-implied voluntary below-threshold remittance = 2.6bn (not calibrated)
 
 Sweep thresholds: [70000, 75000, 80000, 85000, 90000, 95000, 100000, 105000, 110000, 115000, 120000]

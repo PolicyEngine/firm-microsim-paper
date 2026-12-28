@@ -20,18 +20,18 @@ Results
 -------
     E_true      E_hat  recovery  y_R_hat  censored    b_hat  E_net_hat  net_rec   b_llat
 ----------------------------------------------------------------------------------------
-     2,000      2,305   115.2%   100.00       yes  +0.0164     +2,305  115.2%   +0.256
-     5,000      5,765   115.3%   100.00       yes  +0.0412     +5,765  115.3%   +0.642
-     8,000      9,231   115.4%   100.00       yes  +0.0661     +9,231  115.4%   +1.033
+     2,000      2,306   115.3%   100.00       yes  +0.0164     +2,306  115.2%   +0.256
+     5,000      5,767   115.3%   100.00       yes  +0.0412     +5,767  115.3%   +0.642
+     8,000      9,235   115.4%   100.00       yes  +0.0661     +9,235  115.4%   +1.032
 
 Baseline (null, no injection): b=+0.0000  E=1  y_R=100.00
 Largest change between neighbouring £1k bins of the baseline: 1.6%.
 net_rec = (E_net_hat - baseline E_net) / E_true.
-True marginal buncher: y_R = 112. Mean recovery: 115.3% (monotone in E_true: True).
+True marginal buncher: y_R = 112. Mean recovery: 115.4% (monotone in E_true: True).
 
 Reading
 -------
-Recovery of the injected excess ranges from 115.2% to 115.4% across the 3
+Recovery of the injected excess ranges from 115.3% to 115.4% across the 3
 injections. Measured as the change in net excess over the null baseline,
 the estimator returns 115% of each injection. Both gross and net recovery
 exceed 100%: in this design the estimator overstates the injected

@@ -27,13 +27,13 @@ Results
 -------
 population                         b            E        E_net   b_llat     y_R
 -------------------------------------------------------------------------------
-ACTUAL (control)             +0.0219        9,652       +3,431   +0.363  100.00 censored
+ACTUAL (control)             +0.0257        9,827       +4,008   +0.425  100.00 censored
 PLACEBO A (seam-free)        +0.0000            1           +1   +0.000  100.00 censored
 PLACEBO B (both changes)     -0.0182          384       -2,919   -0.292  100.00 censored
 Placebo B: not rerun on this commit; values from the #64 build, which dropped the OBR rows and smoothed the HMRC bands together.
 
 Density step at £85k ((80,85] vs (85,90] per £1k):
-  ACTUAL   below=11,821 above=10,791 step=+9.5%
-  PLACEBO A below=9,205 above=8,965 step=+2.7%
-Largest change between neighbouring £1k bins: actual 43.3%, Placebo A 1.6%.
+  ACTUAL   below=11,819 above=10,803 step=+9.4%
+  PLACEBO A below=9,216 above=8,981 step=+2.6%
+Largest change between neighbouring £1k bins: actual 44.7%, Placebo A 1.6%.
 
