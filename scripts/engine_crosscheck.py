@@ -180,10 +180,14 @@ class Engine:
             dataset=UKSingleYearDataset(
                 person=pd.DataFrame(
                     {"person_id": [1], "person_benunit_id": [1],
-                     "person_household_id": [1], "age": [40]}
+                     "person_household_id": [1], "age": [40],
+                     "employment_income": [0.0]}
                 ),
                 benunit=pd.DataFrame({"benunit_id": [1]}),
-                household=pd.DataFrame({"household_id": [1], "household_weight": [1.0]}),
+                household=pd.DataFrame(
+                    {"household_id": [1], "household_weight": [1.0], "region": "LONDON",
+                     "rent": 0.0, "tenure_type": "OWNED_OUTRIGHT", "council_tax": 0.0}
+                ),
                 fiscal_year=min(DATA_YEAR.values()),
                 firm=pd.DataFrame({"firm_id": np.arange(chunk)}),
             )
@@ -620,18 +624,21 @@ def report(res: dict, prov: dict) -> str:
           f"engine {'yes' if r['engine'] else 'no'}")
     for name, text in CAUSES.items():
         W(f"  {total[name]:>3} firm-level registration differences: {text}")
+    agree = all(r["paper"] == r["engine"] for r in res["edge_probe"])
+    W("  Inequality. " + ("Both sides follow the law" if agree else "The law supports the engine")
+      + ": a trader must register when")
     for line in (
-        "  Inequality. The law supports the engine: a trader must register when supplies",
-        "    have 'exceeded' the threshold (Sch. para 1(1)(a)) and ceases to be liable when",
-        "    they 'will not exceed' the lower one (para 4(1)). A firm exactly at either",
-        "    amount is not held registered, and one that registered by choice there was",
-        "    never liable.",
+        "    supplies have 'exceeded' the threshold (Sch. para 1(1)(a)) and ceases to be",
+        "    liable when they 'will not exceed' the lower one (para 4(1)). A firm exactly at",
+        "    either amount is not held registered, and one that registered by choice there",
+        "    was never liable.",
         "  Single precision. Not a legal difference. The engine stores money in 32 bits.",
-        "  Who the deregistration threshold holds. A REAL DISAGREEMENT, in the anchor from",
-        "    2025-26 only. The paper keeps every data-year registrant registered above the",
+        "  Who the deregistration threshold holds. A REAL DISAGREEMENT, in the anchor",
+        "    from 2025-26 on. The paper keeps every data-year registrant registered above the",
         "    deregistration threshold, voluntary ones included. Para 4(1) covers a person",
         "    who 'has become liable'. A voluntary registrant (para 9) whose supplies never",
         "    passed the threshold in force has not, and may cancel on request (para 13(1)).",
+        "    Para 13(4) and (6) bar that only while it would otherwise have to register.",
         "    A firm that left in an earlier year must register again only once its supplies",
         "    exceed the higher threshold (para 1(1)); the paper brings it back at the lower.",
         "    The law supports the engine's rule, whose flag is defined as liability, not",
