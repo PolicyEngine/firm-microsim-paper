@@ -215,7 +215,7 @@ def _static(c: Manifest) -> None:
     nogap = [float(x) for x in re.findall(r"whole-band release ([+-][\d.]+)m", sw)]
     fixed = [float(x) for x in re.findall(r"fixed-preference ([+-][\d.]+)m", sw)]
     for key, lab, vals in (
-        ("anchor_headline", "Headline: every released firm deregisters", head),
+        ("anchor_headline", "Firms that could leave in 2024--25 are back on the register in 2025--26", head),
         ("anchor_never_liable", "Unregistered firms never become liable", never),
         ("anchor_retention", r"43\% of released liability retained", ret),
         ("anchor_nogap", "No deregistration threshold", nogap),
@@ -227,15 +227,15 @@ def _static(c: Manifest) -> None:
               tex, allow_zero=True)
     c.add("anchor_never_2526", art, "never-liable 2025-26", never[1],
           f"figure falls to {_signed_pounds(never[1])}", tex)
-    for key, v in (("anchor_2526", head[1]), ("anchor_ret_2526", ret[1])):
-        for f in (tex, "Sections/intro.tex", "Sections/conclusion.tex"):
-            # The introduction states costs, without a sign.
-            tex_v = f"\\pounds{abs(v):.0f}m when" if "intro" in f else _signed_pounds(v)
-            c.add(f"{key}_{f.split('/')[1][:-4]}", art, "2025-26", v, tex_v, f)
+    for f, tex_v in ((tex, f"gives {_signed_pounds(head[1])}. The second"),
+                     # The introduction states costs, without a sign.
+                     ("Sections/intro.tex", f"The cost is \\pounds{abs(head[1]):.0f}m if"),
+                     ("Sections/conclusion.tex", f"{_signed_pounds(head[1])} if back")):
+        c.add(f"anchor_2526_{f.split('/')[1][:-4]}", art, "2025-26", head[1], tex_v, f)
     low, high = fixed[1], nogap[1]
     for f, words in (("Sections/intro.tex", "\\pounds{}m and \\pounds{}m"),
                      (tex, "$-\\pounds{}$m and $-\\pounds{}$m"),
-                     ("Sections/conclusion.tex", "$-\\pounds{}$m to $-\\pounds{}$m under other")):
+                     ("Sections/conclusion.tex", "$-\\pounds{}$m to $-\\pounds{}$m across conventions")):
         c.add(f"anchor_range_{f.split('/')[1][:-4]}", art, "fixed-preference and whole-band 2025-26",
               [low, high], words.format(f"{abs(low):.0f}", f"{abs(high):.0f}"), f)
     c.add("anchor_fixed_2526", art, "fixed-preference 2025-26", fixed[1], f"only {_signed_pounds(fixed[1])}", tex,
@@ -505,15 +505,40 @@ def _conventions(c: Manifest) -> None:
     act = [float(x) for x in re.findall(r"^  20\d\d-\d\d(?:\s+-?[\d.]+){4}\s+(-?[\d.]+)$", eng, re.M)]
     if len(act) != 5:
         raise ValueError(f"statutory status: expected five years, found {len(act)}")
-    lab = "The Act's test for who may leave"
-    # The text gives a range over the other conventions; the Act's test must lie in it.
+    lab = "Every firm free to leave has left and stayed out"
+    # The text gives a range over the conventions; this row must lie in it.
     outer = re.findall(r"2025-26: (?:whole-band release|fixed-preference) ([+-][\d.]+)m", _read("static_sweep.txt"))
     if len(outer) != 2 or not min(map(float, outer)) <= act[1] <= max(map(float, outer)):
         raise ValueError("the range of conventions for 2025-26 in the text no longer holds")
     c.add("anchor_act", art, "column 'statutory status'", act,
           f"{lab} & " + " & ".join(_signed(round(v)) for v in act) + r" \\", tex)
-    c.add("anchor_act_2526", art, "column 'statutory status', 2025-26", act[1],
-          f"the figure is {_signed_pounds(act[1])}", tex)
+    for f, words in ((tex, f"gives {_signed_pounds(act[1])}. Cancellation"),
+                     ("Sections/intro.tex", f"\\pounds{abs(act[1]):.0f}m if they"),
+                     ("Sections/conclusion.tex", f"{_signed_pounds(act[1])} if they stay out")):
+        c.add(f"anchor_act_2526_{f.split('/')[1][:-4]}", art, "column 'statutory status', 2025-26", act[1], words, f)
+    years = {}
+    for key, lab_ in (("first", "headline"), ("second", "statutory status")):
+        n = _one(rf"Firms leaving \(weighted\), {lab_}: (.+)$", eng).group(1)
+        years[key] = [_num(x) for x in re.split(r",\s", n)]
+        if len(years[key]) != 5:
+            raise ValueError(f"firms leaving, {lab_}: expected five years")
+        c.add(f"anchor_mean_leaving_{key}", art, f"Firms leaving (weighted), {lab_}", years[key],
+              f"{_tex_int(round(sum(years[key]) / 5, -3))}"
+              + (" a year in the first row" if key == "first" else " in the second"), tex, allow_zero=True)
+    # Past liability: the same path if every registrant had been liable before the data year.
+    m = _one(r"if every registrant had been liable before the data year: (-?[\d., -]+)$", eng)
+    liable = [float(x) for x in m.group(1).split(",")]
+    if [round(a) for a, b in zip(act, liable) if round(a) != round(b)] != [round(act[2])]:
+        raise ValueError("past liability moves a year other than 2026-27; the text says only that one")
+    c.add("anchor_past_liability", art, m.re.pattern, [act[2], liable[2]],
+          f"2026--27: {_signed_pounds(act[2])} if no firm", tex)
+    c.add("anchor_past_liability_all", art, m.re.pattern, liable[2],
+          f"{_signed_pounds(liable[2])} if all had been", tex)
+    ret = float(_one(r"2025-26: headline -[\d.]+m -> retention-adjusted (-[\d.]+)m", _read("static_sweep.txt")).group(1))
+    head = float(_one(r"2025-26: headline (-[\d.]+)m -> retention", _read("static_sweep.txt")).group(1))
+    kept = act[1] * ret / head
+    c.add("anchor_act_retention", art, "statutory status 2025-26 at the retention row's share", [act[1], ret, head],
+          f"into\n{_signed_pounds(kept)}", tex)
     m = _one(r"^  deregistration at GBP98,000\s+-([\d.]+)", eng)
     c.add("raise_with_gap", art, m.re.pattern, m.group(1),
           f"costs \\pounds{float(m.group(1)):.0f}m.)", tex)

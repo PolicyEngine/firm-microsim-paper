@@ -9,8 +9,8 @@ turnover at or below the data-year threshold $T_0$ (voluntary registrants).
 
 \paragraph{The registration rule.} A firm must register when its turnover \emph{exceeds} the threshold
 $T$. A firm that has become liable stays registered while its turnover exceeds the deregistration
-threshold $T-g$, where $g=\pounds2{,}000$ \citep[Schedule~1, paragraphs~1 and~4]{vata1994}. I apply that test to every firm
-registered in the data year. Revenue is
+threshold $T-g$, where $g=\pounds2{,}000$ \citep[Schedule~1, paragraphs~1 and~4]{vata1994}. I apply that test to every firm registered in the
+data year, and to each year on its own (convention~2). Revenue is
 \[
   R(T) \;=\; \sum_i w_i\, v_i\, s_i \,
   \mathbf{1}\bigl\{\, z_i > T \;\lor\; (q_i \land z_i > T-g)
@@ -21,9 +21,16 @@ costings rest on six conventions.
 \begin{enumerate}
 \item A firm that may deregister does so. Deregistration is the trader's choice, so this
 is a convention. Table~\ref{tab:anchor} shows alternatives.
-\item The deregistration threshold holds every firm registered in the data year. The Act holds only firms that have become
-liable to register. A voluntary registrant that never passed the threshold may cancel on request, whatever its turnover below
-the threshold \citep[Schedule~1, paragraph~13(1)]{vata1994}. Table~\ref{tab:anchor} gives the figures under the Act's test as well.
+\item Each year is taken on its own. A firm registered in the data year is on the register in every year in which its turnover
+exceeds the deregistration threshold, even if it could have left the year before. This is a simplification of the model. The Act
+does not require it. Under the Act a firm ceases to be liable when its expected turnover is at or below the deregistration
+threshold, and a firm that registered by choice was not liable in the first place. Either may have its registration cancelled on
+request. Once out, it must register again only when its turnover exceeds the registration threshold
+\citep[Schedule~1, paragraphs~1, 4, 9 and~13(1)]{vata1994}. HMRC's manual says that voluntary registrants may cancel at any
+time \citep{hmrc_vatdreg}.\footnote{HMRC's public guidance gives one rule for all traders: a business may ask to cancel if its
+taxable turnover falls below \pounds88{,}000 (\url{https://www.gov.uk/register-for-vat/cancel-your-registration}). It does not
+mention voluntary registrants. The account in the text is my reading of the Act and not a ruling.} Table~\ref{tab:anchor} gives
+both cases.
 \item Voluntary registrants stay registered while their turnover is at or below $T_0$. One whose turnover grows
 past $T_0$ is treated like any other registered firm.
 \item An unregistered frame firm below the threshold becomes liable once a
@@ -78,8 +85,8 @@ bases: the model gives liability for the year, and I do not convert between the 
 \begin{table}[htbp]
 \centering
 \caption{Raising the threshold from \pounds85{,}000 to \pounds90{,}000: published costing and model
-conventions (\pounds m). Sources: Spring Budget 2024 policy costings; \texttt{results/static\_sweep.txt}; last row,
-\texttt{results/engine\_crosscheck.txt}.}
+conventions (\pounds m). Sources: Spring Budget 2024 policy costings; \texttt{results/static\_sweep.txt}; second model row,
+\texttt{results/engine\_crosscheck.txt}. The other model rows are variants of the first.}
 \label{tab:anchor}
 \small
 \begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
@@ -88,32 +95,44 @@ conventions (\pounds m). Sources: Spring Budget 2024 policy costings; \texttt{re
 \midrule
 HMRC, published & $-150$ & $-185$ & $-125$ & $-50$ & $+65$ \\
 \midrule
-Headline: every released firm deregisters & $-250$ & $-234$ & $-200$ & $-65$ & $+123$ \\
+Firms that could leave in 2024--25 are back on the register in 2025--26 & $-250$ & $-234$ & $-200$ & $-65$ & $+123$ \\
+Every firm free to leave has left and stayed out & $-250$ & $-371$ & $-218$ & $-65$ & $+103$ \\
 Unregistered firms never become liable & $-226$ & $-197$ & $-176$ & $-58$ & $+109$ \\
 43\% of released liability retained & $-142$ & $-134$ & $-114$ & $-37$ & $+123$ \\
 No deregistration threshold & $-346$ & $-382$ & $-218$ & $-65$ & $+130$ \\
 Voluntary registrants all stay & $-43$ & $-38$ & $-24$ & $-7$ & $+14$ \\
-The Act's test for who may leave & $-250$ & $-371$ & $-218$ & $-65$ & $+103$ \\
+
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The model's 2025--26 figure is $-\pounds234$m when every released firm deregisters and $-\pounds134$m with 43\%
-of released liability retained. HMRC's is $-\pounds185$m. The other
-conventions give between $-\pounds38$m and $-\pounds382$m. I chose the conventions, so this is a
-consistency check, not a validation. The 43\% is a share of \emph{firms} among
+For 2025--26 the conventions give between $-\pounds38$m and $-\pounds382$m. HMRC's figure of $-\pounds185$m lies inside that
+range. I chose the conventions, so this is a consistency check, not a validation. How close a row is to HMRC's figure
+says nothing about whether its convention is right.
+
+The first two model rows both assume that every firm free to leave VAT does so. They differ in what happens a year later. Most
+firms with turnover between \pounds88{,}000 and \pounds90{,}000 in 2025--26 had \pounds88{,}000 or less in 2024--25 and could
+have left then. The first row has all of them back on the register in 2025--26 and gives $-\pounds234$m. The second has all of
+them out and gives $-\pounds371$m. Cancellation is on request, and I found no source on how many firms ask, so the data do not
+show which is closer. Past liability is not observed either, but it moves only 2026--27: $-\pounds218$m if no firm at or below
+\pounds85{,}000 in the data year had ever been liable, as in the table, and $-\pounds231$m if all had been.
+
+The retention row keeps 43\% of the liability released in the first row. The same share would turn the $-\pounds371$m into
+$-\pounds211$m. The 43\% is a share of \emph{firms} among
 companies below the threshold in \citet{liuetal2021}'s sample. I apply it to
 \emph{liability}, and to firms just released, which is a different quantity.
 
-The released group explains why the conventions differ so much. Turnover is aged forward,
+The variants differ because of who is in the released group. This paragraph describes the first row. Turnover is aged forward,
 so the firms between \pounds85{,}000 and \pounds88{,}000 were mostly below \pounds85{,}000 in the data
 year. Of the liability released in 2025--26, 84\% belongs to firms that were already registered voluntarily, and the rest to
 firms not registered in the data year. If the second group never becomes liable, the 2025--26
 figure falls to $-\pounds197$m. If every voluntary registrant stays
-registered, only $-\pounds38$m is left. The last row applies the Act's test and still assumes that every firm free to leave does. In
-2025--26 the firms between \pounds88{,}000 and \pounds90{,}000 are then mostly free to go, and the figure is $-\pounds371$m. The model releases about 36{,}000 firms in 2024--25,
-against HMRC's 28{,}000.
-The model also has too many registered firms just below the threshold in the one year
+registered, only $-\pounds38$m is left.
+
+The model releases about 36{,}000 firms in 2024--25, against HMRC's 28{,}000 fewer registered businesses. Over the five years
+it averages about 22{,}000 a year in the first row and 26{,}000 in the second, against HMRC's 14{,}000. The model's averages
+count only firms that leave. They do not subtract the firms that the \pounds90{,}000 threshold brings in during 2028--29, so they
+overstate the net change. The model also has too many registered firms just below the threshold in the one year
 HMRC lets me check (Table~\ref{tab:fine_bands}). If the same holds in 2023--24, the released group is too
 large.
 
@@ -121,8 +140,8 @@ large.
 \centering
 \includegraphics[width=0.78\textwidth]{figures/vat_threshold_revenue_impact.png}
 \caption{Revenue effect of raising the threshold from \pounds85{,}000 to \pounds90{,}000,
-2024--25 to 2028--29: the model with every released firm deregistering, the model with 43\% of released
-liability retained, and HMRC's published costing. The series turn positive in 2028--29 because the
+2024--25 to 2028--29: HMRC's published costing, the first model row of Table~\ref{tab:anchor}, and that row with 43\% of
+released liability retained. The row in which free firms stay out ($-\pounds371$m in 2025--26 against $-\pounds234$m) is not drawn. The series turn positive in 2028--29 because the
 baseline threshold path passes \pounds90{,}000. The conventions are the author's, so the
 figure shows consistency and not validation.}
 \label{fig:hmrc_validation}
@@ -225,8 +244,8 @@ reclaimed 20\% on its purchases, it would receive \pounds2{,}000.} The bands cos
 Net VAT is a fraction $f(y)$ of the amount otherwise due, and $f$ rises from
 zero at the threshold to one at the top of the band. Section~\ref{sec:model} derives $f$ and the band
 top from the marginal rate. I cost two designs on the same band,
-\pounds85{,}000 to \pounds127{,}500. In the \emph{linear} taper the marginal rate rises from 0\% to 100\% of receipts across
-the band. In the \emph{constant} taper it is 50\% throughout. They cost \pounds1{,}106m and
+\pounds85{,}000 to \pounds127{,}500. In the \emph{linear} taper the marginal rate rises from 0\% to 100\% across
+the band. In the \emph{constant} taper it is 50\% throughout. These rates apply to receipts net of VAT-bearing purchases. The two tapers cost \pounds1{,}106m and
 \pounds784m, and about 224{,}300 in-scope firms are in the band. The linear taper
 gives more relief throughout the band and has a higher marginal rate in its upper half. The
 constant taper costs 29\% less. The costings read the band on reported turnover, as they do for every

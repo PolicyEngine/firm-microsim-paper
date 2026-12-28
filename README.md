@@ -203,7 +203,8 @@ gave £21,250 and £141,667.
 [policyengine-uk](https://github.com/PolicyEngine/policyengine-uk), a separate
 encoding of the VAT Act 1994, for the synthetic firms with turnover of £50,000 to
 £150,000. It writes `results/engine_crosscheck.txt`. Those rules are an unmerged
-draft, read at a pinned commit, so the check is not part of `make reproduce`. It
+draft, read at commit `ecc8455`, the head of draft pull request 3738 (a stack whose
+title is about court fees), so the check is not part of `make reproduce`. It
 tests rule logic only. Both sides use the same synthetic firms and weights.
 
 ## Citation and licensing
@@ -360,9 +361,13 @@ uv run firm-microsim-static   # -> results/{vat_threshold_revenue_impact,revenue
   published costing, by fiscal year, on the £85k / 2023-24 vintage. Each year
   takes the difference in revenue between the £90k policy and the counterfactual
   threshold path (85/85/87/89/92k, the author's reconstruction), and releases
-  in-scope firms only below the £88k deregistration threshold:
-  −250/−234/−200/−65/+123 £m, against HMRC's −150/−185/−125/−50/+65. With 43% of
-  released liability retained the figures are −142/−134/−114/−37/+123. The conventions
+  in-scope firms only below the £88k deregistration threshold. Each year is taken on
+  its own, so firms that could leave in 2024-25 are back on the register in 2025-26:
+  −250/−234/−200/−65/+123 £m, against HMRC's −150/−185/−125/−50/+65. If every firm
+  free to leave has left and stayed out, the figures are −250/−371/−218/−65/+103
+  (not drawn; `results/engine_crosscheck.txt`). The data do not show which is closer.
+  Across all conventions the 2025-26 figure runs from −38 to −382. With 43% of
+  the liability released in the first case retained, the figures are −142/−134/−114/−37/+123. The conventions
   are the author's, so this is a consistency check and not a validation. See
   `results/static_sweep.txt` for the other conventions.
 - `revenue_impact_2025_26.png` / `firms_impact_2025_26.png` — the forward static
@@ -372,7 +377,7 @@ uv run firm-microsim-static   # -> results/{vat_threshold_revenue_impact,revenue
   threshold makes taxable supplies, which no official source confirms.
 
 **Two vintages, two exercises, one convention.** The April 2024 increase uses the
-£85k vintage. Its headline releases only in-scope firms above £85k and up
+£85k vintage. The drawn series releases only in-scope firms above £85k and up
 to the new £88k deregistration threshold. Because turnover is aged forward, that
 band is populated mainly by firms whose data-year turnover was *below* £85k and
 which nominal growth carries into it: 84% of the 2025-26 released liability
