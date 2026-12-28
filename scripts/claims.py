@@ -310,12 +310,12 @@ def _menu(c: Manifest) -> None:
     cost = {}
     for key, label, row in (
         ("raise100k", "Raise threshold to GBP100,000", r"Raise threshold to \pounds100{,}000 & Level"),
-        ("taper", "Graduated taper [85k,127.5k]",
+        ("taper", "Linear taper [85k,127.5k]",
          r"Linear taper, \pounds85{,}000--\pounds127{,}500 & Shape (marginal rate 0\% to 100\%)"),
-        ("taper_flat50", "Flat 50% marginal taper [85k,127.5k]",
+        ("taper_flat50", "Constant 50% taper [85k,127.5k]",
          r"Constant taper, \pounds85{,}000--\pounds127{,}500 & Shape (marginal rate 50\%)"),
-        ("rate10", "Reduced rate 10% [85k,105k]", r"10\% band, \pounds85{,}000--\pounds105{,}000 & Relief ($\phi=0.5$)"),
-        ("rate15", "Reduced rate 15% [85k,105k]", r"15\% band, \pounds85{,}000--\pounds105{,}000 & Relief ($\phi=0.75$)"),
+        ("rate10", "10% relief band [85k,105k]", r"10\% band, \pounds85{,}000--\pounds105{,}000 & Relief ($\phi=0.5$)"),
+        ("rate15", "15% relief band [85k,105k]", r"15\% band, \pounds85{,}000--\pounds105{,}000 & Relief ($\phi=0.75$)"),
     ):
         val = int(_one(re.escape(label) + r"\s+\S.*?(-?\d+)\s*$", menu).group(1))
         cost[key] = val
@@ -334,7 +334,7 @@ def _menu(c: Manifest) -> None:
           f"{100 * (1 - smooth / direct):.0f}\\% less", tex, allow_short=True)
     c.add("smooth_conclusion", art, m.re.pattern, smooth, f"\\pounds{abs(smooth):.0f}m", end)
     for key, lab, dp in (("released_100k", "Raise-to-100k band (85k,100k]", -2),
-                         ("firms_relief_band", "Reduced-rate band (85k,105k]", -3),
+                         ("firms_relief_band", "Relief band (85k,105k]", -3),
                          ("firms_taper_band", "Taper band (85k,127.5k]", -2)):
         m = _one(re.escape(lab) + r": ([\d,]+) firms", menu)
         c.add(key, art, m.re.pattern, m.group(1), f"bout {_tex_int(round(_num(m.group(1)), dp))} in-scope",
@@ -350,8 +350,8 @@ def _dynamic(c: Manifest) -> None:
     c.add("taper_top", art, m.re.pattern, m.group(1), _pounds(_num(m.group(1))), "Sections/model.tex")
     for key, label, row in (
         ("raise100k", "Raise threshold to £100k", r"Raise threshold to \pounds100{,}000"),
-        ("rate10", "Reduced rate 10%", r"10\% band, \pounds85{,}000--\pounds105{,}000"),
-        ("rate15", "Reduced rate 15%", r"15\% band, \pounds85{,}000--\pounds105{,}000"),
+        ("rate10", "10% relief band", r"10\% band, \pounds85{,}000--\pounds105{,}000"),
+        ("rate15", "15% relief band", r"15\% band, \pounds85{,}000--\pounds105{,}000"),
     ):
         ln = next(line for line in dyn.splitlines() if line.strip().startswith(label))
         vals = [int(x) for x in re.findall(r"£\s*([+-]?\d+)m", ln)]
@@ -393,8 +393,6 @@ def _bunching(c: Manifest) -> None:
               f"${m.group(3).replace(',', '{,}')}$ & ${bl:.3f}$", app, allow_zero=True)
         if tag == "2324":
             c.add("Enet_2324", art, "headline E_net", m.group(2), _signed(_num(m.group(2))), tex)
-            c.add("bunching_conclusion", art, "headline row", [m.group(1), m.group(4)],
-                  f"$E={m.group(1).replace(',', '{,}')}$; $b_{{\\mathrm{{LLAT}}}}={bl:.3f}$", "Sections/conclusion.tex")
     grid = bun.split("Vintage 2023-24")[1].split("Vintage")[0]
     cells = re.findall(r"^\s+\d\s+[\d.]+\s+-?[\d.]+\s+(-?[\d.]+)\s+([\d.]+)\s+(-?[\d.]+)\s", grid, re.M)
     es, bs = [float(x[1]) for x in cells], [float(x[0]) for x in cells]
@@ -566,8 +564,23 @@ def _seeds(c: Manifest) -> None:
     art, tex = "seed_sensitivity.txt", "Appendix/a_inference.tex"
     m = _one(r"half-range across seeds: E ±(\d+) \| b_llat ±([\d.]+) \| raise ±£([\d.]+)m .*?\| base ±£([\d.]+)bn",
              _read(art))
-    why = ("three full population builds, not rerun for this version; these quantities do not use the "
-           "taper band or the dominated width")
+    why = "three full population builds, not rerun for this version" if "Not rerun" in _read(art) else ""
+    runs = re.findall(r"^seed .*?\s([\d,]+)\s+(-?[\d.]+)\s+[\d.]+\s+[\d.]+\s+[\d.]+$", _read(art), re.M)
+    es, bs = [_num(e) for e, _ in runs], [float(b) for _, b in runs]
+    if len(runs) != 3 or es[0] != max(es) or bs[0] != max(bs):
+        raise ValueError("the paper's seed no longer has the highest E and b of the three; update the prose")
+    b3 = f"{bs[0]:.2f}, {bs[1]:.2f} and {bs[2]:.2f}"
+    c.add("seed_list", art, "columns E and b_llat", [*es, *bs],
+          f"{b3}, and $E$ of {_tex_int(es[0])}, {_tex_int(es[1])} and {_tex_int(es[2])} firms",
+          "Sections/bunching.tex", carried=why)
+    c.add("seed_list_intro", art, "column b_llat", bs, f"{b3} for three seeds", "Sections/intro.tex", carried=why)
+    c.add("seed_list_conclusion", art, "column b_llat", bs, f"{b3} for three seeds", "Sections/conclusion.tex",
+          carried=why)
+    cost = _one(r"raise ±£([\d.]+)m \| taper ±£([\d.]+)m", _read(art))
+    c.add("seed_costs_text", art, cost.re.pattern, [cost.group(1), cost.group(2)],
+          f"\\pounds{cost.group(1)}m on the cost of a \\pounds100{{,}}000 threshold and \\pounds{cost.group(2)}m on the linear taper",
+          "Sections/bunching.tex", carried=why)
+    c.add("seed_taper", art, cost.re.pattern, cost.group(2), f"\\pm\\pounds{cost.group(2)}$m", tex, allow_short=True, carried=why)
     c.add("seed_E", art, m.re.pattern, m.group(1), f"\\pm{m.group(1)}", tex, carried=why)
     c.add("seed_b", art, m.re.pattern, m.group(2), f"\\pm{m.group(2)}", tex, carried=why)
     c.add("seed_raise", art, m.re.pattern, m.group(3), f"\\pm\\pounds{m.group(3)}$m", tex, allow_short=True, carried=why)

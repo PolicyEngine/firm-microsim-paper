@@ -1140,7 +1140,7 @@
   {
     "key": "menu_taper",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Graduated taper [85k,127.5k]",
+    "pattern": "Linear taper [85k,127.5k]",
     "value": -1110,
     "tex": "Linear taper, \\pounds85{,}000--\\pounds127{,}500 & Shape (marginal rate 0\\% to 100\\%) & $-1{,}110$ \\\\",
     "tex_file": "paper/Sections/static.tex",
@@ -1150,7 +1150,7 @@
   {
     "key": "menu_taper_text",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Graduated taper [85k,127.5k]",
+    "pattern": "Linear taper [85k,127.5k]",
     "value": -1110,
     "tex": "\\pounds1{,}110m",
     "tex_file": "paper/Sections/static.tex",
@@ -1160,7 +1160,7 @@
   {
     "key": "menu_taper_conclusion",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Graduated taper [85k,127.5k]",
+    "pattern": "Linear taper [85k,127.5k]",
     "value": -1110,
     "tex": "$-\\pounds1{,}110$m",
     "tex_file": "paper/Sections/conclusion.tex",
@@ -1170,7 +1170,7 @@
   {
     "key": "menu_taper_flat50",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Flat 50% marginal taper [85k,127.5k]",
+    "pattern": "Constant 50% taper [85k,127.5k]",
     "value": -787,
     "tex": "Constant taper, \\pounds85{,}000--\\pounds127{,}500 & Shape (marginal rate 50\\%) & $-787$ \\\\",
     "tex_file": "paper/Sections/static.tex",
@@ -1180,7 +1180,7 @@
   {
     "key": "menu_taper_flat50_text",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Flat 50% marginal taper [85k,127.5k]",
+    "pattern": "Constant 50% taper [85k,127.5k]",
     "value": -787,
     "tex": "\\pounds787m",
     "tex_file": "paper/Sections/static.tex",
@@ -1190,7 +1190,7 @@
   {
     "key": "menu_taper_flat50_conclusion",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Flat 50% marginal taper [85k,127.5k]",
+    "pattern": "Constant 50% taper [85k,127.5k]",
     "value": -787,
     "tex": "$-\\pounds787$m",
     "tex_file": "paper/Sections/conclusion.tex",
@@ -1200,7 +1200,7 @@
   {
     "key": "menu_rate10",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Reduced rate 10% [85k,105k]",
+    "pattern": "10% relief band [85k,105k]",
     "value": -448,
     "tex": "10\\% band, \\pounds85{,}000--\\pounds105{,}000 & Relief ($\\phi=0.5$) & $-448$ \\\\",
     "tex_file": "paper/Sections/static.tex",
@@ -1210,7 +1210,7 @@
   {
     "key": "menu_rate10_text",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Reduced rate 10% [85k,105k]",
+    "pattern": "10% relief band [85k,105k]",
     "value": -448,
     "tex": "\\pounds448m",
     "tex_file": "paper/Sections/static.tex",
@@ -1220,7 +1220,7 @@
   {
     "key": "menu_rate10_conclusion",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Reduced rate 10% [85k,105k]",
+    "pattern": "10% relief band [85k,105k]",
     "value": -448,
     "tex": "$-\\pounds448$m",
     "tex_file": "paper/Sections/conclusion.tex",
@@ -1230,7 +1230,7 @@
   {
     "key": "menu_rate15",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Reduced rate 15% [85k,105k]",
+    "pattern": "15% relief band [85k,105k]",
     "value": -224,
     "tex": "15\\% band, \\pounds85{,}000--\\pounds105{,}000 & Relief ($\\phi=0.75$) & $-224$ \\\\",
     "tex_file": "paper/Sections/static.tex",
@@ -1240,7 +1240,7 @@
   {
     "key": "menu_rate15_text",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Reduced rate 15% [85k,105k]",
+    "pattern": "15% relief band [85k,105k]",
     "value": -224,
     "tex": "\\pounds224m",
     "tex_file": "paper/Sections/static.tex",
@@ -1250,7 +1250,7 @@
   {
     "key": "menu_rate15_conclusion",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Reduced rate 15% [85k,105k]",
+    "pattern": "15% relief band [85k,105k]",
     "value": -224,
     "tex": "$-\\pounds224$m",
     "tex_file": "paper/Sections/conclusion.tex",
@@ -1319,7 +1319,7 @@
   {
     "key": "firms_relief_band",
     "artifact": "reform_menu_common_base.txt",
-    "pattern": "Reduced\\-rate\\ band\\ \\(85k,105k\\]: ([\\d,]+) firms",
+    "pattern": "Relief\\ band\\ \\(85k,105k\\]: ([\\d,]+) firms",
     "value": "137,935",
     "tex": "bout 138{,}000 in-scope",
     "tex_file": "paper/Sections/static.tex",
@@ -1375,7 +1375,7 @@
   {
     "key": "dyn_rate10",
     "artifact": "dynamic_reform_results.txt",
-    "pattern": "Reduced rate 10%",
+    "pattern": "10% relief band",
     "value": [
       -448,
       -446,
@@ -1391,7 +1391,7 @@
   {
     "key": "dyn_offset_e017",
     "artifact": "dynamic_reform_results.txt",
-    "pattern": "Reduced rate 10%",
+    "pattern": "10% relief band",
     "value": [
       -448,
       -441
@@ -1404,7 +1404,7 @@
   {
     "key": "dyn_offset_e032",
     "artifact": "dynamic_reform_results.txt",
-    "pattern": "Reduced rate 10%",
+    "pattern": "10% relief band",
     "value": [
       -448,
       -435
@@ -1417,7 +1417,7 @@
   {
     "key": "dyn_rate15",
     "artifact": "dynamic_reform_results.txt",
-    "pattern": "Reduced rate 15%",
+    "pattern": "15% relief band",
     "value": [
       -224,
       -222,
@@ -1566,19 +1566,6 @@
     "carried_forward": ""
   },
   {
-    "key": "bunching_conclusion",
-    "artifact": "bunching_inference.txt",
-    "pattern": "headline row",
-    "value": [
-      "9,827",
-      "0.425"
-    ],
-    "tex": "$E=9{,}827$; $b_{\\mathrm{LLAT}}=0.425$",
-    "tex_file": "paper/Sections/conclusion.tex",
-    "note": "",
-    "carried_forward": ""
-  },
-  {
     "key": "E_2425",
     "artifact": "bunching_inference.txt",
     "pattern": "headline E",
@@ -1706,18 +1693,32 @@
     "carried_forward": ""
   },
   {
-    "key": "placebo_b",
+    "key": "placebo_b1",
     "artifact": "placebo_bunching.txt",
-    "pattern": "PLACEBO B",
+    "pattern": "PLACEBO B1",
     "value": [
-      "384",
-      "-2,919",
-      "-0.292"
+      "6,322",
+      "+6,213",
+      "+0.675"
     ],
-    "tex": "$E=384$, a net excess of $-2{,}919$ and $b_{\\mathrm{LLAT}}=-0.292$",
+    "tex": "$E=6{,}322$, a net excess of $+6{,}213$ and $b_{\\mathrm{LLAT}}=0.675$",
     "tex_file": "paper/Sections/bunching.tex",
     "note": "",
-    "carried_forward": "not rerun on this commit; values from the #64 build, which dropped the OBR rows and smoothed the HMRC bands together"
+    "carried_forward": ""
+  },
+  {
+    "key": "placebo_b2",
+    "artifact": "placebo_bunching.txt",
+    "pattern": "PLACEBO B2",
+    "value": [
+      "641",
+      "-1,810",
+      "-0.182"
+    ],
+    "tex": "$E=641$, a net excess of $-1{,}810$ and $b_{\\mathrm{LLAT}}=-0.182$",
+    "tex_file": "paper/Sections/bunching.tex",
+    "note": "",
+    "carried_forward": ""
   },
   {
     "key": "recovery_pct",
@@ -2138,43 +2139,111 @@
     "carried_forward": ""
   },
   {
+    "key": "seed_list",
+    "artifact": "seed_sensitivity.txt",
+    "pattern": "columns E and b_llat",
+    "value": [
+      9827.0,
+      9079.0,
+      8576.0,
+      0.42,
+      0.21,
+      0.1
+    ],
+    "tex": "0.42, 0.21 and 0.10, and $E$ of 9{,}827, 9{,}079 and 8{,}576 firms",
+    "tex_file": "paper/Sections/bunching.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "seed_list_intro",
+    "artifact": "seed_sensitivity.txt",
+    "pattern": "column b_llat",
+    "value": [
+      0.42,
+      0.21,
+      0.1
+    ],
+    "tex": "0.42, 0.21 and 0.10 for three seeds",
+    "tex_file": "paper/Sections/intro.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "seed_list_conclusion",
+    "artifact": "seed_sensitivity.txt",
+    "pattern": "column b_llat",
+    "value": [
+      0.42,
+      0.21,
+      0.1
+    ],
+    "tex": "0.42, 0.21 and 0.10 for three seeds",
+    "tex_file": "paper/Sections/conclusion.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "seed_costs_text",
+    "artifact": "seed_sensitivity.txt",
+    "pattern": "raise \u00b1\u00a3([\\d.]+)m \\| taper \u00b1\u00a3([\\d.]+)m",
+    "value": [
+      "1.9",
+      "1.7"
+    ],
+    "tex": "\\pounds1.9m on the cost of a \\pounds100{,}000 threshold and \\pounds1.7m on the linear taper",
+    "tex_file": "paper/Sections/bunching.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "seed_taper",
+    "artifact": "seed_sensitivity.txt",
+    "pattern": "raise \u00b1\u00a3([\\d.]+)m \\| taper \u00b1\u00a3([\\d.]+)m",
+    "value": "1.7",
+    "tex": "\\pm\\pounds1.7$m",
+    "tex_file": "paper/Appendix/a_inference.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
     "key": "seed_E",
     "artifact": "seed_sensitivity.txt",
     "pattern": "half-range across seeds: E \u00b1(\\d+) \\| b_llat \u00b1([\\d.]+) \\| raise \u00b1\u00a3([\\d.]+)m .*?\\| base \u00b1\u00a3([\\d.]+)bn",
-    "value": "401",
-    "tex": "\\pm401",
+    "value": "626",
+    "tex": "\\pm626",
     "tex_file": "paper/Appendix/a_inference.tex",
     "note": "",
-    "carried_forward": "three full population builds, not rerun for this version; these quantities do not use the taper band or the dominated width"
+    "carried_forward": ""
   },
   {
     "key": "seed_b",
     "artifact": "seed_sensitivity.txt",
     "pattern": "half-range across seeds: E \u00b1(\\d+) \\| b_llat \u00b1([\\d.]+) \\| raise \u00b1\u00a3([\\d.]+)m .*?\\| base \u00b1\u00a3([\\d.]+)bn",
-    "value": "0.10",
-    "tex": "\\pm0.10",
+    "value": "0.16",
+    "tex": "\\pm0.16",
     "tex_file": "paper/Appendix/a_inference.tex",
     "note": "",
-    "carried_forward": "three full population builds, not rerun for this version; these quantities do not use the taper band or the dominated width"
+    "carried_forward": ""
   },
   {
     "key": "seed_raise",
     "artifact": "seed_sensitivity.txt",
     "pattern": "half-range across seeds: E \u00b1(\\d+) \\| b_llat \u00b1([\\d.]+) \\| raise \u00b1\u00a3([\\d.]+)m .*?\\| base \u00b1\u00a3([\\d.]+)bn",
-    "value": "1.1",
-    "tex": "\\pm\\pounds1.1$m",
+    "value": "1.9",
+    "tex": "\\pm\\pounds1.9$m",
     "tex_file": "paper/Appendix/a_inference.tex",
     "note": "",
-    "carried_forward": "three full population builds, not rerun for this version; these quantities do not use the taper band or the dominated width"
+    "carried_forward": ""
   },
   {
     "key": "seed_base",
     "artifact": "seed_sensitivity.txt",
     "pattern": "half-range across seeds: E \u00b1(\\d+) \\| b_llat \u00b1([\\d.]+) \\| raise \u00b1\u00a3([\\d.]+)m .*?\\| base \u00b1\u00a3([\\d.]+)bn",
-    "value": "0.63",
-    "tex": "\\pm\\pounds0.63$bn",
+    "value": "0.18",
+    "tex": "\\pm\\pounds0.18$bn",
     "tex_file": "paper/Appendix/a_inference.tex",
     "note": "",
-    "carried_forward": "three full population builds, not rerun for this version; these quantities do not use the taper band or the dominated width"
+    "carried_forward": ""
   }
 ]

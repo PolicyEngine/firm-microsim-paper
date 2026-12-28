@@ -3,9 +3,8 @@
 
 This section applies the polynomial bunching estimator of \citet{chettyetal2011} and
 \citet{klevenwaseem2013}, as \citet{liuetal2021} use it for UK VAT, to the synthetic population. The
-aim is to test the data. In 2023--24 the density near the threshold is calibrated to the
-OBR's \pounds1{,}000 bands, and the estimator reads that profile back as excess
-mass. No synthetic firm chooses its location. The result therefore says nothing about
+aim is to test the data. In 2023--24 the density near the threshold is calibrated to HMRC's bands on each side of it and to the
+OBR's \pounds1{,}000 bands. The estimator reads those targets back as excess mass. No synthetic firm chooses its location. The result therefore says nothing about
 behaviour.\footnote{A public draft of this paper reported an excess mass of $8{,}712$
 firms at \pounds85{,}000. It came from an error in the scale of net liability, which distorted the weights
 near the threshold while the overall fit barely moved. The repository's changelog records the
@@ -35,7 +34,12 @@ elasticity.
 
 \subsection{Results}
 
-At \pounds85{,}000 (Figure~\ref{fig:bunch85}) the main specification gives $E=9{,}827$ firms, a net
+The 2023--24 estimate depends on the random seed of the generator. Three full builds, with seeds 42, 7 and 99, give
+$b_{\mathrm{LLAT}}$ of 0.42, 0.21 and 0.10, and $E$ of 9{,}827, 9{,}079 and 8{,}576 firms
+(\texttt{results/seed\_sensitivity.txt}). The paper uses seed 42, which gives the highest value of both. The costings barely depend
+on the seed. Across the same builds the half-range is \pounds1.9m on the cost of a \pounds100{,}000 threshold and \pounds1.7m on the linear taper.
+
+The rest of this section uses seed 42. At \pounds85{,}000 (Figure~\ref{fig:bunch85}) the main specification gives $E=9{,}827$ firms, a net
 excess of $+4{,}008$ and $b_{\mathrm{LLAT}}=0.425$. The fitted missing mass above the threshold is zero. The estimates move with the specification. Across 16 combinations of degree and window,
 $E$ ranges from about 3{,}500 to about 14{,}500 firms, the net excess is
 negative in 8 of the 16 cells, and $b_{\mathrm{LLAT}}$ runs from about $-3.7$ to $+1.3$.
@@ -44,14 +48,15 @@ The 2024--25 population has no fine-band targets. At \pounds90{,}000 the estimat
 $b_{\mathrm{LLAT}}=1.405$. Two of HMRC's coarse bands meet there, and the optimiser changes the weights at the
 edge. Across the same 16 combinations $b_{\mathrm{LLAT}}$ runs from about $-1.3$ to $+2.4$. The main value is close to the 1.361 that
 \citet{liuetal2021} report from administrative data. That is not evidence of a good fit. No firm in the file chooses its
-location, the excess comes from band edges, and with the ONS 2025 edition as the frame the same code gives 1.636.
+location, the excess comes from band edges, and with the ONS 2025 edition as the frame the same code gives 1.636. I have not tested the 2024--25 estimate with other seeds or with
+smoothed targets. It should be read in the same way as the 2023--24 estimate, as a product of the targets.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.78\textwidth]{figures/bunching_analysis_85k.png}
 \caption{Synthetic firm density and polynomial counterfactual at the 2023--24 threshold. The estimator
-returns $E = 9{,}827$ and $b_{\mathrm{LLAT}} = 0.425$. The excess comes from the
-calibration targets and not from choices by firms.}
+returns $E = 9{,}827$ and $b_{\mathrm{LLAT}} = 0.425$ for seed 42, the highest of three seeds. The excess comes at least largely from the calibration
+targets. No firm in the file chooses its turnover.}
 \label{fig:bunch85}
 \end{figure}
 
@@ -65,18 +70,21 @@ number, in gross and in net excess, so in this design it overstates the response
 limit, below its true value of \pounds112{,}000 (\texttt{results/placebo\_bunching.txt},
 \texttt{results/recovery\_bunching.txt}).
 
-A third exercise rebuilds the population without the OBR rows and with one common density in HMRC's two bands around
-\pounds85{,}000. The estimator then returns $E=384$, a net excess of $-2{,}919$ and $b_{\mathrm{LLAT}}=-0.292$. Both changes were made together, so the
-exercise does not show which target produces the excess. The rebuild comes from an earlier version of the code and was
-not rerun.
+\paragraph{Smoothing the targets.} A third exercise rebuilds the 2023--24 population with fewer targets near the threshold. Dropping the OBR rows
+leaves an excess: $E=6{,}322$, a net excess of $+6{,}213$ and $b_{\mathrm{LLAT}}=0.675$. The excess goes only when the step
+between HMRC's two published bands is smoothed as well: $E=641$, a net excess of $-1{,}810$ and $b_{\mathrm{LLAT}}=-0.182$. The fall between
+the two runs is far larger than the spread across seeds. The gap between the first run and the actual population is not.
+
+So the excess below the threshold in the synthetic data comes at least largely from the calibration targets, and HMRC's band step alone is enough to
+produce one. It is not independent evidence of how firms behave. Each run is a single build. I did not run one that smooths
+HMRC's bands and keeps the OBR rows.
 
 \subsection{Comparison with the literature}
 \label{ssec:bunch-lit}
 
 \citet{liuetal2021} estimate an excess-bunching ratio of 1.361 (standard error 0.202) in HMRC
 records for 2004--05 to 2014--15, when the threshold rose from \pounds58{,}000 to \pounds81{,}000. Their window runs from
-\pounds14{,}000 below the threshold to \pounds24{,}000 above it. The synthetic value of 0.425 does not estimate the same
-quantity. The OBR counts firms that hold turnover below the threshold over a wide range:
+\pounds14{,}000 below the threshold to \pounds24{,}000 above it. The synthetic values do not estimate the same quantity. The OBR counts firms that hold turnover below the threshold over a wide range:
 $23{,}000$ in 2017--18 and about $44{,}000$ in 2025--26 \citep{obr2023vat}. That is also a different
 object from the excess mass near the threshold.
 

@@ -5,9 +5,10 @@ Synthetic firm-level microsimulation of the UK VAT registration threshold.
 This repository builds an open, firm-level synthetic population of UK businesses
 — calibrated to official ONS and HMRC aggregates — that resolves the turnover
 distribution at the individual-firm level around the VAT registration threshold,
-where published statistics only report coarse bands. It supports bunching
-estimation, static revenue costings, and dynamic firm re-optimisation around the
-threshold notch.
+where published statistics only report coarse bands. It supports static
+revenue costings and turnover responses for assumed elasticities. It also runs a bunching
+estimator as a test of the data. The excess it finds comes at least largely from the
+calibration targets and is not evidence of how firms behave.
 
 ## Layout
 
@@ -267,8 +268,9 @@ minutes);
 headline aggregates reproduce the full build within ~0.3% and local bunching
 statistics within ~5%. Use for development only — release artifacts are
 full-size. Generator-seed sensitivity of the full build is recorded in
-`results/seed_sensitivity.txt` (E ±401, raise ±£1.1m, base ±£0.63bn across
-seeds; from an earlier build, whose taper row uses a retired band; reproduce with
+`results/seed_sensitivity.txt` (2023-24, seeds 42, 7 and 99: E 9,827, 9,079 and 8,576;
+b_LLAT 0.42, 0.21 and 0.10; half-range £1.9m on the £100k threshold and £1.7m on
+the linear taper; reproduce with
 `uv run python scripts/seed_sensitivity.py`).
 
 ## Microcosm/Ledger migration check

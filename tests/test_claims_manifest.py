@@ -90,7 +90,8 @@ def test_manifest_covers_the_paper_and_marks_carried_numbers() -> None:
     claims = json.loads((REPO / "results" / "claims.json").read_text())
     assert len(claims) >= 100
     carried = {c["key"] for c in claims if c["carried_forward"]}
-    assert {"seed_E", "seed_b", "seed_raise", "seed_base"} <= carried
+    seeds = {"seed_E", "seed_b", "seed_raise", "seed_base"}
+    assert seeds <= carried or "Not rerun" not in (REPO / "results" / "seed_sensitivity.txt").read_text()
     assert {c["key"] for c in claims if c["key"].startswith("placebo_b")} <= carried or (
         "rebuilt with this version" in (REPO / "results" / "placebo_bunching.txt").read_text())
 
