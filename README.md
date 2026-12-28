@@ -151,8 +151,9 @@ on a recent laptop with free memory. It does not regenerate these:
   rebuild a population, which `make reproduce-heavy` adds;
 - the rules-engine cross-check (`make crosscheck PE_UK=... PE_CORE=...`, two pinned checkouts).
 
-`results/claims.json` marks each number that was carried forward from an earlier
-build and was not rerun.
+The Microcosm/Ledger comparison is carried over from June 2026 and was not rerun on the
+current sources. `results/claims.json` marks any number in the paper that is carried
+forward from an earlier build; at present there is none.
 
 The Paper workflow in CI renders the PDF. `make paper` builds it locally with
 latexmk or [tectonic](https://tectonic-typesetting.github.io/), and
