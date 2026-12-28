@@ -1,0 +1,950 @@
+{
+  "date": "2026-12-28",
+  "engine": {
+    "repository": "PolicyEngine/policyengine-uk",
+    "commit": "ecc84552e501601a71647f4ce5f1bd5ed25678cb",
+    "pull_request": 3738,
+    "status": "unmerged draft"
+  },
+  "core": {
+    "repository": "PolicyEngine/policyengine-core",
+    "commit": "dfe6c1fa4843f69d5cdd52f9ffbc09c47c9ca5a0"
+  },
+  "python": "3.14.7",
+  "numpy": "2.4.2",
+  "paper_static_model_sha256": "fbf171d46851f006eefa704a49bf0feecd83b48755d2cdcd303c5627ccdd3fac",
+  "population_note": "the #64 build (provisional HMRC targets for 2023-24)",
+  "populations": {
+    "2023-24": {
+      "file": "synthetic_firms_2023-24.csv",
+      "sha256": "0d06a2d3673efa18e4ab7303de6e59ea473d2ed12da7432a358c772b914a1ff7",
+      "firms_loaded": 829632
+    },
+    "2024-25": {
+      "file": "synthetic_firms_2024-25.csv",
+      "sha256": "3f5d391cafcd17b5ecc487cfa92646527dd85f752c71036d5b84d38711aa7e77",
+      "firms_loaded": 816681
+    }
+  },
+  "engine_runs": 56,
+  "scope": "rule logic only; not a validation of the data or the costings",
+  "checks": {
+    "1 registration": {
+      "pass": true,
+      "detail": "2 firm-level differences in 25 comparisons, 0 unexplained"
+    },
+    "2 net VAT by firm": {
+      "pass": true,
+      "detail": "largest gap GBP0.0081, tolerance GBP2"
+    },
+    "3 net VAT above the threshold": {
+      "pass": true,
+      "detail": "largest relative gap 0.0000032%, tolerance 0.01%"
+    },
+    "4 raise to GBP100,000": {
+      "pass": true,
+      "detail": "largest gap GBP0.0000m, tolerance GBP0.5m"
+    },
+    "5 threshold sweep": {
+      "pass": true,
+      "detail": "largest gap GBP0.0035m over 11 rows"
+    },
+    "6 anchor, paper's status convention": {
+      "pass": true,
+      "detail": "largest gap GBP0.0496m (headline), GBP0.0444m (voluntary kept)"
+    }
+  },
+  "results": {
+    "window_k": [
+      50.0,
+      150.0
+    ],
+    "data_year": {
+      "2023-24": {
+        "engine_year": 2023,
+        "threshold": 85000.0,
+        "firms_loaded": 829632,
+        "firms_in_scope": 681407,
+        "registered_flag_vs_paper_rule": 0,
+        "registered_weighted": {
+          "paper": 637320.994413496,
+          "engine": 637320.994413496
+        },
+        "taxable_turnover_m": {
+          "paper": 59334.233023558845,
+          "engine": 59334.233032209624,
+          "max_gap_gbp": 0.007500000006984919,
+          "out_of_scope": 16656.145535814885
+        },
+        "input_vat_registered_m": {
+          "paper": 7052.204178178621,
+          "engine": 7052.204177258669,
+          "max_gap_gbp": 0.0009718750043248292
+        },
+        "net_vat_registered_m": {
+          "paper": 4289.923316291077,
+          "engine": 4289.9234379933605
+        },
+        "net_vat_above_threshold_m": {
+          "paper": 2498.240405375716,
+          "engine": 2498.240486196542
+        }
+      },
+      "2024-25": {
+        "engine_year": 2024,
+        "threshold": 90000.0,
+        "firms_loaded": 816681,
+        "firms_in_scope": 699480,
+        "registered_flag_vs_paper_rule": 0,
+        "registered_weighted": {
+          "paper": 629632.768115957,
+          "engine": 629632.768115957
+        },
+        "taxable_turnover_m": {
+          "paper": 61283.6178895485,
+          "engine": 61283.61788875226,
+          "max_gap_gbp": 0.007500000006984919,
+          "out_of_scope": 13608.443028073429
+        },
+        "input_vat_registered_m": {
+          "paper": 7045.6380638853225,
+          "engine": 7045.63806452863,
+          "max_gap_gbp": 0.0009718750043248292
+        },
+        "net_vat_registered_m": {
+          "paper": 4370.187904863084,
+          "engine": 4370.188019160988
+        },
+        "net_vat_above_threshold_m": {
+          "paper": 2422.4990133203846,
+          "engine": 2422.4990789029926
+        }
+      }
+    },
+    "raise_to_100k": {
+      "whole_band": {
+        "paper_all_firms_m": -742.340954519928,
+        "paper_m": -742.3409545199013,
+        "engine_m": -742.3409916158641,
+        "released_paper": 117844.088683043,
+        "released_engine": 117844.088683043,
+        "released_differs": 0
+      },
+      "statutory_gap": {
+        "paper_all_firms_m": -639.7464052455445,
+        "paper_m": -639.7464052455227,
+        "engine_m": -639.7464382037988,
+        "released_paper": 103166.56485756,
+        "released_engine": 103166.56485756,
+        "released_differs": 0
+      }
+    },
+    "sweep": [
+      {
+        "threshold": 70000,
+        "paper_all_firms_m": 186.774792147583,
+        "paper_m": 186.77479214756596,
+        "engine_m": 186.7747969636557,
+        "newly_registered_value_effect_m": -78.19882748005898,
+        "released_paper": 0.0,
+        "released_engine": 0.0,
+        "released_differs": 0
+      },
+      {
+        "threshold": 75000,
+        "paper_all_firms_m": 143.5980591248169,
+        "paper_m": 143.59805912481838,
+        "engine_m": 143.59806323027777,
+        "newly_registered_value_effect_m": -60.134510730239384,
+        "released_paper": 0.0,
+        "released_engine": 0.0,
+        "released_differs": 0
+      },
+      {
+        "threshold": 80000,
+        "paper_all_firms_m": 97.73823729211426,
+        "paper_m": 97.73823729209096,
+        "engine_m": 97.73824066470243,
+        "newly_registered_value_effect_m": -40.936623917919114,
+        "released_paper": 0.0,
+        "released_engine": 0.0,
+        "released_differs": 0
+      },
+      {
+        "threshold": 85000,
+        "paper_all_firms_m": 50.35671068353272,
+        "paper_m": 50.35671068357456,
+        "engine_m": 50.35671270339434,
+        "newly_registered_value_effect_m": -21.125906771032454,
+        "released_paper": 0.0,
+        "released_engine": 0.0,
+        "released_differs": 0
+      },
+      {
+        "threshold": 90000,
+        "paper_all_firms_m": 0.0,
+        "paper_m": 0.0,
+        "engine_m": 0.0,
+        "newly_registered_value_effect_m": -0.0,
+        "released_paper": 0.0,
+        "released_engine": 0.0,
+        "released_differs": 0
+      },
+      {
+        "threshold": 95000,
+        "paper_all_firms_m": -190.891620196167,
+        "paper_m": -190.89162019617777,
+        "engine_m": -190.89162739153414,
+        "newly_registered_value_effect_m": -0.0,
+        "released_paper": 27381.047350351,
+        "released_engine": 27381.047350351,
+        "released_differs": 0
+      },
+      {
+        "threshold": 100000,
+        "paper_all_firms_m": -445.12311139978027,
+        "paper_m": -445.1231113997971,
+        "engine_m": -445.1231311743402,
+        "newly_registered_value_effect_m": -0.0,
+        "released_paper": 65909.644270534,
+        "released_engine": 65909.644270534,
+        "released_differs": 0
+      },
+      {
+        "threshold": 105000,
+        "paper_all_firms_m": -687.6888678623657,
+        "paper_m": -687.6888678623495,
+        "engine_m": -687.6923632168838,
+        "newly_registered_value_effect_m": -0.0,
+        "released_paper": 99897.289293583,
+        "released_engine": 99897.772170153,
+        "released_differs": 1
+      },
+      {
+        "threshold": 110000,
+        "paper_all_firms_m": -847.88754716333,
+        "paper_m": -847.8875471633058,
+        "engine_m": -847.8875810142684,
+        "newly_registered_value_effect_m": -0.0,
+        "released_paper": 120897.447743642,
+        "released_engine": 120897.447743642,
+        "released_differs": 0
+      },
+      {
+        "threshold": 115000,
+        "paper_all_firms_m": -1014.2117591798706,
+        "paper_m": -1014.2117591798744,
+        "engine_m": -1014.2117977775183,
+        "newly_registered_value_effect_m": -0.0,
+        "released_paper": 141037.416116449,
+        "released_engine": 141037.416116449,
+        "released_differs": 0
+      },
+      {
+        "threshold": 120000,
+        "paper_all_firms_m": -1190.137378774475,
+        "paper_m": -1190.13737877448,
+        "engine_m": -1190.1374221192698,
+        "newly_registered_value_effect_m": -0.0,
+        "released_paper": 161691.90843502898,
+        "released_engine": 161691.90843502898,
+        "released_differs": 0
+      }
+    ],
+    "anchor": [
+      {
+        "year": "2024-25",
+        "baseline": 85000,
+        "policy": 90000,
+        "paper_headline_all_firms_m": -249.9,
+        "paper_kept_all_firms_m": -42.6,
+        "engine_headline_m": -249.87776883955735,
+        "engine_kept_m": -42.642136817304134,
+        "engine_statutory_m": -249.87776883955735,
+        "engine_statutory_all_m": -249.87776883955735,
+        "statutory_less_headline_voluntary_m": 0.0,
+        "statutory_less_headline_mandatory_m": 0.0,
+        "paper_m": -249.87775889231642,
+        "released_paper": 36307.859958663,
+        "released_engine": 36307.859958663,
+        "released_differs": 0,
+        "statutory_released_firms": 36307.859958663
+      },
+      {
+        "year": "2025-26",
+        "baseline": 85000,
+        "policy": 90000,
+        "paper_headline_all_firms_m": -234.4,
+        "paper_kept_all_firms_m": -37.5,
+        "engine_headline_m": -234.35042858632318,
+        "engine_kept_m": -37.51449259743862,
+        "engine_statutory_m": -370.7430038139899,
+        "engine_statutory_all_m": -370.7430038139899,
+        "statutory_less_headline_voluntary_m": -117.68552933034196,
+        "statutory_less_headline_mandatory_m": -18.707045897324765,
+        "paper_m": -234.35041947150626,
+        "released_paper": 33784.487742082,
+        "released_engine": 33784.487742082,
+        "released_differs": 0,
+        "statutory_released_firms": 53256.756533262
+      },
+      {
+        "year": "2026-27",
+        "baseline": 87000,
+        "policy": 90000,
+        "paper_headline_all_firms_m": -200.1,
+        "paper_kept_all_firms_m": -23.6,
+        "engine_headline_m": -200.13232392938042,
+        "engine_kept_m": -23.58852494959732,
+        "engine_statutory_m": -217.72272204845197,
+        "engine_statutory_all_m": -230.98387249557305,
+        "statutory_less_headline_voluntary_m": -17.590398119071583,
+        "statutory_less_headline_mandatory_m": 0.0,
+        "paper_m": -200.13231614584421,
+        "released_paper": 28913.987193078,
+        "released_engine": 28913.987193078,
+        "released_differs": 0,
+        "statutory_released_firms": 30744.859814522002
+      },
+      {
+        "year": "2027-28",
+        "baseline": 89000,
+        "policy": 90000,
+        "paper_headline_all_firms_m": -65.2,
+        "paper_kept_all_firms_m": -6.9,
+        "engine_headline_m": -65.15416693545406,
+        "engine_kept_m": -6.944393166812834,
+        "engine_statutory_m": -65.10910858671065,
+        "engine_statutory_all_m": -65.10910858671065,
+        "statutory_less_headline_voluntary_m": 0.04505834874340028,
+        "statutory_less_headline_mandatory_m": 0.0,
+        "paper_m": -65.15014555992916,
+        "released_paper": 9285.619521296001,
+        "released_engine": 9286.154584296,
+        "released_differs": 1,
+        "statutory_released_firms": 9221.964754714
+      },
+      {
+        "year": "2028-29",
+        "baseline": 92000,
+        "policy": 90000,
+        "paper_headline_all_firms_m": 122.9,
+        "paper_kept_all_firms_m": 13.5,
+        "engine_headline_m": 122.94519826380159,
+        "engine_kept_m": 13.539500080768931,
+        "engine_statutory_m": 103.21606323154688,
+        "engine_statutory_all_m": 103.21606323154688,
+        "statutory_less_headline_voluntary_m": -16.856824447026654,
+        "statutory_less_headline_mandatory_m": 0.0,
+        "paper_m": 122.94519357037174,
+        "released_paper": 0.0,
+        "released_engine": 0.0,
+        "released_differs": 0,
+        "statutory_released_firms": 0.0
+      }
+    ],
+    "comparisons": [
+      {
+        "year": 2023,
+        "threshold": 85000.0,
+        "deregistration": 83000.0,
+        "firms_compared": 829632,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.0057500000002619345,
+        "firms_over_tolerance": 0,
+        "registered_both": 642149
+      },
+      {
+        "year": 2024,
+        "threshold": 90000.0,
+        "deregistration": 88000.0,
+        "firms_compared": 816681,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005843749997438863,
+        "firms_over_tolerance": 0,
+        "registered_both": 637645
+      },
+      {
+        "year": 2023,
+        "threshold": 100000.0,
+        "deregistration": 100000.0,
+        "firms_compared": 829632,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.0057500000002619345,
+        "firms_over_tolerance": 0,
+        "registered_both": 533379
+      },
+      {
+        "year": 2023,
+        "threshold": 100000.0,
+        "deregistration": 98000.0,
+        "firms_compared": 829632,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.0057500000002619345,
+        "firms_over_tolerance": 0,
+        "registered_both": 547865
+      },
+      {
+        "year": 2025,
+        "threshold": 90000.0,
+        "deregistration": 88000.0,
+        "firms_compared": 816681,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005901260909013217,
+        "firms_over_tolerance": 0,
+        "registered_both": 640390
+      },
+      {
+        "year": 2025,
+        "threshold": 70000.0,
+        "deregistration": 68000.0,
+        "firms_compared": 816681,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005901260909013217,
+        "firms_over_tolerance": 0,
+        "registered_both": 670632
+      },
+      {
+        "year": 2025,
+        "threshold": 75000.0,
+        "deregistration": 73000.0,
+        "firms_compared": 816681,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005901260909013217,
+        "firms_over_tolerance": 0,
+        "registered_both": 662937
+      },
+      {
+        "year": 2025,
+        "threshold": 80000.0,
+        "deregistration": 78000.0,
+        "firms_compared": 816681,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005901260909013217,
+        "firms_over_tolerance": 0,
+        "registered_both": 655256
+      },
+      {
+        "year": 2025,
+        "threshold": 85000.0,
+        "deregistration": 83000.0,
+        "firms_compared": 816681,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005901260909013217,
+        "firms_over_tolerance": 0,
+        "registered_both": 647817
+      },
+      {
+        "year": 2025,
+        "threshold": 95000.0,
+        "deregistration": 93000.0,
+        "firms_compared": 816681,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005901260909013217,
+        "firms_over_tolerance": 0,
+        "registered_both": 612993
+      },
+      {
+        "year": 2025,
+        "threshold": 100000.0,
+        "deregistration": 98000.0,
+        "firms_compared": 816681,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005901260909013217,
+        "firms_over_tolerance": 0,
+        "registered_both": 576520
+      },
+      {
+        "year": 2025,
+        "threshold": 105000.0,
+        "deregistration": 103000.0,
+        "firms_compared": 816681,
+        "registration_differs": 1,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 1,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005901260909013217,
+        "firms_over_tolerance": 0,
+        "registered_both": 543466
+      },
+      {
+        "year": 2025,
+        "threshold": 110000.0,
+        "deregistration": 108000.0,
+        "firms_compared": 816681,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005901260909013217,
+        "firms_over_tolerance": 0,
+        "registered_both": 523263
+      },
+      {
+        "year": 2025,
+        "threshold": 115000.0,
+        "deregistration": 113000.0,
+        "firms_compared": 816681,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005901260909013217,
+        "firms_over_tolerance": 0,
+        "registered_both": 503224
+      },
+      {
+        "year": 2025,
+        "threshold": 120000.0,
+        "deregistration": 118000.0,
+        "firms_compared": 816681,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005901260909013217,
+        "firms_over_tolerance": 0,
+        "registered_both": 482916
+      },
+      {
+        "year": 2024,
+        "threshold": 85000.0,
+        "deregistration": 83000.0,
+        "firms_compared": 829632,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.006405500000255415,
+        "firms_over_tolerance": 0,
+        "registered_both": 644962,
+        "kept_vs_paper": 0,
+        "statutory_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "statutory_all_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        }
+      },
+      {
+        "year": 2024,
+        "threshold": 90000.0,
+        "deregistration": 88000.0,
+        "firms_compared": 829632,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.006405500000255415,
+        "firms_over_tolerance": 0,
+        "registered_both": 615177,
+        "kept_vs_paper": 0,
+        "statutory_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "statutory_all_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        }
+      },
+      {
+        "year": 2025,
+        "threshold": 85000.0,
+        "deregistration": 83000.0,
+        "firms_compared": 829632,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005670124999596737,
+        "firms_over_tolerance": 0,
+        "registered_both": 646822,
+        "kept_vs_paper": 0,
+        "statutory_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "statutory_all_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        }
+      },
+      {
+        "year": 2025,
+        "threshold": 90000.0,
+        "deregistration": 88000.0,
+        "firms_compared": 829632,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.005670124999596737,
+        "firms_over_tolerance": 0,
+        "registered_both": 615025,
+        "kept_vs_paper": 0,
+        "statutory_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "statutory_all_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        }
+      },
+      {
+        "year": 2026,
+        "threshold": 87000.0,
+        "deregistration": 85000.0,
+        "firms_compared": 829632,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.006428324995795265,
+        "firms_over_tolerance": 0,
+        "registered_both": 646973,
+        "kept_vs_paper": 0,
+        "statutory_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "statutory_all_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        }
+      },
+      {
+        "year": 2026,
+        "threshold": 90000.0,
+        "deregistration": 88000.0,
+        "firms_compared": 829632,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.006428324995795265,
+        "firms_over_tolerance": 0,
+        "registered_both": 617357,
+        "kept_vs_paper": 0,
+        "statutory_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "statutory_all_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        }
+      },
+      {
+        "year": 2027,
+        "threshold": 89000.0,
+        "deregistration": 87000.0,
+        "firms_compared": 829632,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.006731299999955809,
+        "firms_over_tolerance": 0,
+        "registered_both": 630238,
+        "kept_vs_paper": 0,
+        "statutory_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "statutory_all_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        }
+      },
+      {
+        "year": 2027,
+        "threshold": 90000.0,
+        "deregistration": 88000.0,
+        "firms_compared": 829632,
+        "registration_differs": 1,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 1,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.006731299999955809,
+        "firms_over_tolerance": 0,
+        "registered_both": 620609,
+        "kept_vs_paper": 0,
+        "statutory_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "statutory_all_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        }
+      },
+      {
+        "year": 2028,
+        "threshold": 92000.0,
+        "deregistration": 90000.0,
+        "firms_compared": 829632,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.008131499995215563,
+        "firms_over_tolerance": 0,
+        "registered_both": 604777,
+        "kept_vs_paper": 0,
+        "statutory_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "statutory_all_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        }
+      },
+      {
+        "year": 2028,
+        "threshold": 90000.0,
+        "deregistration": 88000.0,
+        "firms_compared": 829632,
+        "registration_differs": 0,
+        "causes": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "max_vat_gap_gbp": 0.008131499995215563,
+        "firms_over_tolerance": 0,
+        "registered_both": 623457,
+        "kept_vs_paper": 0,
+        "statutory_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        },
+        "statutory_all_path": {
+          "at_registration_threshold": 0,
+          "at_deregistration_threshold": 0,
+          "at_data_year_threshold": 0,
+          "single_precision": 0,
+          "unexplained": 0
+        }
+      }
+    ],
+    "edge_probe": [
+      {
+        "firm": "at the registration threshold, not registered before",
+        "turnover": 90000.0,
+        "paper": false,
+        "engine": false
+      },
+      {
+        "firm": "GBP1 above it, not registered before",
+        "turnover": 90001.0,
+        "paper": true,
+        "engine": true
+      },
+      {
+        "firm": "at the deregistration threshold, liable before",
+        "turnover": 88000.0,
+        "paper": false,
+        "engine": false
+      },
+      {
+        "firm": "GBP1 above it, liable before",
+        "turnover": 88001.0,
+        "paper": true,
+        "engine": true
+      }
+    ]
+  }
+}

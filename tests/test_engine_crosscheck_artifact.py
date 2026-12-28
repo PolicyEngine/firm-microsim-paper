@@ -53,7 +53,15 @@ def test_every_registration_difference_has_a_named_cause():
         assert row["causes"]["unexplained"] == 0
         assert sum(row["causes"].values()) == row["registration_differs"]
         assert row["firms_over_tolerance"] == 0
-        assert row.get("statutory_path", {"unexplained": 0})["unexplained"] == 0
+        for path in ("statutory_path", "statutory_all_path"):
+            assert row.get(path, {"unexplained": 0})["unexplained"] == 0
+
+
+def test_the_untestable_assumption_is_stated_with_both_cases():
+    assert "ASSUMPTION that one year of data cannot test" in TEXT
+    assert "one end of a range, not the Act applied to the data" in TEXT
+    for row in RES["anchor"]:
+        assert {"engine_statutory_m", "engine_statutory_all_m"} <= row.keys()
 
 
 def test_firm_level_quantities_agree_at_the_data_year():
