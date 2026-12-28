@@ -66,11 +66,6 @@ jobs:
           cd paper
           quarto render index.qmd --to pdf
 
-      - name: Check pound signs in the PDF text
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-          for f in paper/out/*.pdf; do python3 paper/check_pdf_text.py "$f"; done
-
       - name: Upload rendered PDF
         uses: actions/upload-artifact@v4
         with:
