@@ -365,7 +365,7 @@ uv run firm-microsim-static   # -> results/{vat_threshold_revenue_impact,revenue
   in-scope firms only below the £88k deregistration threshold. Each year is taken on
   its own, so firms that could leave in 2024-25 are back on the register in 2025-26:
   −250/−236/−199/−65/+124 £m, against HMRC's −150/−185/−125/−50/+65. If every firm
-  free to leave has left and stayed out, the figures are −250/−371/−218/−65/+103
+  free to leave has left and stayed out, the figures are −250/−371/−217/−65/+103
   (not drawn; `results/engine_crosscheck.txt`). The data do not show which is closer.
   Across all conventions the 2025-26 figure runs from −41 to −383. With 43% of
   the liability released in the first case retained, the figures are −142/−135/−114/−37/+124. The conventions
