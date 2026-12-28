@@ -71,8 +71,8 @@ def _mutate(path: Path, old: str, new: str) -> None:
         # one HMRC band below the threshold
         ("below_threshold_fine_bands.txt", "54,600      87,359", "54,600      77,359",
          "fine_90000"),
-        # the Act's deregistration test, which only the rules-engine check computes
-        ("engine_crosscheck.txt", "-370.7", "-360.7", "anchor_act_2526_static"),
+        # the April 2024 increase if every firm had been liable before the data year
+        ("engine_crosscheck.txt", "-231.0", "-241.0", "anchor_past_liability_all"),
         # one firm-count cell of the threshold sweep table
         ("static_sweep.txt", "-27.381047", "-28.381047", "sweep_95k"),
     ],
