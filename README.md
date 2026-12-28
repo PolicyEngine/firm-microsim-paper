@@ -44,9 +44,9 @@ threshold:
    relative-error loss) on **two declared universes** (issue #37):
    - the **ONS VAT/PAYE enterprise frame** (~2.72M enterprises): the population
      total, the employment-band totals and the OBR near-threshold shape;
-   - the **HMRC VAT-registered subset** (~2.18M traders in the provisional
-     2023-24 release; revised to 2.32M, including 141,300 of unknown turnover,
-     in the December 2025 release): trader counts by
+   - the **HMRC VAT-registered subset** (~2.18M traders of known turnover in 2023-24,
+     December 2025 release; the published total is 2.32M, including 141,300 of
+     unknown turnover): trader counts by
      turnover band and by trade sector, and net VAT liability by band. Each
      frame firm enters these rows with a *registration propensity* — the HMRC
      count in its turnover band divided by the frame's mass in that band
@@ -61,7 +61,7 @@ threshold:
 
 The result is ~2.94M firm rows (2.72M frame draws plus 0.22M appended traders)
 weighted to ~2.72M frame enterprises, of which ~2.18M are VAT-registered
-(2023-24, provisional HMRC release; see `data/README.md`).
+(2023-24; the 2024-25 population has ~3.00M rows and ~2.78M frame enterprises).
 Because the population is calibrated **to** the HMRC aggregates, agreement
 with them is an internal consistency check, not external validation.
 
@@ -79,8 +79,8 @@ with a single switch (see `data/README.md`):
 
 | Vintage | Data | Threshold | Role |
 | --- | --- | --- | --- |
-| `2023-24` (default) | ONS 2024 + HMRC 2023-24 | £85,000 | Paper baseline |
-| `2024-25` | ONS 2025 + HMRC 2024-25 | £90,000 | Latest gov data |
+| `2023-24` (default) | ONS 2024 + HMRC 2023-24 (revised, December 2025) | £85,000 | Paper baseline |
+| `2024-25` | ONS 2026 + HMRC 2024-25 | £90,000 | Latest gov data |
 
 ## Usage
 
@@ -230,16 +230,16 @@ firms. Reproduce with `uv run firm-microsim-report`.
 | Dimension | 2023-24 before | 2023-24 after | 2024-25 before | 2024-25 after |
 | --- | --- | --- | --- | --- |
 | HMRC turnover bands (registered rows; hold by construction) | 100.0% | 100.0% | 100.0% | 100.0% |
-| ONS population (frame rows) | 100.0% | 99.7% | 100.0% | 99.9% |
-| Employment bands (frame rows) | 99.7% | 99.8% | 99.4% | 99.9% |
-| Sector distribution (registered rows) | 67.7% | 93.3% | 67.4% | 92.5% |
-| VAT liability by band (6 calibrated bands, registered rows) | 51.1% | 96.9% | 55.1% | 98.1% |
-| Overall (mean of the five) | 83.7% | 98.0% | 84.4% | 98.1% |
+| ONS population (frame rows) | 100.0% | 99.8% | 100.0% | 99.8% |
+| Employment bands (frame rows) | 99.7% | 99.8% | 99.4% | 99.8% |
+| Sector distribution (registered rows) | 67.2% | 93.5% | 66.2% | 92.3% |
+| VAT liability by band (6 calibrated bands, registered rows) | 51.9% | 97.5% | 55.0% | 97.8% |
+| Overall (mean of the five) | 83.8% | 98.1% | 84.1% | 97.9% |
 
 **VAT liability by *sector*** is **not** a calibration target — it is reported as
 an informational diagnostic only, and neither is the **below-threshold
 (£1-to-Threshold) liability band**: its HMRC total is remitted by voluntary
-registrants (input-reclaim traders averaging ~£2,150 net) whom the
+registrants (input-reclaim traders averaging ~£2,250 net) whom the
 standard-rate-on-value-added liability model does not represent, so calibrating
 it against the whole below-threshold population distorts near-threshold
 weights (see the paper's data section). The model draws per-firm input
@@ -303,11 +303,12 @@ uv run firm-microsim-microcosm-ledger \
 ```
 
 The current reference comparison shows exact parity between the Ledger-backed
-targets and the paper's processed 2024-25 numeric inputs: six normalized source
+targets and the paper's processed 2024-25 numeric inputs (`data/processed/2024-25/`, with the ONS 2025
+edition; the 2024-25 vintage now takes its ONS tables from the 2026 edition, which this check does not cover): six normalized source
 tables checked, zero mismatches, max numeric difference 0. It does **not** exactly
 replicate the paper's generated synthetic population: Microcosm's shared optimizer
 landed at 93.8% overall accuracy under its own validator versus the paper's
-then-90.5% (2024-25 scores 98.1% on the current two-universe build,
+then-90.5% (2024-25 scores 97.9% on the current two-universe build,
 `results/calibration_accuracy.txt`), but that overall pair is **not
 like-for-like**: HMRC turnover-band accuracy uses different band sets, and sector
 distribution reflects different calibration-target definitions. The directly
@@ -363,11 +364,11 @@ uv run firm-microsim-static   # -> results/{vat_threshold_revenue_impact,revenue
   threshold path (85/85/87/89/92k, the author's reconstruction), and releases
   in-scope firms only below the £88k deregistration threshold. Each year is taken on
   its own, so firms that could leave in 2024-25 are back on the register in 2025-26:
-  −250/−234/−200/−65/+123 £m, against HMRC's −150/−185/−125/−50/+65. If every firm
+  −250/−236/−199/−65/+124 £m, against HMRC's −150/−185/−125/−50/+65. If every firm
   free to leave has left and stayed out, the figures are −250/−371/−218/−65/+103
   (not drawn; `results/engine_crosscheck.txt`). The data do not show which is closer.
-  Across all conventions the 2025-26 figure runs from −38 to −382. With 43% of
-  the liability released in the first case retained, the figures are −142/−134/−114/−37/+123. The conventions
+  Across all conventions the 2025-26 figure runs from −41 to −383. With 43% of
+  the liability released in the first case retained, the figures are −142/−135/−114/−37/+124. The conventions
   are the author's, so this is a consistency check and not a validation. See
   `results/static_sweep.txt` for the other conventions.
 - `revenue_impact_2025_26.png` / `firms_impact_2025_26.png` — the forward static
@@ -380,7 +381,7 @@ uv run firm-microsim-static   # -> results/{vat_threshold_revenue_impact,revenue
 £85k vintage. The drawn series releases only in-scope firms above £85k and up
 to the new £88k deregistration threshold. Because turnover is aged forward, that
 band is populated mainly by firms whose data-year turnover was *below* £85k and
-which nominal growth carries into it: 84% of the 2025-26 released liability
+which nominal growth carries into it: 83% of the 2025-26 released liability
 belongs to firms that were voluntary registrants at the data year. The forward
 sweep uses the current £90k vintage
 and is likewise a direct mechanical reclassification of in-scope firms

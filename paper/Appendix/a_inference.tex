@@ -31,7 +31,7 @@ upward from $T^{*}$ until it equals the excess mass below,
   \int_{T^{*}-W}^{T^{*}} \bigl[f^{\mathrm{obs}}(y)-f^{\mathrm{cf}}(y)\bigr]_{+}\,dy
   \;=\; E .
 \]
-On the 2023--24 population the main specification gives $E=9{,}652$, $\Delta_R=0$ and
+On the 2023--24 population the main specification gives $E=9{,}827$, $\Delta_R=0$ and
 $y_R=\pounds100{,}000$, the edge of the search window. The search stops there, so the constraint does not hold
 in this case. The main specification excludes
 \pounds15{,}000 on either side of the threshold and fits a polynomial of degree 7.
@@ -61,8 +61,8 @@ Standard errors are not reported (see the text).}
 \toprule
 Vintage & $E$ & $E_{\mathrm{net}}$ & $\Delta_R$ & $b_{\mathrm{LLAT}}$ & $y_R$ (\pounds k) \\
 \midrule
-2023--24 (\pounds85k, OBR fine targets) & $9{,}652$ & $+3{,}431$ & $0$ & $0.363$ & $100.0$ (censored) \\
-2024--25 (\pounds90k, coarse bands only) & $13{,}802$ & $+13{,}802$ & $5{,}394$ & $1.636$ & $105.0$ (censored) \\
+2023--24 (\pounds85k, OBR fine targets) & $9{,}827$ & $+4{,}008$ & $0$ & $0.425$ & $100.0$ (censored) \\
+2024--25 (\pounds90k, coarse bands only) & $11{,}843$ & $+11{,}843$ & $4{,}480$ & $1.405$ & $105.0$ (censored) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -70,8 +70,7 @@ Vintage & $E$ & $E_{\mathrm{net}}$ & $\Delta_R$ & $b_{\mathrm{LLAT}}$ & $y_R$ (\
 \subsubsection*{Sensitivity to polynomial degree and exclusion window}
 
 The grid covers degrees 5 to 8 and windows of \pounds10{,}000 to \pounds25{,}000
-(\path{results/bunching_inference.txt}). In the 2023--24 grid, $E$ ranges from about 3{,}500 to about
-13{,}700 firms, the net excess is negative in 8 of the 16 cells, and
-$b_{\mathrm{LLAT}}$ runs from about $-3.83$ to about $+1.17$. A narrow window risks including the feature it is meant to
+(\path{results/bunching_inference.txt}). In the 2023--24 grid, $E$ ranges from about 3{,}500 to about 14{,}500 firms, the net excess is negative in 8 of the 16 cells, and
+$b_{\mathrm{LLAT}}$ runs from about $-3.74$ to about $+1.32$. A narrow window risks including the feature it is meant to
 exclude, and a wide one leaves less data for the fit. A higher degree fits the bins better but bends more in the
 tails. The estimates do not settle on a sign.

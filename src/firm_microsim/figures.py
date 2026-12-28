@@ -9,7 +9,7 @@ Every figure is produced for both data vintages, giving two full sets of
 results:
 
     * ``85k`` — 2023-24 vintage (ONS 2024 + HMRC 2023-24), £85k VAT threshold
-    * ``90k`` — 2024-25 vintage (ONS 2025 + HMRC 2024-25), £90k VAT threshold
+    * ``90k`` — 2024-25 vintage (ONS 2026 + HMRC 2024-25), £90k VAT threshold
 
 Run ``python -m firm_microsim.figures`` to regenerate all of them.
 """

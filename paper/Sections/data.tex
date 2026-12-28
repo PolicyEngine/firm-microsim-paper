@@ -13,14 +13,19 @@ Section~\ref{sec:static}.
 
 \paragraph{Sources and vintages.} The business counts come from the ONS \emph{UK Business: Activity, Size and
 Location} workbooks: Table~8 for enterprises by industry division and turnover band, and Table~3
-for enterprises by employment band. ONS turnover lags the edition by a year. The 2024
-edition refers to 2022--23 and the 2025 edition to 2023--24, so the frame of the 2024--25 population
-predates the \pounds90{,}000 threshold. The VAT counts and liabilities come from HMRC's VAT annual
-statistics.
-The 2023--24 population uses the figures HMRC first published
-in November 2024 and labelled provisional: 2.18 million traders. HMRC revised the year in December 2025. The revised release has 2{,}319{,}000 traders, including
-141{,}300 of unknown turnover, and net VAT of \pounds172{,}200m. Its counts in the bands of known turnover differ by about 1\% or less. The results below were not rerun on the revised
-figures. Appendix~\ref{app:data} sets the two sets of targets side by side.
+for enterprises by employment band. Turnover in each edition refers mainly to the
+financial year that ended the year before. The 2023--24 population uses the 2024 edition, whose turnover is for 2022--23, one year older than
+its VAT tables. The 2024--25 population uses the 2026 edition, whose turnover is for 2024--25. Its
+frame and its VAT tables describe the same year, with the \pounds90{,}000 threshold in force.
+
+In late 2025 ONS changed the tool that assigns industry codes to businesses. It reports that the old and new tools
+agree on 93\% of codes at the five-digit level \citep[note~8]{ons2026}. Sector counts in the 2024 and 2026 editions are therefore not fully
+comparable, and differences between my two populations by sector mix this change with real ones.
+
+The VAT counts and liabilities for both years come from HMRC's VAT annual statistics of December 2025
+\citep{hmrc_vatstats2025}. For 2023--24 that release revises the figures first published in November 2024. It counts 2{,}319{,}000 traders,
+including 141{,}300 of unknown turnover, and net VAT of \pounds172{,}200m. The model is matched to the traders of known turnover,
+2.18 million. Appendix~\ref{app:data} compares the two releases.
 
 
 \paragraph{Two universes.} Each calibration target describes one of two overlapping
@@ -78,8 +83,7 @@ are not in $x_i$. The ratio $\rho_i$ is drawn from a rescaled Beta distribution 
 sector shifts, limited to $[0.1, 0.95]$, with a mean of about 0.6. It is an assumption: I
 found no official source that gives it by turnover band. HMRC's Table~9 allows one comparison of
 totals. Input tax was \pounds737.3bn and output tax \pounds909.5bn in 2023--24, a ratio of
-0.81 \citep{hmrc_vatstats2025}. The registered firms in the model have a weighted ratio of
-0.59. Input shares in the
+0.81 \citep{hmrc_vatstats2025}. The registered firms in the model have a weighted ratio of 0.60. Input shares in the
 model do not depend on size, so real shares may be higher in general or higher in large firms. The model's turnover also
 stops at \pounds50 million. It carries about \pounds2.2 trillion of registered turnover, far less than HMRC's output tax
 implies, and its liabilities are fitted to band totals through the weights. HMRC's output tax also includes import VAT accounted for through postponed
@@ -117,11 +121,10 @@ shape. It minimises a symmetric relative-error loss with target weights $\lambda
 The targets are HMRC trader counts by turnover band and by sector, HMRC net liability by
 turnover band, the ONS enterprise total and employment bands, and, for 2023--24, the OBR's near-threshold
 profile. HMRC's sector table includes traders of unknown turnover
-(159{,}300 in 2024--25, none in the provisional 2023--24 release).
-I spread them across bands in proportion. Two liability totals are reported but not
+(141{,}300 in 2023--24 and 159{,}300 in 2024--25). I scale the sector rows to the total of the known bands, which spreads those traders in proportion. Two liability totals are reported but not
 fitted. Liability by sector is left out because input shares are not calibrated by sector. Liability
-below the threshold (\pounds1.46bn in 2023--24) is left out because it comes from voluntary registrants, who average about
-\pounds2{,}150 each, far below what $\tau(z_i-x_i)$ gives them.
+below the threshold (\pounds1.51bn in 2023--24) is left out because it comes from voluntary registrants, who average about
+\pounds2{,}250 each, far below what $\tau(z_i-x_i)$ gives them.
 
 \paragraph{The near-threshold profile.} Chart~C of the OBR's March 2023 box reports business counts
 in \pounds1{,}000 bands from \pounds65{,}000 to \pounds90{,}000 \citep{obr2023vat}. I
@@ -146,29 +149,29 @@ The annual cross-section also simplifies the law. The test looks at the last twe
 days, registration starts later, and a firm can be excused a temporary
 breach \citep[Schedule~1]{vata1994}. I have not measured the effect of these simplifications.
 
-\paragraph{Fit and its limits.} Each population has about 2.94 million rows.
+\paragraph{Fit and its limits.} The populations have about 2.94 and 3.00 million rows.
 Table~\ref{tab:calibration} reports the calibration fit before and after the weights are
 optimised. Three of the five dimensions are met before any optimisation, so they say nothing about
-the optimiser. The other two do. The fit to sector counts rises from 67.7\% to 93.3\% in
-2023--24 and from 67.4\% to 92.5\% in 2024--25. The fit to liability by band rises from 51.1\% to 96.9\% and from 55.1\% to 98.1\%. This is fit to targets, not evidence that the rows resemble
+the optimiser. The other two do. The fit to sector counts rises from 67.2\% to 93.5\% in
+2023--24 and from 66.2\% to 92.3\% in 2024--25. The fit to liability by band rises from 51.9\% to 97.5\% and from 55.0\% to 97.8\%. This is fit to targets, not evidence that the rows resemble
 real firms.
 
-The weights are uneven. Kish effective sample sizes are 132{,}165 (4.5\% of rows) and 180{,}070
-(6.1\%), and the largest weights are about 2{,}417 and 1{,}857. The median weight is one.
+The weights are uneven. Kish effective sample sizes are 150{,}195 (5.1\% of rows) and 214{,}765
+(7.2\%), and the largest weights are about 2{,}140 and 1{,}939. The median weight is one.
 The large weights sit in the high-turnover bands that carry most of the liability.
 Results for narrow bands can depend on a few heavily weighted rows.
 
 HMRC also publishes registered traders in \pounds10{,}000 bands below the threshold for 2024--25
 (Table~5a2). The model does not use them, and it does not reproduce them. In the two bands
-just below the threshold it has about 59\% more registered traders than HMRC, and in the
+just below the threshold it has about 57\% more registered traders than HMRC, and in the
 lowest band fewer than half (Table~\ref{tab:fine_bands}). The uniform fill causes this. The 2023--24 population uses the same fill, which matters for
 the comparison with HMRC's costing in Section~\ref{sec:static}, where firms just below \pounds85{,}000 grow
 across the threshold.
 
 \paragraph{The threshold in the data.} Figure~\ref{fig:turnover_dist} shows the 2023--24
 distribution. HMRC's bands step down across the threshold, from
-678{,}350 traders between \pounds1 and \pounds85{,}000 to 305{,}320 between
-\pounds85{,}000 and \pounds150{,}000: about $8{,}000$ against $4{,}700$ per
+671{,}100 traders between \pounds1 and \pounds85{,}000 to 306{,}300 between
+\pounds85{,}000 and \pounds150{,}000: about $7{,}900$ against $4{,}700$ per
 \pounds1{,}000. The frame steps from about $8{,}900$ to $7{,}000$ over the same bands. Closer to the
 threshold, the model has about $14{,}600$ firms in the \pounds84{,}000--\pounds85{,}000 bin
 and $11{,}600$ in the next. That shape is in the file because it was

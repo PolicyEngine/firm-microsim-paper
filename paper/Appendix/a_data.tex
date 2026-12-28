@@ -1,7 +1,7 @@
 \subsection{Data construction}
 \label{app:data}
 
-Each of the roughly $2.94$ million rows holds turnover, purchases, net VAT, a calibration weight, employment, and
+Each row holds turnover, purchases, net VAT, a calibration weight, employment, and
 flags for the frame, VAT scope and registration. The weighted frame rows match ONS totals, and the
 weighted registered rows match HMRC totals.
 
@@ -25,12 +25,12 @@ use registered rows and ONS dimensions use frame rows. Source:
 Dimension & Before & After & Before & After \\
 \midrule
 HMRC turnover bands (registered) & 100.0\% & 100.0\% & 100.0\% & 100.0\% \\
-ONS enterprise total (frame) & 100.0\% & 99.7\% & 100.0\% & 99.9\% \\
-ONS employment bands (frame) & 99.7\% & 99.8\% & 99.4\% & 99.9\% \\
-HMRC sector counts (registered) & 67.7\% & 93.3\% & 67.4\% & 92.5\% \\
-HMRC net liability by band (registered) & 51.1\% & 96.9\% & 55.1\% & 98.1\% \\
+ONS enterprise total (frame) & 100.0\% & 99.8\% & 100.0\% & 99.8\% \\
+ONS employment bands (frame) & 99.7\% & 99.8\% & 99.4\% & 99.8\% \\
+HMRC sector counts (registered) & 67.2\% & 93.5\% & 66.2\% & 92.3\% \\
+HMRC net liability by band (registered) & 51.9\% & 97.5\% & 55.0\% & 97.8\% \\
 \midrule
-Overall (mean of five) & 83.7\% & 98.0\% & 84.4\% & 98.1\% \\
+Overall (mean of five) & 83.8\% & 98.1\% & 84.1\% & 97.9\% \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -39,11 +39,13 @@ The calibration report also gives the distribution of the weights and the effect
 The test suite checks that turnover stays inside its source band, that employment is assigned within
 sectors and that the voluntary registration total is met.
 
-\paragraph{Provisional and revised 2023--24 targets.} The 2023--24 population is calibrated to the figures HMRC
-first published in November 2024 and labelled provisional. The release of December 2025 revised them. Table~\ref{tab:revision} shows both. The
+\paragraph{Provisional and revised 2023--24 targets.} HMRC first published figures for 2023--24 in November 2024 and labelled them provisional. The release of
+December 2025 revised them. This paper uses the revised figures. Table~\ref{tab:revision} shows both. The
 counts of known turnover move by about 1\% or less. The larger change is 141{,}300 traders of unknown turnover, which the
-provisional release did not show. No result in this paper was rerun on the revised figures. The revised tables are in
-the repository, and one setting in the configuration switches to them.
+provisional release did not show. Versions of this paper before December 2026 used the provisional figures. With the same
+code, the change raises the five costs in Table~\ref{tab:schedule_costs} by about 0.5\% or less. For 2024--25, the move from the ONS 2025
+edition to the 2026 edition lowers the upper figures for threshold cuts in Table~\ref{tab:static_revenue} by 6\% to 9\%. The repository's
+changelog lists the figures on both sets of sources.
 
 \begin{table}[htbp]
 \centering
@@ -88,26 +90,26 @@ HMRC VAT annual statistics, Table~5a2 (December 2025 release), and
 \toprule
 Turnover band & HMRC & Model & Model / HMRC \\
 \midrule
-\pounds1--\pounds10{,}000 & 158{,}700 & 66{,}400 & 0.42 \\
-\pounds10{,}000--\pounds20{,}000 & 89{,}700 & 67{,}400 & 0.75 \\
-\pounds20{,}000--\pounds30{,}000 & 76{,}300 & 66{,}800 & 0.88 \\
-\pounds30{,}000--\pounds40{,}000 & 68{,}600 & 67{,}000 & 0.98 \\
-\pounds40{,}000--\pounds50{,}000 & 64{,}000 & 66{,}900 & 1.05 \\
-\pounds50{,}000--\pounds60{,}000 & 59{,}800 & 87{,}300 & 1.46 \\
-\pounds60{,}000--\pounds70{,}000 & 56{,}800 & 87{,}300 & 1.54 \\
-\pounds70{,}000--\pounds80{,}000 & 55{,}300 & 87{,}200 & 1.58 \\
-\pounds80{,}000--\pounds90{,}000 & 54{,}600 & 87{,}400 & 1.60 \\
+\pounds1--\pounds10{,}000 & 158{,}700 & 67{,}300 & 0.42 \\
+\pounds10{,}000--\pounds20{,}000 & 89{,}700 & 67{,}900 & 0.76 \\
+\pounds20{,}000--\pounds30{,}000 & 76{,}300 & 67{,}300 & 0.88 \\
+\pounds30{,}000--\pounds40{,}000 & 68{,}600 & 67{,}500 & 0.98 \\
+\pounds40{,}000--\pounds50{,}000 & 64{,}000 & 67{,}900 & 1.06 \\
+\pounds50{,}000--\pounds60{,}000 & 59{,}800 & 86{,}500 & 1.45 \\
+\pounds60{,}000--\pounds70{,}000 & 56{,}800 & 86{,}400 & 1.52 \\
+\pounds70{,}000--\pounds80{,}000 & 55{,}300 & 86{,}600 & 1.57 \\
+\pounds80{,}000--\pounds90{,}000 & 54{,}600 & 86{,}300 & 1.58 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Ledger and Microcosm check.} PolicyEngine is moving the official target tables into a shared
 store, Ledger, and building a shared population generator, Microcosm. This paper uses its own archived tables. A
-check in June 2026 compared the two sources for 2024--25. All six tables matched, with no numeric
+check in June 2026 compared the two sources for 2024--25, when that population still used the ONS 2025 edition. All six tables matched, with no numeric
 differences, after dropping labels, totals and the column of traders with unknown turnover. The snapshot is
 PolicyEngine/ledger pull request 67 at commit \texttt{cd98b5c} and PolicyEngine/microcosm pull request 223 at
 commit \texttt{fa20daf}. The Microcosm firm generator at that commit scaled net VAT incorrectly, as an early version
-of this paper did, so only the comparison of input tables is used. The June snapshot is still the pinned check. Later work on a UK
+of this paper did, so only the comparison of input tables is used. The June snapshot is still the pinned check, and it does not cover the ONS 2026 edition. Later work on a UK
 firm table in Microcosm (draft pull request 2217 and others) is not merged, and no number in this
 paper comes from it. The comparison is in
 \path{results/populace_ledger_comparison.txt}.

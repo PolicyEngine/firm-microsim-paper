@@ -194,8 +194,8 @@ def _official(c: Manifest) -> None:
     c.add("fine_two_bands", art, m.re.pattern, m.group(1), f"about {float(m.group(1)):.0f}\\% more registered traders",
           "Sections/data.tex", allow_short=True)
 
-    prov = "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv"
-    rev = "data/processed/2023-24_revised_2025-12/hmrc_vat_population_by_turnover_band.csv"
+    prov = "data/processed/archive/2023-24_provisional_2024-11/hmrc_vat_population_by_turnover_band.csv"
+    rev = "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv"
     lp, lr = (p.replace("population", "liability") for p in (prov, rev))
     a, b, la, lb = row(prov, "2023-24"), row(rev, "2023-24"), row(lp, "2023-24"), row(lr, "2023-24")
     for k, (col, lab) in enumerate(REVISION_BANDS):
@@ -204,6 +204,14 @@ def _official(c: Manifest) -> None:
               f"{lab} & {_tex_int(_num(a[col]))} & {_tex_int(_num(b[col]))} & "
               + (f"{_minus(la[col])} & {_minus(lb[col])}" if la.get(col) else "--- & ---") + r" \\",
               "Appendix/a_data.tex", allow_zero=True, note="provisional and December 2025 release")
+    below, above = _num(b["£1_to_Threshold"]) / 85, _num(b["£Threshold_to_£150k"]) / 65
+    c.add("hmrc_density_intro", rev, "traders per GBP 1,000, each side of GBP 85,000", [round(below), round(above)],
+          f"about {_tex_int(round(below, -2))} VAT traders", "Sections/intro.tex")
+    c.add("hmrc_density_data", rev, "traders per GBP 1,000, each side of GBP 85,000", [round(below), round(above)],
+          f"about ${_tex_int(round(below, -2))}$ against ${_tex_int(round(above, -2))}$", "Sections/data.tex")
+    mean = 1e6 * _num(lb["£1_to_Threshold"]) / _num(b["£1_to_Threshold"])
+    c.add("voluntary_mean", rev, "net VAT per trader, GBP 1 to threshold", round(mean),
+          f"about\n{_pounds(round(mean, -1))} each", "Sections/data.tex")
 
 
 def _static(c: Manifest) -> None:

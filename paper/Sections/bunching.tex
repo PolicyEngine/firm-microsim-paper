@@ -35,21 +35,22 @@ elasticity.
 
 \subsection{Results}
 
-At \pounds85{,}000 (Figure~\ref{fig:bunch85}) the main specification gives $E=9{,}652$ firms, a net
-excess of $+3{,}431$ and $b_{\mathrm{LLAT}}=0.363$. The fitted missing mass above the threshold is zero. The estimates move with the specification. Across 16 combinations of degree and window,
-$E$ ranges from about 3{,}500 to about 13{,}700 firms, the net excess is
-negative in 8 of the 16 cells, and $b_{\mathrm{LLAT}}$ runs from about $-3.8$ to $+1.2$.
+At \pounds85{,}000 (Figure~\ref{fig:bunch85}) the main specification gives $E=9{,}827$ firms, a net
+excess of $+4{,}008$ and $b_{\mathrm{LLAT}}=0.425$. The fitted missing mass above the threshold is zero. The estimates move with the specification. Across 16 combinations of degree and window,
+$E$ ranges from about 3{,}500 to about 14{,}500 firms, the net excess is
+negative in 8 of the 16 cells, and $b_{\mathrm{LLAT}}$ runs from about $-3.7$ to $+1.3$.
 
-The 2024--25 population has no fine-band targets. At \pounds90{,}000 the estimator gives $E=13{,}802$ and
-$b_{\mathrm{LLAT}}=1.636$. Two of HMRC's coarse bands meet there, and the optimiser changes the weights at the
-edge. Across the same 16 combinations $b_{\mathrm{LLAT}}$ runs from about $-1.8$ to $+2.5$. It comes from
-band edges, so it cannot be compared with the 1.361 that \citet{liuetal2021} report from administrative data.
+The 2024--25 population has no fine-band targets. At \pounds90{,}000 the estimator gives $E=11{,}843$ and
+$b_{\mathrm{LLAT}}=1.405$. Two of HMRC's coarse bands meet there, and the optimiser changes the weights at the
+edge. Across the same 16 combinations $b_{\mathrm{LLAT}}$ runs from about $-1.3$ to $+2.4$. The main value is close to the 1.361 that
+\citet{liuetal2021} report from administrative data. That is not evidence of a good fit. No firm in the file chooses its
+location, the excess comes from band edges, and with the ONS 2025 edition as the frame the same code gives 1.636.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.78\textwidth]{figures/bunching_analysis_85k.png}
 \caption{Synthetic firm density and polynomial counterfactual at the 2023--24 threshold. The estimator
-returns $E = 9{,}652$ and $b_{\mathrm{LLAT}} = 0.363$. The excess comes from the
+returns $E = 9{,}827$ and $b_{\mathrm{LLAT}} = 0.425$. The excess comes from the
 calibration targets and not from choices by firms.}
 \label{fig:bunch85}
 \end{figure}
@@ -74,7 +75,7 @@ not rerun.
 
 \citet{liuetal2021} estimate an excess-bunching ratio of 1.361 (standard error 0.202) in HMRC
 records for 2004--05 to 2014--15, when the threshold rose from \pounds58{,}000 to \pounds81{,}000. Their window runs from
-\pounds14{,}000 below the threshold to \pounds24{,}000 above it. The synthetic value of 0.363 does not estimate the same
+\pounds14{,}000 below the threshold to \pounds24{,}000 above it. The synthetic value of 0.425 does not estimate the same
 quantity. The OBR counts firms that hold turnover below the threshold over a wide range:
 $23{,}000$ in 2017--18 and about $44{,}000$ in 2025--26 \citep{obr2023vat}. That is also a different
 object from the excess mass near the threshold.

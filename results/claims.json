@@ -4,10 +4,10 @@
     "artifact": "calibration_accuracy.txt",
     "pattern": "effective sample size: ([\\d,]+) \\(([\\d.]+)% of rows\\)",
     "value": [
-      "132,165",
-      "4.5"
+      "150,195",
+      "5.1"
     ],
-    "tex": "132{,}165",
+    "tex": "150{,}195",
     "tex_file": "paper/Sections/data.tex",
     "note": "",
     "carried_forward": ""
@@ -16,8 +16,8 @@
     "key": "maxw_2324",
     "artifact": "calibration_accuracy.txt",
     "pattern": "max: [\\d.]+ / [\\d.]+ / [\\d.]+ / [\\d.]+ / ([\\d.]+)",
-    "value": "2417.013",
-    "tex": "2{,}417",
+    "value": "2139.704",
+    "tex": "2{,}140",
     "tex_file": "paper/Sections/data.tex",
     "note": "",
     "carried_forward": ""
@@ -27,10 +27,10 @@
     "artifact": "calibration_accuracy.txt",
     "pattern": "effective sample size: ([\\d,]+) \\(([\\d.]+)% of rows\\)",
     "value": [
-      "180,070",
-      "6.1"
+      "214,765",
+      "7.2"
     ],
-    "tex": "180{,}070",
+    "tex": "214{,}765",
     "tex_file": "paper/Sections/data.tex",
     "note": "",
     "carried_forward": ""
@@ -39,8 +39,8 @@
     "key": "maxw_2425",
     "artifact": "calibration_accuracy.txt",
     "pattern": "max: [\\d.]+ / [\\d.]+ / [\\d.]+ / [\\d.]+ / ([\\d.]+)",
-    "value": "1857.241",
-    "tex": "1{,}857",
+    "value": "1939.142",
+    "tex": "1{,}939",
     "tex_file": "paper/Sections/data.tex",
     "note": "",
     "carried_forward": ""
@@ -81,11 +81,11 @@
     "pattern": "ONS Population",
     "value": [
       "100.0",
-      "99.7",
+      "99.8",
       "100.0",
-      "99.9"
+      "99.8"
     ],
-    "tex": "ONS enterprise total (frame) & 100.0\\% & 99.7\\% & 100.0\\% & 99.9\\% \\\\",
+    "tex": "ONS enterprise total (frame) & 100.0\\% & 99.8\\% & 100.0\\% & 99.8\\% \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "before and after, 2023-24 then 2024-25",
     "carried_forward": ""
@@ -96,11 +96,11 @@
     "pattern": "ONS Population",
     "value": [
       "100.0",
-      "99.7",
+      "99.8",
       "100.0",
-      "99.9"
+      "99.8"
     ],
-    "tex": "| ONS population (frame rows) | 100.0% | 99.7% | 100.0% | 99.9% |",
+    "tex": "| ONS population (frame rows) | 100.0% | 99.8% | 100.0% | 99.8% |",
     "tex_file": "README.md",
     "note": "",
     "carried_forward": ""
@@ -113,9 +113,9 @@
       "99.7",
       "99.8",
       "99.4",
-      "99.9"
+      "99.8"
     ],
-    "tex": "ONS employment bands (frame) & 99.7\\% & 99.8\\% & 99.4\\% & 99.9\\% \\\\",
+    "tex": "ONS employment bands (frame) & 99.7\\% & 99.8\\% & 99.4\\% & 99.8\\% \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "before and after, 2023-24 then 2024-25",
     "carried_forward": ""
@@ -128,9 +128,9 @@
       "99.7",
       "99.8",
       "99.4",
-      "99.9"
+      "99.8"
     ],
-    "tex": "| Employment bands (frame rows) | 99.7% | 99.8% | 99.4% | 99.9% |",
+    "tex": "| Employment bands (frame rows) | 99.7% | 99.8% | 99.4% | 99.8% |",
     "tex_file": "README.md",
     "note": "",
     "carried_forward": ""
@@ -140,12 +140,12 @@
     "artifact": "calibration_accuracy.txt",
     "pattern": "Sector Distribution",
     "value": [
-      "67.7",
-      "93.3",
-      "67.4",
-      "92.5"
+      "67.2",
+      "93.5",
+      "66.2",
+      "92.3"
     ],
-    "tex": "HMRC sector counts (registered) & 67.7\\% & 93.3\\% & 67.4\\% & 92.5\\% \\\\",
+    "tex": "HMRC sector counts (registered) & 67.2\\% & 93.5\\% & 66.2\\% & 92.3\\% \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "before and after, 2023-24 then 2024-25",
     "carried_forward": ""
@@ -155,12 +155,12 @@
     "artifact": "calibration_accuracy.txt",
     "pattern": "Sector Distribution",
     "value": [
-      "67.7",
-      "93.3",
-      "67.4",
-      "92.5"
+      "67.2",
+      "93.5",
+      "66.2",
+      "92.3"
     ],
-    "tex": "| Sector distribution (registered rows) | 67.7% | 93.3% | 67.4% | 92.5% |",
+    "tex": "| Sector distribution (registered rows) | 67.2% | 93.5% | 66.2% | 92.3% |",
     "tex_file": "README.md",
     "note": "",
     "carried_forward": ""
@@ -170,10 +170,10 @@
     "artifact": "calibration_accuracy.txt",
     "pattern": "Sector Distribution",
     "value": [
-      "67.7",
-      "93.3"
+      "67.2",
+      "93.5"
     ],
-    "tex": "from 67.7\\% to 93.3\\%",
+    "tex": "from 67.2\\% to 93.5\\%",
     "tex_file": "paper/Sections/data.tex",
     "note": "",
     "carried_forward": ""
@@ -183,10 +183,10 @@
     "artifact": "calibration_accuracy.txt",
     "pattern": "Sector Distribution",
     "value": [
-      "67.4",
-      "92.5"
+      "66.2",
+      "92.3"
     ],
-    "tex": "from 67.4\\% to 92.5\\%",
+    "tex": "from 66.2\\% to 92.3\\%",
     "tex_file": "paper/Sections/data.tex",
     "note": "",
     "carried_forward": ""
@@ -196,12 +196,12 @@
     "artifact": "calibration_accuracy.txt",
     "pattern": "VAT Liability by Band",
     "value": [
-      "51.1",
-      "96.9",
-      "55.1",
-      "98.1"
+      "51.9",
+      "97.5",
+      "55.0",
+      "97.8"
     ],
-    "tex": "HMRC net liability by band (registered) & 51.1\\% & 96.9\\% & 55.1\\% & 98.1\\% \\\\",
+    "tex": "HMRC net liability by band (registered) & 51.9\\% & 97.5\\% & 55.0\\% & 97.8\\% \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "before and after, 2023-24 then 2024-25",
     "carried_forward": ""
@@ -211,12 +211,12 @@
     "artifact": "calibration_accuracy.txt",
     "pattern": "VAT Liability by Band",
     "value": [
-      "51.1",
-      "96.9",
-      "55.1",
-      "98.1"
+      "51.9",
+      "97.5",
+      "55.0",
+      "97.8"
     ],
-    "tex": "| VAT liability by band (6 calibrated bands, registered rows) | 51.1% | 96.9% | 55.1% | 98.1% |",
+    "tex": "| VAT liability by band (6 calibrated bands, registered rows) | 51.9% | 97.5% | 55.0% | 97.8% |",
     "tex_file": "README.md",
     "note": "",
     "carried_forward": ""
@@ -226,10 +226,10 @@
     "artifact": "calibration_accuracy.txt",
     "pattern": "VAT Liability by Band",
     "value": [
-      "51.1",
-      "96.9"
+      "51.9",
+      "97.5"
     ],
-    "tex": "from 51.1\\% to 96.9\\%",
+    "tex": "from 51.9\\% to 97.5\\%",
     "tex_file": "paper/Sections/data.tex",
     "note": "",
     "carried_forward": ""
@@ -239,10 +239,10 @@
     "artifact": "calibration_accuracy.txt",
     "pattern": "VAT Liability by Band",
     "value": [
-      "55.1",
-      "98.1"
+      "55.0",
+      "97.8"
     ],
-    "tex": "from 55.1\\% to 98.1\\%",
+    "tex": "from 55.0\\% to 97.8\\%",
     "tex_file": "paper/Sections/data.tex",
     "note": "",
     "carried_forward": ""
@@ -252,12 +252,12 @@
     "artifact": "calibration_accuracy.txt",
     "pattern": "Overall (5 calibrated dims)",
     "value": [
-      "83.7",
-      "98.0",
-      "84.4",
-      "98.1"
+      "83.8",
+      "98.1",
+      "84.1",
+      "97.9"
     ],
-    "tex": "Overall (mean of five) & 83.7\\% & 98.0\\% & 84.4\\% & 98.1\\% \\\\",
+    "tex": "Overall (mean of five) & 83.8\\% & 98.1\\% & 84.1\\% & 97.9\\% \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "before and after, 2023-24 then 2024-25",
     "carried_forward": ""
@@ -267,12 +267,12 @@
     "artifact": "calibration_accuracy.txt",
     "pattern": "Overall (5 calibrated dims)",
     "value": [
-      "83.7",
-      "98.0",
-      "84.4",
-      "98.1"
+      "83.8",
+      "98.1",
+      "84.1",
+      "97.9"
     ],
-    "tex": "| Overall (mean of the five) | 83.7% | 98.0% | 84.4% | 98.1% |",
+    "tex": "| Overall (mean of the five) | 83.8% | 98.1% | 84.1% | 97.9% |",
     "tex_file": "README.md",
     "note": "",
     "carried_forward": ""
@@ -281,8 +281,8 @@
     "key": "model_input_ratio",
     "artifact": "calibration_accuracy.txt",
     "pattern": "model, registered firms: ([\\d.]+) \\(turnover \u00a3([\\d,]+)bn",
-    "value": "0.59",
-    "tex": "weighted ratio of 0.59",
+    "value": "0.60",
+    "tex": "weighted ratio of 0.60",
     "tex_file": "paper/Sections/data.tex",
     "note": "",
     "carried_forward": ""
@@ -291,7 +291,7 @@
     "key": "model_registered_turnover",
     "artifact": "calibration_accuracy.txt",
     "pattern": "model, registered firms: ([\\d.]+) \\(turnover \u00a3([\\d,]+)bn",
-    "value": "2,175",
+    "value": "2,171",
     "tex": "\\pounds2.2 trillion",
     "tex_file": "paper/Sections/data.tex",
     "note": "",
@@ -353,9 +353,9 @@
     "pattern": "(0, 10,000]",
     "value": [
       158700.0,
-      66402.0
+      67280.0
     ],
-    "tex": "\\pounds1--\\pounds10{,}000 & 158{,}700 & 66{,}400 & 0.42 \\\\",
+    "tex": "\\pounds1--\\pounds10{,}000 & 158{,}700 & 67{,}300 & 0.42 \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "",
     "carried_forward": ""
@@ -366,9 +366,9 @@
     "pattern": "(10,000, 20,000]",
     "value": [
       89700.0,
-      67392.0
+      67911.0
     ],
-    "tex": "\\pounds10{,}000--\\pounds20{,}000 & 89{,}700 & 67{,}400 & 0.75 \\\\",
+    "tex": "\\pounds10{,}000--\\pounds20{,}000 & 89{,}700 & 67{,}900 & 0.76 \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "",
     "carried_forward": ""
@@ -379,9 +379,9 @@
     "pattern": "(20,000, 30,000]",
     "value": [
       76300.0,
-      66813.0
+      67332.0
     ],
-    "tex": "\\pounds20{,}000--\\pounds30{,}000 & 76{,}300 & 66{,}800 & 0.88 \\\\",
+    "tex": "\\pounds20{,}000--\\pounds30{,}000 & 76{,}300 & 67{,}300 & 0.88 \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "",
     "carried_forward": ""
@@ -392,9 +392,9 @@
     "pattern": "(30,000, 40,000]",
     "value": [
       68600.0,
-      66980.0
+      67484.0
     ],
-    "tex": "\\pounds30{,}000--\\pounds40{,}000 & 68{,}600 & 67{,}000 & 0.98 \\\\",
+    "tex": "\\pounds30{,}000--\\pounds40{,}000 & 68{,}600 & 67{,}500 & 0.98 \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "",
     "carried_forward": ""
@@ -405,9 +405,9 @@
     "pattern": "(40,000, 50,000]",
     "value": [
       64000.0,
-      66881.0
+      67944.0
     ],
-    "tex": "\\pounds40{,}000--\\pounds50{,}000 & 64{,}000 & 66{,}900 & 1.05 \\\\",
+    "tex": "\\pounds40{,}000--\\pounds50{,}000 & 64{,}000 & 67{,}900 & 1.06 \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "",
     "carried_forward": ""
@@ -418,9 +418,9 @@
     "pattern": "(50,000, 60,000]",
     "value": [
       59800.0,
-      87341.0
+      86467.0
     ],
-    "tex": "\\pounds50{,}000--\\pounds60{,}000 & 59{,}800 & 87{,}300 & 1.46 \\\\",
+    "tex": "\\pounds50{,}000--\\pounds60{,}000 & 59{,}800 & 86{,}500 & 1.45 \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "",
     "carried_forward": ""
@@ -431,9 +431,9 @@
     "pattern": "(60,000, 70,000]",
     "value": [
       56800.0,
-      87344.0
+      86402.0
     ],
-    "tex": "\\pounds60{,}000--\\pounds70{,}000 & 56{,}800 & 87{,}300 & 1.54 \\\\",
+    "tex": "\\pounds60{,}000--\\pounds70{,}000 & 56{,}800 & 86{,}400 & 1.52 \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "",
     "carried_forward": ""
@@ -444,9 +444,9 @@
     "pattern": "(70,000, 80,000]",
     "value": [
       55300.0,
-      87188.0
+      86603.0
     ],
-    "tex": "\\pounds70{,}000--\\pounds80{,}000 & 55{,}300 & 87{,}200 & 1.58 \\\\",
+    "tex": "\\pounds70{,}000--\\pounds80{,}000 & 55{,}300 & 86{,}600 & 1.57 \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "",
     "carried_forward": ""
@@ -457,9 +457,9 @@
     "pattern": "(80,000, 90,000]",
     "value": [
       54600.0,
-      87359.0
+      86276.0
     ],
-    "tex": "\\pounds80{,}000--\\pounds90{,}000 & 54{,}600 & 87{,}400 & 1.60 \\\\",
+    "tex": "\\pounds80{,}000--\\pounds90{,}000 & 54{,}600 & 86{,}300 & 1.58 \\\\",
     "tex_file": "paper/Appendix/a_data.tex",
     "note": "",
     "carried_forward": ""
@@ -468,15 +468,15 @@
     "key": "fine_two_bands",
     "artifact": "below_threshold_fine_bands.txt",
     "pattern": "two bands below\\s+[\\d,]+\\s+[\\d,]+\\s+([+-][\\d.]+)%",
-    "value": "+58.8",
-    "tex": "about 59\\% more registered traders",
+    "value": "+57.3",
+    "tex": "about 57\\% more registered traders",
     "tex_file": "paper/Sections/data.tex",
     "note": "",
     "carried_forward": ""
   },
   {
     "key": "revision_0",
-    "artifact": "data/processed/2023-24_revised_2025-12/hmrc_vat_population_by_turnover_band.csv",
+    "artifact": "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv",
     "pattern": "Negative_or_Zero",
     "value": [
       "216500",
@@ -491,7 +491,7 @@
   },
   {
     "key": "revision_1",
-    "artifact": "data/processed/2023-24_revised_2025-12/hmrc_vat_population_by_turnover_band.csv",
+    "artifact": "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv",
     "pattern": "\u00a31_to_Threshold",
     "value": [
       "678350",
@@ -506,7 +506,7 @@
   },
   {
     "key": "revision_2",
-    "artifact": "data/processed/2023-24_revised_2025-12/hmrc_vat_population_by_turnover_band.csv",
+    "artifact": "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv",
     "pattern": "\u00a3Threshold_to_\u00a3150k",
     "value": [
       "305320",
@@ -521,7 +521,7 @@
   },
   {
     "key": "revision_3",
-    "artifact": "data/processed/2023-24_revised_2025-12/hmrc_vat_population_by_turnover_band.csv",
+    "artifact": "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv",
     "pattern": "\u00a3150k_to_\u00a3300k",
     "value": [
       "334470",
@@ -536,7 +536,7 @@
   },
   {
     "key": "revision_4",
-    "artifact": "data/processed/2023-24_revised_2025-12/hmrc_vat_population_by_turnover_band.csv",
+    "artifact": "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv",
     "pattern": "\u00a3300k_to_\u00a3500k",
     "value": [
       "184080",
@@ -551,7 +551,7 @@
   },
   {
     "key": "revision_5",
-    "artifact": "data/processed/2023-24_revised_2025-12/hmrc_vat_population_by_turnover_band.csv",
+    "artifact": "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv",
     "pattern": "\u00a3500k_to_\u00a31m",
     "value": [
       "180500",
@@ -566,7 +566,7 @@
   },
   {
     "key": "revision_6",
-    "artifact": "data/processed/2023-24_revised_2025-12/hmrc_vat_population_by_turnover_band.csv",
+    "artifact": "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv",
     "pattern": "\u00a31m_to_\u00a310m",
     "value": [
       "235060",
@@ -581,7 +581,7 @@
   },
   {
     "key": "revision_7",
-    "artifact": "data/processed/2023-24_revised_2025-12/hmrc_vat_population_by_turnover_band.csv",
+    "artifact": "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv",
     "pattern": "Greater_than_\u00a310m",
     "value": [
       "44680",
@@ -596,7 +596,7 @@
   },
   {
     "key": "revision_8",
-    "artifact": "data/processed/2023-24_revised_2025-12/hmrc_vat_population_by_turnover_band.csv",
+    "artifact": "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv",
     "pattern": "Unknown",
     "value": [
       "0",
@@ -610,17 +610,53 @@
     "carried_forward": ""
   },
   {
+    "key": "hmrc_density_intro",
+    "artifact": "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv",
+    "pattern": "traders per GBP 1,000, each side of GBP 85,000",
+    "value": [
+      7895,
+      4712
+    ],
+    "tex": "about 7{,}900 VAT traders",
+    "tex_file": "paper/Sections/intro.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "hmrc_density_data",
+    "artifact": "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv",
+    "pattern": "traders per GBP 1,000, each side of GBP 85,000",
+    "value": [
+      7895,
+      4712
+    ],
+    "tex": "about $7{,}900$ against $4{,}700$",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
+    "key": "voluntary_mean",
+    "artifact": "data/processed/2023-24/hmrc_vat_population_by_turnover_band.csv",
+    "pattern": "net VAT per trader, GBP 1 to threshold",
+    "value": 2250,
+    "tex": "about\n\\pounds2{,}250 each",
+    "tex_file": "paper/Sections/data.tex",
+    "note": "",
+    "carried_forward": ""
+  },
+  {
     "key": "anchor_headline",
     "artifact": "static_sweep.txt",
     "pattern": "Firms that could leave in 2024--25 are back on the register in 2025--26",
     "value": [
-      -249.9,
-      -234.4,
-      -200.1,
-      -65.2,
-      122.9
+      -250.0,
+      -236.1,
+      -199.4,
+      -64.9,
+      124.0
     ],
-    "tex": "Firms that could leave in 2024--25 are back on the register in 2025--26 & $-250$ & $-234$ & $-200$ & $-65$ & $+123$ \\\\",
+    "tex": "Firms that could leave in 2024--25 are back on the register in 2025--26 & $-250$ & $-236$ & $-199$ & $-65$ & $+124$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -630,13 +666,13 @@
     "artifact": "static_sweep.txt",
     "pattern": "Unregistered firms never become liable",
     "value": [
-      -225.6,
-      -196.8,
-      -176.5,
-      -58.2,
-      109.4
+      -222.7,
+      -195.0,
+      -174.6,
+      -57.8,
+      109.1
     ],
-    "tex": "Unregistered firms never become liable & $-226$ & $-197$ & $-176$ & $-58$ & $+109$ \\\\",
+    "tex": "Unregistered firms never become liable & $-223$ & $-195$ & $-175$ & $-58$ & $+109$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -646,13 +682,13 @@
     "artifact": "static_sweep.txt",
     "pattern": "43\\% of released liability retained",
     "value": [
-      -142.4,
-      -133.6,
-      -114.1,
-      -37.1,
-      122.9
+      -142.5,
+      -134.6,
+      -113.6,
+      -37.0,
+      124.0
     ],
-    "tex": "43\\% of released liability retained & $-142$ & $-134$ & $-114$ & $-37$ & $+123$ \\\\",
+    "tex": "43\\% of released liability retained & $-142$ & $-135$ & $-114$ & $-37$ & $+124$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -662,13 +698,13 @@
     "artifact": "static_sweep.txt",
     "pattern": "No deregistration threshold",
     "value": [
-      -346.3,
-      -382.4,
-      -217.7,
-      -65.1,
+      -347.8,
+      -382.9,
+      -217.3,
+      -65.0,
       130.1
     ],
-    "tex": "No deregistration threshold & $-346$ & $-382$ & $-218$ & $-65$ & $+130$ \\\\",
+    "tex": "No deregistration threshold & $-348$ & $-383$ & $-217$ & $-65$ & $+130$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -678,13 +714,13 @@
     "artifact": "static_sweep.txt",
     "pattern": "Voluntary registrants all stay",
     "value": [
-      -42.6,
-      -37.5,
-      -23.6,
-      -6.9,
-      13.5
+      -45.9,
+      -41.1,
+      -24.8,
+      -7.1,
+      14.9
     ],
-    "tex": "Voluntary registrants all stay & $-43$ & $-38$ & $-24$ & $-7$ & $+14$ \\\\",
+    "tex": "Voluntary registrants all stay & $-46$ & $-41$ & $-25$ & $-7$ & $+15$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -693,8 +729,8 @@
     "key": "anchor_never_2526",
     "artifact": "static_sweep.txt",
     "pattern": "never-liable 2025-26",
-    "value": -196.8,
-    "tex": "figure falls to $-\\pounds197$m",
+    "value": -195.0,
+    "tex": "figure falls to $-\\pounds195$m",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -703,8 +739,8 @@
     "key": "anchor_2526_static",
     "artifact": "static_sweep.txt",
     "pattern": "2025-26",
-    "value": -234.4,
-    "tex": "gives $-\\pounds234$m. The second",
+    "value": -236.1,
+    "tex": "gives $-\\pounds236$m. The second",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -713,8 +749,8 @@
     "key": "anchor_2526_intro",
     "artifact": "static_sweep.txt",
     "pattern": "2025-26",
-    "value": -234.4,
-    "tex": "The cost is \\pounds234m if",
+    "value": -236.1,
+    "tex": "The cost is \\pounds236m if",
     "tex_file": "paper/Sections/intro.tex",
     "note": "",
     "carried_forward": ""
@@ -723,8 +759,8 @@
     "key": "anchor_2526_conclusion",
     "artifact": "static_sweep.txt",
     "pattern": "2025-26",
-    "value": -234.4,
-    "tex": "$-\\pounds234$m if back",
+    "value": -236.1,
+    "tex": "$-\\pounds236$m if back",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
@@ -734,10 +770,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "fixed-preference and whole-band 2025-26",
     "value": [
-      -37.5,
-      -382.4
+      -41.1,
+      -382.9
     ],
-    "tex": "\\pounds38m and \\pounds382m",
+    "tex": "\\pounds41m and \\pounds383m",
     "tex_file": "paper/Sections/intro.tex",
     "note": "",
     "carried_forward": ""
@@ -747,10 +783,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "fixed-preference and whole-band 2025-26",
     "value": [
-      -37.5,
-      -382.4
+      -41.1,
+      -382.9
     ],
-    "tex": "$-\\pounds38$m and $-\\pounds382$m",
+    "tex": "$-\\pounds41$m and $-\\pounds383$m",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -760,10 +796,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "fixed-preference and whole-band 2025-26",
     "value": [
-      -37.5,
-      -382.4
+      -41.1,
+      -382.9
     ],
-    "tex": "$-\\pounds38$m to $-\\pounds382$m across conventions",
+    "tex": "$-\\pounds41$m to $-\\pounds383$m across conventions",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
@@ -772,8 +808,8 @@
     "key": "anchor_fixed_2526",
     "artifact": "static_sweep.txt",
     "pattern": "fixed-preference 2025-26",
-    "value": -37.5,
-    "tex": "only $-\\pounds38$m",
+    "value": -41.1,
+    "tex": "only $-\\pounds41$m",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -782,7 +818,7 @@
     "key": "anchor_released_firms",
     "artifact": "static_sweep.txt",
     "pattern": "2024-25: released ([\\d,]+) firms",
-    "value": "36,308",
+    "value": "36,342",
     "tex": "about 36{,}000 firms",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
@@ -793,11 +829,11 @@
     "artifact": "static_sweep.txt",
     "pattern": "2025-26: released [\\d,]+ firms; voluntary-at-data-year ([\\d.]+)m, mandatory-at-data-year ([\\d.]+)m, not-registered-at-data-year ([\\d.]+)m",
     "value": [
-      196.8,
+      195.0,
       0.0,
-      37.5
+      41.1
     ],
-    "tex": "84\\% belongs",
+    "tex": "83\\% belongs",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -807,13 +843,13 @@
     "artifact": "static_sweep.txt",
     "pattern": "anchor table",
     "value": [
-      -249.9,
-      -234.4,
-      -200.1,
-      -65.2,
-      122.9
+      -250.0,
+      -236.1,
+      -199.4,
+      -64.9,
+      124.0
     ],
-    "tex": "\u2212250/\u2212234/\u2212200/\u221265/+123",
+    "tex": "\u2212250/\u2212236/\u2212199/\u221265/+124",
     "tex_file": "README.md",
     "note": "",
     "carried_forward": ""
@@ -823,13 +859,13 @@
     "artifact": "static_sweep.txt",
     "pattern": "retention-adjusted",
     "value": [
-      -142.4,
-      -133.6,
-      -114.1,
-      -37.1,
-      122.9
+      -142.5,
+      -134.6,
+      -113.6,
+      -37.0,
+      124.0
     ],
-    "tex": "\u2212142/\u2212134/\u2212114/\u221237/+123",
+    "tex": "\u2212142/\u2212135/\u2212114/\u221237/+124",
     "tex_file": "README.md",
     "note": "",
     "carried_forward": ""
@@ -838,8 +874,8 @@
     "key": "base_2526",
     "artifact": "static_sweep.txt",
     "pattern": "revenue at GBP 90k, 2025-26",
-    "value": 185.2,
-    "tex": "\\pounds185.2bn",
+    "value": 185.0,
+    "tex": "\\pounds185.0bn",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -848,8 +884,8 @@
     "key": "base_2627",
     "artifact": "static_sweep.txt",
     "pattern": "Total VAT revenue at GBP 90k, 2026-27: ([\\d.]+)bn",
-    "value": "190.0",
-    "tex": "\\pounds190.0bn in 2026--27",
+    "value": "189.7",
+    "tex": "\\pounds189.7bn in 2026--27",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -858,8 +894,8 @@
     "key": "ubase_2324",
     "artifact": "static_sweep.txt",
     "pattern": "2023-24: in-scope base .*?= ([\\d.]+)bn",
-    "value": "175.1",
-    "tex": "\\pounds175.1bn",
+    "value": "173.2",
+    "tex": "\\pounds173.2bn",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -868,8 +904,8 @@
     "key": "ubase_2425",
     "artifact": "static_sweep.txt",
     "pattern": "2024-25: in-scope base .*?= ([\\d.]+)bn",
-    "value": "181.5",
-    "tex": "\\pounds181.5bn",
+    "value": "181.2",
+    "tex": "\\pounds181.2bn",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -878,8 +914,8 @@
     "key": "voluntary_model",
     "artifact": "static_sweep.txt",
     "pattern": "2023-24: .*remittance = ([\\d.]+)bn",
-    "value": "2.5",
-    "tex": "\\pounds2.5bn in 2023--24",
+    "value": "2.4",
+    "tex": "\\pounds2.4bn in 2023--24",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -889,14 +925,14 @@
     "artifact": "static_sweep.txt",
     "pattern": "certain-liability less never-liable, rows above GBP 90k",
     "value": [
-      -19.30000000000001,
-      -19.200000000000045,
-      -19.300000000000068,
-      -19.299999999999955,
-      -19.200000000000045,
-      -19.199999999999818
+      -17.400000000000006,
+      -17.400000000000034,
+      -17.5,
+      -17.40000000000009,
+      -17.5,
+      -17.40000000000009
     ],
-    "tex": "about \\pounds19m less",
+    "tex": "about \\pounds17m less",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -906,10 +942,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "sweep table row (revenue, %, firms)",
     "value": [
-      186.774792,
-      29.355067
+      170.640014,
+      26.649001
     ],
-    "tex": "\\pounds70{,}000 & $0$ to $+186.8$ & $0$ to $+0.10$ & $0$ to $+29.4$ \\\\",
+    "tex": "\\pounds70{,}000 & $0$ to $+170.6$ & $0$ to $+0.09$ & $0$ to $+26.6$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -918,8 +954,8 @@
     "key": "sweep_70k_text",
     "artifact": "static_sweep.txt",
     "pattern": "GBP 70k",
-    "value": 186.774792,
-    "tex": "\\pounds0 to\n\\pounds187m",
+    "value": 170.640014,
+    "tex": "\\pounds0 to\n\\pounds171m",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -928,8 +964,8 @@
     "key": "sweep_70k_conclusion",
     "artifact": "static_sweep.txt",
     "pattern": "GBP 70k",
-    "value": 186.774792,
-    "tex": "\\pounds0 to $+\\pounds187$m",
+    "value": 170.640014,
+    "tex": "\\pounds0 to $+\\pounds171$m",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
@@ -939,10 +975,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "sweep table row (revenue, %, firms)",
     "value": [
-      143.598059,
-      21.880113
+      132.727802,
+      20.094808
     ],
-    "tex": "\\pounds75{,}000 & $0$ to $+143.6$ & $0$ to $+0.08$ & $0$ to $+21.9$ \\\\",
+    "tex": "\\pounds75{,}000 & $0$ to $+132.7$ & $0$ to $+0.07$ & $0$ to $+20.1$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -952,10 +988,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "sweep table row (revenue, %, firms)",
     "value": [
-      97.738237,
-      14.448804
+      91.46463,
+      13.440613
     ],
-    "tex": "\\pounds80{,}000 & $0$ to $+97.7$ & $0$ to $+0.05$ & $0$ to $+14.4$ \\\\",
+    "tex": "\\pounds80{,}000 & $0$ to $+91.5$ & $0$ to $+0.05$ & $0$ to $+13.4$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -965,10 +1001,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "sweep table row (revenue, %, firms)",
     "value": [
-      50.356711,
-      7.244102
+      46.476778,
+      6.653161
     ],
-    "tex": "\\pounds85{,}000 & $0$ to $+50.4$ & $0$ to $+0.03$ & $0$ to $+7.2$ \\\\",
+    "tex": "\\pounds85{,}000 & $0$ to $+46.5$ & $0$ to $+0.03$ & $0$ to $+6.7$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -978,10 +1014,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "sweep table row (revenue, %, firms)",
     "value": [
-      -190.89162,
-      -27.381047
+      -182.593594,
+      -26.017235
     ],
-    "tex": "\\pounds95{,}000 & $-190.9$ & $-0.10$ & $-27.4$ \\\\",
+    "tex": "\\pounds95{,}000 & $-182.6$ & $-0.10$ & $-26.0$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -991,10 +1027,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "sweep table row (revenue, %, firms)",
     "value": [
-      -445.123111,
-      -65.909644
+      -430.844977,
+      -64.219277
     ],
-    "tex": "\\pounds100{,}000 & $-445.1$ & $-0.24$ & $-65.9$ \\\\",
+    "tex": "\\pounds100{,}000 & $-430.8$ & $-0.23$ & $-64.2$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1004,10 +1040,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "sweep table row (revenue, %, firms)",
     "value": [
-      -687.688868,
-      -99.897289
+      -664.650052,
+      -96.868095
     ],
-    "tex": "\\pounds105{,}000 & $-687.7$ & $-0.37$ & $-99.9$ \\\\",
+    "tex": "\\pounds105{,}000 & $-664.7$ & $-0.36$ & $-96.9$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1017,10 +1053,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "sweep table row (revenue, %, firms)",
     "value": [
-      -847.887547,
-      -120.897448
+      -827.702787,
+      -118.489968
     ],
-    "tex": "\\pounds110{,}000 & $-847.9$ & $-0.46$ & $-120.9$ \\\\",
+    "tex": "\\pounds110{,}000 & $-827.7$ & $-0.45$ & $-118.5$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1030,10 +1066,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "sweep table row (revenue, %, firms)",
     "value": [
-      -1014.211759,
-      -141.037416
+      -998.656868,
+      -139.28143
     ],
-    "tex": "\\pounds115{,}000 & $-1{,}014.2$ & $-0.55$ & $-141.0$ \\\\",
+    "tex": "\\pounds115{,}000 & $-998.7$ & $-0.54$ & $-139.3$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1043,10 +1079,10 @@
     "artifact": "static_sweep.txt",
     "pattern": "sweep table row (revenue, %, firms)",
     "value": [
-      -1190.137379,
-      -161.691908
+      -1175.407349,
+      -160.072826
     ],
-    "tex": "\\pounds120{,}000 & $-1{,}190.1$ & $-0.64$ & $-161.7$ \\\\",
+    "tex": "\\pounds120{,}000 & $-1{,}175.4$ & $-0.64$ & $-160.1$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1055,8 +1091,8 @@
     "key": "sweep_120k_text",
     "artifact": "static_sweep.txt",
     "pattern": "GBP 120k",
-    "value": -1190.137379,
-    "tex": "\\pounds1.19bn, or 0.64\\% of the base",
+    "value": -1175.407349,
+    "tex": "\\pounds1.18bn, or 0.64\\% of the base",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1065,8 +1101,8 @@
     "key": "sweep_120k_conclusion",
     "artifact": "static_sweep.txt",
     "pattern": "GBP 120k",
-    "value": -1190.137379,
-    "tex": "$-\\pounds1{,}190$m",
+    "value": -1175.407349,
+    "tex": "$-\\pounds1{,}175$m",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
@@ -1075,8 +1111,8 @@
     "key": "menu_raise100k",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Raise threshold to GBP100,000",
-    "value": -742,
-    "tex": "Raise threshold to \\pounds100{,}000 & Level & $-742$ \\\\",
+    "value": -746,
+    "tex": "Raise threshold to \\pounds100{,}000 & Level & $-746$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1085,8 +1121,8 @@
     "key": "menu_raise100k_text",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Raise threshold to GBP100,000",
-    "value": -742,
-    "tex": "\\pounds742m",
+    "value": -746,
+    "tex": "\\pounds746m",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1095,8 +1131,8 @@
     "key": "menu_raise100k_conclusion",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Raise threshold to GBP100,000",
-    "value": -742,
-    "tex": "$-\\pounds742$m",
+    "value": -746,
+    "tex": "$-\\pounds746$m",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
@@ -1105,8 +1141,8 @@
     "key": "menu_taper",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Graduated taper [85k,127.5k]",
-    "value": -1106,
-    "tex": "Linear taper, \\pounds85{,}000--\\pounds127{,}500 & Shape (marginal rate 0\\% to 100\\%) & $-1{,}106$ \\\\",
+    "value": -1110,
+    "tex": "Linear taper, \\pounds85{,}000--\\pounds127{,}500 & Shape (marginal rate 0\\% to 100\\%) & $-1{,}110$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1115,8 +1151,8 @@
     "key": "menu_taper_text",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Graduated taper [85k,127.5k]",
-    "value": -1106,
-    "tex": "\\pounds1{,}106m",
+    "value": -1110,
+    "tex": "\\pounds1{,}110m",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1125,8 +1161,8 @@
     "key": "menu_taper_conclusion",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Graduated taper [85k,127.5k]",
-    "value": -1106,
-    "tex": "$-\\pounds1{,}106$m",
+    "value": -1110,
+    "tex": "$-\\pounds1{,}110$m",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
@@ -1135,8 +1171,8 @@
     "key": "menu_taper_flat50",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Flat 50% marginal taper [85k,127.5k]",
-    "value": -784,
-    "tex": "Constant taper, \\pounds85{,}000--\\pounds127{,}500 & Shape (marginal rate 50\\%) & $-784$ \\\\",
+    "value": -787,
+    "tex": "Constant taper, \\pounds85{,}000--\\pounds127{,}500 & Shape (marginal rate 50\\%) & $-787$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1145,8 +1181,8 @@
     "key": "menu_taper_flat50_text",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Flat 50% marginal taper [85k,127.5k]",
-    "value": -784,
-    "tex": "\\pounds784m",
+    "value": -787,
+    "tex": "\\pounds787m",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1155,8 +1191,8 @@
     "key": "menu_taper_flat50_conclusion",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Flat 50% marginal taper [85k,127.5k]",
-    "value": -784,
-    "tex": "$-\\pounds784$m",
+    "value": -787,
+    "tex": "$-\\pounds787$m",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
@@ -1165,8 +1201,8 @@
     "key": "menu_rate10",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Reduced rate 10% [85k,105k]",
-    "value": -446,
-    "tex": "10\\% band, \\pounds85{,}000--\\pounds105{,}000 & Relief ($\\phi=0.5$) & $-446$ \\\\",
+    "value": -448,
+    "tex": "10\\% band, \\pounds85{,}000--\\pounds105{,}000 & Relief ($\\phi=0.5$) & $-448$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1175,8 +1211,8 @@
     "key": "menu_rate10_text",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Reduced rate 10% [85k,105k]",
-    "value": -446,
-    "tex": "\\pounds446m",
+    "value": -448,
+    "tex": "\\pounds448m",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1185,8 +1221,8 @@
     "key": "menu_rate10_conclusion",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Reduced rate 10% [85k,105k]",
-    "value": -446,
-    "tex": "$-\\pounds446$m",
+    "value": -448,
+    "tex": "$-\\pounds448$m",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
@@ -1195,8 +1231,8 @@
     "key": "menu_rate15",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Reduced rate 15% [85k,105k]",
-    "value": -223,
-    "tex": "15\\% band, \\pounds85{,}000--\\pounds105{,}000 & Relief ($\\phi=0.75$) & $-223$ \\\\",
+    "value": -224,
+    "tex": "15\\% band, \\pounds85{,}000--\\pounds105{,}000 & Relief ($\\phi=0.75$) & $-224$ \\\\",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1205,8 +1241,8 @@
     "key": "menu_rate15_text",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Reduced rate 15% [85k,105k]",
-    "value": -223,
-    "tex": "\\pounds223m",
+    "value": -224,
+    "tex": "\\pounds224m",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1215,8 +1251,8 @@
     "key": "menu_rate15_conclusion",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Reduced rate 15% [85k,105k]",
-    "value": -223,
-    "tex": "$-\\pounds223$m",
+    "value": -224,
+    "tex": "$-\\pounds224$m",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
@@ -1226,8 +1262,8 @@
     "artifact": "reform_menu_common_base.txt",
     "pattern": "constant against linear taper",
     "value": [
-      -1106,
-      -784
+      -1110,
+      -787
     ],
     "tex": "constant taper costs 29\\% less",
     "tex_file": "paper/Sections/static.tex",
@@ -1239,10 +1275,10 @@
     "artifact": "reform_menu_common_base.txt",
     "pattern": "SMOOTH counterfactual\\s+:\\s+(-[\\d.]+) m\\s+firms (-[\\d.]+)",
     "value": [
-      -615.9,
-      -96.5
+      -616.1,
+      -96.3
     ],
-    "tex": "\\pounds616m and 96{,}500 firms",
+    "tex": "\\pounds616m and 96{,}300 firms",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1252,8 +1288,8 @@
     "artifact": "reform_menu_common_base.txt",
     "pattern": "direct and smooth",
     "value": [
-      -742.3,
-      -615.9
+      -746.3,
+      -616.1
     ],
     "tex": "17\\% less",
     "tex_file": "paper/Sections/static.tex",
@@ -1264,7 +1300,7 @@
     "key": "smooth_conclusion",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "SMOOTH counterfactual\\s+:\\s+(-[\\d.]+) m\\s+firms (-[\\d.]+)",
-    "value": -615.9,
+    "value": -616.1,
     "tex": "\\pounds616m",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
@@ -1274,8 +1310,8 @@
     "key": "released_100k",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Raise\\-to\\-100k\\ band\\ \\(85k,100k\\]: ([\\d,]+) firms",
-    "value": "117,844",
-    "tex": "bout 117{,}800 in-scope",
+    "value": "117,851",
+    "tex": "bout 117{,}900 in-scope",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1284,7 +1320,7 @@
     "key": "firms_relief_band",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Reduced\\-rate\\ band\\ \\(85k,105k\\]: ([\\d,]+) firms",
-    "value": "138,003",
+    "value": "137,935",
     "tex": "bout 138{,}000 in-scope",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
@@ -1294,8 +1330,8 @@
     "key": "firms_taper_band",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "Taper\\ band\\ \\(85k,127\\.5k\\]: ([\\d,]+) firms",
-    "value": "224,281",
-    "tex": "bout 224{,}300 in-scope",
+    "value": "224,683",
+    "tex": "bout 224{,}700 in-scope",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1304,8 +1340,8 @@
     "key": "menu_base",
     "artifact": "reform_menu_common_base.txt",
     "pattern": "VAT base \\(>85k\\)\\s+: GBP ([\\d.]+) bn",
-    "value": "175.105",
-    "tex": "base \\pounds175.1bn",
+    "value": "173.244",
+    "tex": "base \\pounds173.2bn",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1325,13 +1361,13 @@
     "artifact": "dynamic_reform_results.txt",
     "pattern": "Raise threshold to \u00a3100k",
     "value": [
-      -742,
-      -742,
-      -742,
-      -742,
-      "114,416"
+      -746,
+      -746,
+      -746,
+      -746,
+      "114,451"
     ],
-    "tex": "Raise threshold to \\pounds100{,}000 & $-742$ & $-742$ & $-742$ & $-742$ & $114{,}416$ \\\\",
+    "tex": "Raise threshold to \\pounds100{,}000 & $-746$ & $-746$ & $-746$ & $-746$ & $114{,}451$ \\\\",
     "tex_file": "paper/Sections/behavioural.tex",
     "note": "",
     "carried_forward": ""
@@ -1341,13 +1377,13 @@
     "artifact": "dynamic_reform_results.txt",
     "pattern": "Reduced rate 10%",
     "value": [
+      -448,
       -446,
-      -444,
-      -439,
-      -433,
-      "136,082"
+      -441,
+      -435,
+      "135,822"
     ],
-    "tex": "10\\% band, \\pounds85{,}000--\\pounds105{,}000 & $-446$ & $-444$ & $-439$ & $-433$ & $136{,}082$ \\\\",
+    "tex": "10\\% band, \\pounds85{,}000--\\pounds105{,}000 & $-448$ & $-446$ & $-441$ & $-435$ & $135{,}822$ \\\\",
     "tex_file": "paper/Sections/behavioural.tex",
     "note": "",
     "carried_forward": ""
@@ -1357,10 +1393,10 @@
     "artifact": "dynamic_reform_results.txt",
     "pattern": "Reduced rate 10%",
     "value": [
-      -446,
-      -439
+      -448,
+      -441
     ],
-    "tex": "about \\pounds7m of the \\pounds446m",
+    "tex": "about \\pounds7m of the \\pounds448m",
     "tex_file": "paper/Sections/behavioural.tex",
     "note": "",
     "carried_forward": ""
@@ -1370,8 +1406,8 @@
     "artifact": "dynamic_reform_results.txt",
     "pattern": "Reduced rate 10%",
     "value": [
-      -446,
-      -433
+      -448,
+      -435
     ],
     "tex": "about \\pounds13m at $e=0.32$",
     "tex_file": "paper/Sections/behavioural.tex",
@@ -1383,13 +1419,13 @@
     "artifact": "dynamic_reform_results.txt",
     "pattern": "Reduced rate 15%",
     "value": [
-      -223,
-      -221,
-      -218,
-      -213,
-      "136,082"
+      -224,
+      -222,
+      -219,
+      -214,
+      "135,822"
     ],
-    "tex": "15\\% band, \\pounds85{,}000--\\pounds105{,}000 & $-223$ & $-221$ & $-218$ & $-213$ & $136{,}082$ \\\\",
+    "tex": "15\\% band, \\pounds85{,}000--\\pounds105{,}000 & $-224$ & $-222$ & $-219$ & $-214$ & $135{,}822$ \\\\",
     "tex_file": "paper/Sections/behavioural.tex",
     "note": "",
     "carried_forward": ""
@@ -1488,8 +1524,8 @@
     "key": "E_2324",
     "artifact": "bunching_inference.txt",
     "pattern": "headline E",
-    "value": "9,652",
-    "tex": "9{,}652",
+    "value": "9,827",
+    "tex": "9{,}827",
     "tex_file": "paper/Sections/bunching.tex",
     "note": "",
     "carried_forward": ""
@@ -1498,8 +1534,8 @@
     "key": "bllat_2324",
     "artifact": "bunching_inference.txt",
     "pattern": "headline b_llat",
-    "value": "0.363",
-    "tex": "0.363",
+    "value": "0.425",
+    "tex": "0.425",
     "tex_file": "paper/Sections/bunching.tex",
     "note": "",
     "carried_forward": ""
@@ -1509,12 +1545,12 @@
     "artifact": "bunching_inference.txt",
     "pattern": "headline row",
     "value": [
-      "9,652",
-      "3,431",
+      "9,827",
+      "4,008",
       "0",
-      "0.363"
+      "0.425"
     ],
-    "tex": "$9{,}652$ & $+3{,}431$ & $0$ & $0.363$",
+    "tex": "$9{,}827$ & $+4{,}008$ & $0$ & $0.425$",
     "tex_file": "paper/Appendix/a_inference.tex",
     "note": "",
     "carried_forward": ""
@@ -1523,8 +1559,8 @@
     "key": "Enet_2324",
     "artifact": "bunching_inference.txt",
     "pattern": "headline E_net",
-    "value": "3,431",
-    "tex": "$+3{,}431$",
+    "value": "4,008",
+    "tex": "$+4{,}008$",
     "tex_file": "paper/Sections/bunching.tex",
     "note": "",
     "carried_forward": ""
@@ -1534,10 +1570,10 @@
     "artifact": "bunching_inference.txt",
     "pattern": "headline row",
     "value": [
-      "9,652",
-      "0.363"
+      "9,827",
+      "0.425"
     ],
-    "tex": "$E=9{,}652$; $b_{\\mathrm{LLAT}}=0.363$",
+    "tex": "$E=9{,}827$; $b_{\\mathrm{LLAT}}=0.425$",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
@@ -1546,8 +1582,8 @@
     "key": "E_2425",
     "artifact": "bunching_inference.txt",
     "pattern": "headline E",
-    "value": "13,802",
-    "tex": "13{,}802",
+    "value": "11,843",
+    "tex": "11{,}843",
     "tex_file": "paper/Sections/bunching.tex",
     "note": "",
     "carried_forward": ""
@@ -1556,8 +1592,8 @@
     "key": "bllat_2425",
     "artifact": "bunching_inference.txt",
     "pattern": "headline b_llat",
-    "value": "1.636",
-    "tex": "1.636",
+    "value": "1.405",
+    "tex": "1.405",
     "tex_file": "paper/Sections/bunching.tex",
     "note": "",
     "carried_forward": ""
@@ -1567,12 +1603,12 @@
     "artifact": "bunching_inference.txt",
     "pattern": "headline row",
     "value": [
-      "13,802",
-      "13,802",
-      "5,394",
-      "1.636"
+      "11,843",
+      "11,843",
+      "4,480",
+      "1.405"
     ],
-    "tex": "$13{,}802$ & $+13{,}802$ & $5{,}394$ & $1.636$",
+    "tex": "$11{,}843$ & $+11{,}843$ & $4{,}480$ & $1.405$",
     "tex_file": "paper/Appendix/a_inference.tex",
     "note": "",
     "carried_forward": ""
@@ -1582,10 +1618,10 @@
     "artifact": "bunching_inference.txt",
     "pattern": "grid E range",
     "value": [
-      3460.896415,
-      13717.722558
+      3496.194668,
+      14472.19321
     ],
-    "tex": "$E$ ranges from about 3{,}500 to about 13{,}700 firms",
+    "tex": "$E$ ranges from about 3{,}500 to about 14{,}500 firms",
     "tex_file": "paper/Sections/bunching.tex",
     "note": "",
     "carried_forward": ""
@@ -1608,10 +1644,10 @@
     "artifact": "bunching_inference.txt",
     "pattern": "grid b_llat range",
     "value": [
-      -3.826438,
-      1.173994
+      -3.744481,
+      1.317306
     ],
-    "tex": "runs from about $-3.8$ to $+1.2$",
+    "tex": "runs from about $-3.7$ to $+1.3$",
     "tex_file": "paper/Sections/bunching.tex",
     "note": "",
     "carried_forward": ""
@@ -1621,10 +1657,10 @@
     "artifact": "bunching_inference.txt",
     "pattern": "grid E range",
     "value": [
-      3460.896415,
-      13717.722558
+      3496.194668,
+      14472.19321
     ],
-    "tex": "$E$ ranges from about 3{,}500 to about 13{,}700 firms",
+    "tex": "$E$ ranges from about 3{,}500 to about 14{,}500 firms",
     "tex_file": "paper/Appendix/a_inference.tex",
     "note": "",
     "carried_forward": ""
@@ -1647,10 +1683,10 @@
     "artifact": "bunching_inference.txt",
     "pattern": "grid b_llat range",
     "value": [
-      -3.826438,
-      1.173994
+      -3.744481,
+      1.317306
     ],
-    "tex": "runs from about $-3.83$ to about $+1.17$",
+    "tex": "runs from about $-3.74$ to about $+1.32$",
     "tex_file": "paper/Appendix/a_inference.tex",
     "note": "",
     "carried_forward": ""
@@ -1688,7 +1724,7 @@
     "artifact": "recovery_bunching.txt",
     "pattern": "gross and net recovery columns",
     "value": [
-      115.2,
+      115.3,
       115.3,
       115.4,
       115.2,
@@ -1774,8 +1810,8 @@
     "key": "count_within_width",
     "artifact": "dominated_region_mass.txt",
     "pattern": "\\(1\\) in-scope firms within one width .*?: ([\\d,]+)$",
-    "value": "125,852",
-    "tex": "bout 125{,}900 in-scope firms",
+    "value": "126,008",
+    "tex": "bout 126{,}000 in-scope firms",
     "tex_file": "paper/Sections/model.tex",
     "note": "",
     "carried_forward": ""
@@ -1784,8 +1820,8 @@
     "key": "count_within_width_conclusion",
     "artifact": "dominated_region_mass.txt",
     "pattern": "\\(1\\) in-scope firms within one width .*?: ([\\d,]+)$",
-    "value": "125,852",
-    "tex": "125{,}900",
+    "value": "126,008",
+    "tex": "126{,}000",
     "tex_file": "paper/Sections/conclusion.tex",
     "note": "",
     "carried_forward": ""
@@ -1794,8 +1830,8 @@
     "key": "count_absorb",
     "artifact": "dominated_region_mass.txt",
     "pattern": "\\(2\\) registered frame firms .*?\\(GBP ([\\d,]+), GBP [\\d,]+\\]: ([\\d,]+)$",
-    "value": "135,096",
-    "tex": "bout 135{,}100 registered frame firms",
+    "value": "133,654",
+    "tex": "bout 133{,}700 registered frame firms",
     "tex_file": "paper/Sections/model.tex",
     "note": "",
     "carried_forward": ""
@@ -1880,10 +1916,10 @@
     "artifact": "dominated_region_mass.txt",
     "pattern": "Firms within the first width",
     "value": [
-      95456.0,
-      60670.0
+      96644.0,
+      60617.0
     ],
-    "tex": "Firms within the first width & 125{,}900 & 95{,}500 & 60{,}700 \\\\",
+    "tex": "Firms within the first width & 126{,}000 & 96{,}600 & 60{,}600 \\\\",
     "tex_file": "paper/Sections/model.tex",
     "note": "",
     "carried_forward": ""
@@ -1893,10 +1929,10 @@
     "artifact": "dominated_region_mass.txt",
     "pattern": "Firms within the second width",
     "value": [
-      20863.0,
-      41504.0
+      20810.0,
+      41566.0
     ],
-    "tex": "Firms within the second width & --- & 20{,}900 & 41{,}500 \\\\",
+    "tex": "Firms within the second width & --- & 20{,}800 & 41{,}600 \\\\",
     "tex_file": "paper/Sections/model.tex",
     "note": "",
     "carried_forward": ""
@@ -1906,10 +1942,10 @@
     "artifact": "dominated_region_mass.txt",
     "pattern": "Firms within both",
     "value": [
-      116319.0,
-      102174.0
+      117454.0,
+      102183.0
     ],
-    "tex": "Firms within both & 125{,}900 & 116{,}300 & 102{,}200 \\\\",
+    "tex": "Firms within both & 126{,}000 & 117{,}500 & 102{,}200 \\\\",
     "tex_file": "paper/Sections/model.tex",
     "note": "",
     "carried_forward": ""
@@ -1919,10 +1955,10 @@
     "artifact": "dominated_region_mass.txt",
     "pattern": "TOTAL (baseline ...)",
     "value": [
-      -7.6,
-      -18.8
+      -6.8,
+      -18.9
     ],
-    "tex": "Change from baseline & & $-7.6\\%$ & $-18.8\\%$",
+    "tex": "Change from baseline & & $-6.8\\%$ & $-18.9\\%$",
     "tex_file": "paper/Sections/model.tex",
     "note": "",
     "carried_forward": ""
@@ -1945,10 +1981,10 @@
     "artifact": "release_convention.txt",
     "pattern": "Fixed customer prices",
     "value": [
-      114470.0,
-      703.7
+      113282.0,
+      696.3
     ],
-    "tex": "114{,}500\nregistered firms with \\pounds704m of liability",
+    "tex": "113{,}300\nregistered firms with \\pounds696m of liability",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -1958,10 +1994,10 @@
     "artifact": "release_convention.txt",
     "pattern": "Static costings",
     "value": [
-      117844.0,
-      742.3
+      117851.0,
+      746.3
     ],
-    "tex": "against 117{,}800 firms and \\pounds742m",
+    "tex": "against 117{,}900 firms and \\pounds746m",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
@@ -2073,8 +2109,8 @@
     "pattern": "last anchor column, 2025-26, at the retention row's share",
     "value": [
       -370.7,
-      -133.6,
-      -234.4
+      -134.6,
+      -236.1
     ],
     "tex": "into\n$-\\pounds211$m",
     "tex_file": "paper/Sections/static.tex",
