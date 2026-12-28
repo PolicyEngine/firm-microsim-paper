@@ -1,111 +1,122 @@
-\subsection{Data construction detail}
+\subsection{Data construction}
 \label{app:data}
 
-Section~\ref{sec:data} describes the two-stage synthetic-population pipeline,
-parameterised by the registration threshold, and its calibration to HMRC and ONS
-aggregates. This appendix records the implementation detail deferred from that
-account.
+Each of the roughly $2.94$ million rows holds turnover, purchases, net VAT, a calibration weight, employment, and
+flags for the frame, VAT scope and registration. The weighted frame rows match ONS totals, and the
+weighted registered rows match HMRC totals.
 
-Each of the approximately $2.94$ million firm rows carries a turnover, an input
-expenditure, a net VAT liability ($v_i = 0.20\,(y_i - x_i)$), a calibration
-weight, a frame indicator, a VAT-scope flag, and a registration flag. The
-weights are chosen so the weighted frame rows reproduce the ONS enterprise
-total and employment bands while the weighted registered rows reproduce the
-HMRC trader counts and liability totals (Table~\ref{tab:calibration}). Because
-the population is calibrated \emph{to} the HMRC aggregates, agreement between
-my weighted outputs and those aggregates is a check of \emph{internal
-consistency}, not external validation; the turnover-band rows in particular
-hold by construction, because registration flags are assigned to reach each
-HMRC band count. The ONS total and employment bands are likewise matched by the
-base draw before weights are optimised, so the informative dimensions of the
-score are the sector counts and liability by band. The headline
-calibration accuracies (98.0\% and 98.1\% for the two
-vintages) and the anchor comparison of Section~\ref{sec:static} are therefore
-consistency checks on the pipeline, not out-of-sample tests of firm behaviour.
+\paragraph{Calibration fit.} The fit of a dimension is the mean over its targets of
+\(\max\{0,1-\lvert \widehat{T}-T\rvert/\lvert T\rvert\}\). A target missed by more than 100\% scores zero.
+Table~\ref{tab:calibration} gives the fit before calibration, with every weight equal to one, and after it. The HMRC band
+counts hold by construction, because the registration flags are drawn to reach them. The ONS total and
+employment bands are matched by the base draw. Only the sector counts and liability by band show what the
+optimiser does. The overall row is a mean of all five and mostly reflects the three that hold already.
 
 \begin{table}[htbp]
 \centering
-\caption{Calibration accuracy by dimension, $\max\{0,1-\lvert\widehat{T}-T\rvert/\lvert T\rvert\}$
-averaged over the dimension's targets. HMRC dimensions are scored on
-VAT-registered rows, ONS dimensions on frame rows. Source:
+\caption{Calibration fit by dimension, before and after the weights are optimised. HMRC dimensions
+use registered rows and ONS dimensions use frame rows. Source:
 \texttt{results/calibration\_accuracy.txt}.}
 \label{tab:calibration}
-\begin{tabular}{lrr}
+\small
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
 \toprule
-Dimension (universe) & 2023--24 & 2024--25 \\
+ & \multicolumn{2}{c}{2023--24} & \multicolumn{2}{c}{2024--25} \\
+Dimension & Before & After & Before & After \\
 \midrule
-HMRC turnover bands (registered) & 100.0\% & 100.0\% \\
-ONS enterprise total (frame) & 99.7\% & 99.9\% \\
-ONS employment bands (frame) & 99.8\% & 99.9\% \\
-HMRC sector counts (registered) & 93.3\% & 92.5\% \\
-HMRC net liability by band (registered) & 96.9\% & 98.1\% \\
+HMRC turnover bands (registered) & 100.0\% & 100.0\% & 100.0\% & 100.0\% \\
+ONS enterprise total (frame) & 100.0\% & 99.7\% & 100.0\% & 99.9\% \\
+ONS employment bands (frame) & 99.7\% & 99.8\% & 99.4\% & 99.9\% \\
+HMRC sector counts (registered) & 67.7\% & 93.3\% & 67.4\% & 92.5\% \\
+HMRC net liability by band (registered) & 51.1\% & 96.9\% & 55.1\% & 98.1\% \\
 \midrule
-\textbf{Overall (five calibrated dimensions)} & 98.0\% & 98.1\% \\
+Overall (mean of five) & 83.7\% & 98.0\% & 84.4\% & 98.1\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The calibration report also gives the distribution of the weights and the effective sample size. It is written by the code.
+The test suite checks that turnover stays inside its source band, that employment is assigned within
+sectors and that the voluntary registration total is met.
+
+\paragraph{Provisional and revised 2023--24 targets.} The 2023--24 population is calibrated to the figures HMRC
+first published in November 2024 and labelled provisional. The release of December 2025 revised them. Table~\ref{tab:revision} shows both. The
+counts of known turnover move by about 1\% or less. The larger change is 141{,}300 traders of unknown turnover, which the
+provisional release did not show. No result in this paper was rerun on the revised figures. The revised tables are in
+the repository, and one setting in the configuration switches to them.
+
+\begin{table}[htbp]
+\centering
+\caption{HMRC targets for 2023--24, provisional release (November 2024) and December 2025 release. Net liability
+is in \pounds m and is not published for traders of unknown turnover. Sources: HMRC VAT annual statistics, the two
+releases.}
+\label{tab:revision}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Traders} & \multicolumn{2}{c}{Net liability} \\
+Turnover band & Provisional & Revised & Provisional & Revised \\
 \midrule
-\emph{Diagnostic:} net liability by sector (registered) & 40.4\% & 44.2\% \\
-\emph{Diagnostic:} net liability below threshold & 31.2\% & 0.0\% \\
+Negative or \pounds0 & 216{,}500 & 216{,}100 & $-2{,}640$ & $-2{,}510$ \\
+\pounds1 to \pounds85{,}000 & 678{,}350 & 671{,}100 & 1{,}460 & 1{,}510 \\
+\pounds85{,}000 to \pounds150{,}000 & 305{,}320 & 306{,}300 & 2{,}430 & 2{,}460 \\
+\pounds150{,}000 to \pounds300{,}000 & 334{,}470 & 336{,}500 & 4{,}590 & 4{,}660 \\
+\pounds300{,}000 to \pounds500{,}000 & 184{,}080 & 185{,}300 & 3{,}900 & 3{,}960 \\
+\pounds500{,}000 to \pounds1m & 180{,}500 & 181{,}600 & 6{,}170 & 6{,}230 \\
+\pounds1m to \pounds10m & 235{,}060 & 235{,}900 & 27{,}520 & 27{,}660 \\
+Over \pounds10m & 44{,}680 & 44{,}700 & 129{,}960 & 128{,}200 \\
+Unknown turnover & 0 & 141{,}300 & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The reported calibration score is a bounded summary statistic. For each
-dimension I compute
-\(\max\{0,1-\lvert \widehat{T}-T\rvert/\lvert T\rvert\}\), so a dimension missed
-by more than 100 percent receives zero rather than a negative score. The headline
-``overall'' number is the unweighted mean of the five dimensions used as
-calibration targets---HMRC turnover bands, ONS population, employment bands,
-HMRC sector counts, and VAT liability by turnover band. VAT liability by sector
-is excluded from that mean and reported separately as an informational
-diagnostic, because the current generator does not calibrate sector-specific
-input/output VAT structure.
+\paragraph{Registered traders below the threshold.} HMRC's Table~5a2 counts registered traders in \pounds10{,}000
+bands below the threshold for 2024--25 \citep{hmrc_vatstats2025}. Table~\ref{tab:fine_bands} compares them with
+the 2024--25 population. The model has too many registered traders in the two bands just below the
+threshold and too few in the lowest band. The uniform fill of the wide ONS bands and a single
+registration propensity below the threshold cause this. The comparison is held out: these counts are not calibration
+targets.
 
-The replication report also publishes the calibration-weight minimum,
-median, upper quantiles, maximum, coefficient of variation, and Kish effective
-sample size. These diagnostics matter because aggregate target agreement can
-coexist with a small number of influential synthetic records. The report is
-generated rather than transcribed, and the test suite verifies source-band
-support, sector-conditional employment assignment, and weighted voluntary
-registration.
+\begin{table}[htbp]
+\centering
+\caption{Registered traders by turnover band below the \pounds90{,}000 threshold, 2024--25. Sources:
+HMRC VAT annual statistics, Table~5a2 (December 2025 release), and
+\texttt{results/below\_threshold\_fine\_bands.txt}.}
+\label{tab:fine_bands}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Turnover band & HMRC & Model & Model / HMRC \\
+\midrule
+\pounds1--\pounds10{,}000 & 158{,}700 & 66{,}400 & 0.42 \\
+\pounds10{,}000--\pounds20{,}000 & 89{,}700 & 67{,}400 & 0.75 \\
+\pounds20{,}000--\pounds30{,}000 & 76{,}300 & 66{,}800 & 0.88 \\
+\pounds30{,}000--\pounds40{,}000 & 68{,}600 & 67{,}000 & 0.98 \\
+\pounds40{,}000--\pounds50{,}000 & 64{,}000 & 66{,}900 & 1.05 \\
+\pounds50{,}000--\pounds60{,}000 & 59{,}800 & 87{,}300 & 1.46 \\
+\pounds60{,}000--\pounds70{,}000 & 56{,}800 & 87{,}300 & 1.54 \\
+\pounds70{,}000--\pounds80{,}000 & 55{,}300 & 87{,}200 & 1.58 \\
+\pounds80{,}000--\pounds90{,}000 & 54{,}600 & 87{,}400 & 1.60 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\paragraph{Ledger and Microcosm migration check.} The official target tables are
-being moved into PolicyEngine Ledger, with Microcosm providing the shared
-synthetic-population generator. I therefore keep the paper's archived processed
-CSVs as the reproduction source for the reported results, and treat the pinned
-Microcosm/Ledger path as an auditable migration check rather than a silent
-replacement. The snapshot used here is PolicyEngine/ledger pull request 67
-at commit \texttt{cd98b5c} and PolicyEngine/microcosm pull request 223 at commit
-\texttt{fa20daf}; both upstream pull requests merged on June 30, 2026. For the
-2024--25 vintage, the Ledger-backed targets match the paper's
-processed numeric inputs exactly after dropping presentation-only labels,
-totals, and the HMRC ``Unknown'' column that the generator does not calibrate:
-six normalized source tables checked, zero mismatches, and maximum numeric
-difference zero. (The ``2024--25 vintage'' here denotes the HMRC/ONS
-statistical release labelled 2024--25, the same target tables the paper's
-2024--25 population calibrates to.) A 1,000-iteration Microcosm run from those
-targets generated 2,946,015 firm rows; its validator reported a 93.8 percent
-overall score against the paper validator's then-90.5 percent, a comparison
-that is not like-for-like (different band sets and sector-target definitions).
-Two caveats now attach to that pinned snapshot. First, it predates this
-paper's net-liability correction (Section~\ref{sec:bunching} and the repository changelog): both
-generators at the pin date shared the mis-scaled $v_i = y_i - x_i$ convention,
-so the experimental Microcosm firm generator inherits the same defect, which I
-have reported upstream; the target-parity result (zero mismatches) is
-unaffected, since it concerns the input tables, not the generated population.
-Second, the paper validator's scores on the current build are
-98.0\% (2023--24) and 98.1\% (2024--25), on the
-two-universe target layout of Section~\ref{sec:data}, which the pinned
-snapshot predates. The comparison table and structured provenance are
-reproduced by \texttt{firm-microsim-populace-ledger} and checked into
-\path{results/populace_ledger_comparison.txt} and
-\path{results/populace_ledger_provenance.json}.
+\paragraph{Ledger and Microcosm check.} PolicyEngine is moving the official target tables into a shared
+store, Ledger, and building a shared population generator, Microcosm. This paper uses its own archived tables. A
+check in June 2026 compared the two sources for 2024--25. All six tables matched, with no numeric
+differences, after dropping labels, totals and the column of traders with unknown turnover. The snapshot is
+PolicyEngine/ledger pull request 67 at commit \texttt{cd98b5c} and PolicyEngine/microcosm pull request 223 at
+commit \texttt{fa20daf}. The Microcosm firm generator at that commit scaled net VAT incorrectly, as an early version
+of this paper did, so only the comparison of input tables is used. The June snapshot is still the pinned check. Later work on a UK
+firm table in Microcosm (draft pull request 2217 and others) is not merged, and no number in this
+paper comes from it. The comparison is in
+\path{results/populace_ledger_comparison.txt}.
 
-\paragraph{Counterfactual exclusion window and polynomial degree.} The no-VAT
-counterfactual density of Section~\ref{sec:bunching} is fitted by polynomial
-regression on the observed density outside a manipulation window around the
-threshold. The baseline excludes $[T^{*}-15\text{k}, T^{*}+15\text{k}]$ and fits
-a degree-7 polynomial. Widening the window guards against contamination of the counterfactual
-by the behavioural response but reduces the data available for the fit; raising
-the degree improves in-sample fit but risks over-fitting the tails. The
-sensitivity of the excess-mass and bunching-ratio estimates to window width and
-degree, with associated uncertainty, is reported in
-Appendix~\ref{app:inference}.
+\paragraph{Check of the VAT accounting with a second rules engine.} The rules in the static costings were recomputed with the
+firm VAT rules of policyengine-uk, a separate encoding of the 1994 Act. Those rules are an unmerged draft (pull request
+3738, commit \texttt{ecc8455}). Both sides received the same synthetic firms with turnover between \pounds50{,}000 and
+\pounds150{,}000. Registration, input VAT and net VAT agree firm by firm, and every costing row agrees within
+\pounds0.5m, once both sides use the same conventions. The check found one difference in law: which firms the
+deregistration threshold holds. The last row of Table~\ref{tab:anchor} shows its size. The check tests the logic of
+the rules. Both sides use the same data, weights and price convention, so it says nothing about those. The results
+are in \texttt{results/engine\_crosscheck.txt}.

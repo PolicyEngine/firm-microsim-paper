@@ -22,6 +22,7 @@ from firm_microsim.config import PAPER_DIR, RESULTS_DIR
 from .model import (
     T_STAR,
     TAPER_TOP,
+    VAT_FRACTION,
     dominated_region_width,
     marginal_buncher_iso,
 )
@@ -59,43 +60,61 @@ def _save(fig, name: str, *, copy_to_paper: bool = True) -> Path:
 
 
 def fig_notch_fit(df, e, *, lo=50_000.0, hi=160_000.0, name=None) -> Path:
-    """Plot the net-revenue schedule that generates the dominated interval."""
+    """Net revenue under the notch (panel a) and the density around it (panel b).
+
+    Panel (a) is in receipts at customer prices: net revenue falls from ``y``
+    to ``y / 1.2`` on registration. Panel (b) is the synthetic population by
+    reported turnover, which excludes VAT for registered firms.
+    """
 
     a = dominated_region_width()
-    fig, (ax, ax_dist) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
+    fig, (ax, ax_dist) = plt.subplots(2, 1, figsize=(10, 9))
 
     below = np.linspace(lo, T_STAR, 300)
     above = np.linspace(T_STAR, hi, 500)
     ax.plot(below / 1000.0, below / 1000.0, color=PRIMARY, lw=2.4,
-            label="Below threshold: net revenue = turnover")
-    ax.plot(above / 1000.0, (1.0 - 0.20) * above / 1000.0,
+            label="Unregistered: net revenue = receipts")
+    ax.plot(above / 1000.0, (1.0 - VAT_FRACTION) * above / 1000.0,
             color=PALETTE[1], lw=2.4,
-            label="Registered: net revenue = 0.8 × turnover")
+            label="Registered: net revenue = receipts ÷ 1.2")
 
     # Dominated region (T*, T*+a) shaded.
     ax.axvspan(T_STAR / 1000.0, (T_STAR + a) / 1000.0, color=PALETTE[5],
                alpha=0.55, zorder=2,
-               label=f"Dominated turnover (£{T_STAR/1000:.0f}k–£{(T_STAR+a)/1000:.2f}k)")
+               label=f"Dominated receipts (£{T_STAR/1000:.0f}k–£{(T_STAR+a)/1000:.0f}k)")
     ax.axvline(T_STAR / 1000.0, color=ACCENT, ls="--", lw=1.5, zorder=4,
                label=f"Threshold (£{T_STAR/1000:.0f}k)")
     ax.plot([T_STAR / 1000.0, T_STAR / 1000.0],
-            [T_STAR / 1000.0, (1.0 - 0.20) * T_STAR / 1000.0],
+            [T_STAR / 1000.0, (1.0 - VAT_FRACTION) * T_STAR / 1000.0],
             color=ACCENT, ls="--", lw=1.5, zorder=4)
 
     ax.set_xlim(lo / 1000.0, hi / 1000.0)
     ax.set_ylim(35, 135)
-    ax.set_ylabel("Net revenue before production costs (£k)", fontsize=LABEL_SIZE)
+    ax.set_ylabel("Net revenue before costs (£k)", fontsize=LABEL_SIZE)
+    ax.set_xlabel("(a) Annual receipts at customer prices (£k)", fontsize=LABEL_SIZE)
     ax.annotate(
         "VAT notch",
-        xy=(T_STAR / 1000.0, (1.0 - 0.20) * T_STAR / 1000.0),
+        xy=(T_STAR / 1000.0, (1.0 - VAT_FRACTION) * T_STAR / 1000.0),
         xytext=(72, 55),
         arrowprops={"arrowstyle": "->", "color": ACCENT},
         fontsize=TICK_SIZE,
         color=ACCENT,
     )
-    ax.text((T_STAR + a / 2) / 1000.0, 43, "strictly dominated turnover",
-            ha="center", va="center", fontsize=TICK_SIZE - 1, color=PALETTE[1])
-    ax.legend(frameon=False, fontsize=TICK_SIZE - 1, loc="upper left", ncol=2)
+    # Marginal buncher: an ABILITY in receipts, not an observed turnover. Shown
+    # for delta = 0 and delta = 0.6 under formulation A; a firm of ability n_H
+    # registers at n_H[(1-delta)(1-omega)]^e, well below n_H itself.
+    for d, ls in ((0.0, ":"), (0.6, "-.")):
+        n_h, _ = marginal_buncher_iso(e, delta=d)
+        ax.axvline(n_h / 1000.0, color=PALETTE[3], ls=ls, lw=1.6, zorder=3,
+                   label=f"Marginal-buncher ability (e={e}, δ={d}): £{n_h/1000:.0f}k")
+    hi_a = max(hi, 1.03 * n_h)  # n_h now holds the delta = 0.6 value
+    ax.plot([hi / 1000.0, hi_a / 1000.0],
+            [(1.0 - VAT_FRACTION) * hi / 1000.0, (1.0 - VAT_FRACTION) * hi_a / 1000.0],
+            color=PALETTE[1], lw=2.4)
+    ax.set_xlim(lo / 1000.0, hi_a / 1000.0)
+    ax.set_ylim(35, 210)
+    ax.legend(frameon=True, framealpha=1.0, edgecolor="white", fontsize=TICK_SIZE - 2,
+              loc="upper left", ncol=2).set_zorder(5)
     _style_ax(ax)
 
     turnover = df["turnover"].to_numpy(dtype=float)
@@ -108,18 +127,12 @@ def fig_notch_fit(df, e, *, lo=50_000.0, hi=160_000.0, name=None) -> Path:
                  label="2023–24 weighted synthetic firms (3-bin mean)")
     ax_dist.fill_between(centres, smooth_counts, color=PRIMARY, alpha=0.18)
     ax_dist.axvspan(T_STAR / 1000.0, (T_STAR + a) / 1000.0,
-                    color=PALETTE[5], alpha=0.55, zorder=2)
+                    color=PALETTE[5], alpha=0.55, zorder=2,
+                    label=f"One dominated width (£{a/1000:.0f}k) above the threshold")
     ax_dist.axvline(T_STAR / 1000.0, color=ACCENT, ls="--", lw=1.5, zorder=4)
-    # Marginal buncher: an ABILITY, not an observed turnover. Shown for the
-    # turnover-tax case (delta = 0) and the population-mean input share
-    # (delta = 0.6) under formulation A; a firm of ability n_H registers at
-    # n_H[(1-delta)(1-tau)]^e, well below n_H itself.
-    for d, ls in ((0.0, ":"), (0.6, "-.")):
-        n_h, _ = marginal_buncher_iso(e, delta=d)
-        ax_dist.axvline(n_h / 1000.0, color=PALETTE[1], ls=ls, lw=1.2, zorder=3,
-                        label=f"marginal-buncher ability n_H (e={e}, δ={d}): £{n_h/1000:.0f}k")
     ax_dist.set_ylabel("Weighted firms per £1k", fontsize=LABEL_SIZE)
-    ax_dist.set_xlabel("Annual turnover (£k)", fontsize=LABEL_SIZE)
+    ax_dist.set_xlim(lo / 1000.0, hi / 1000.0)
+    ax_dist.set_xlabel("(b) Reported annual turnover, excluding VAT (£k)", fontsize=LABEL_SIZE)
     ax_dist.legend(frameon=False, fontsize=TICK_SIZE - 1, loc="upper right")
     _style_ax(ax_dist)
     fig.tight_layout()
@@ -151,7 +164,7 @@ def fig_reform_distribution(df, result, reform_label, e, *,
 
     fig, ax = plt.subplots(figsize=(10, 6))
     ax.axvspan(T_STAR / 1000.0, (T_STAR + a) / 1000.0, color=PALETTE[5],
-               alpha=0.4, zorder=1, label="Dominated region")
+               alpha=0.4, zorder=1, label="One dominated width above threshold")
     ax.plot(centres, h_notch, color=PRIMARY, lw=2.4, zorder=3,
             label=f"Baseline: £85k notch (e={e})")
     ax.plot(centres, h_reform, color=ACCENT, lw=2.4, zorder=3,

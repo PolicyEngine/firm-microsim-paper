@@ -16,7 +16,7 @@ from firm_microsim.dynamic.formulation_a_optima import (
     pi_a,
     schedule_optima,
 )
-from firm_microsim.dynamic.model import TAU_MAX, schedule_notch
+from firm_microsim.dynamic.model import VAT_FRACTION, schedule_notch
 
 
 def _flat_schedule(y):
@@ -26,11 +26,11 @@ def _flat_schedule(y):
 
 @pytest.mark.parametrize("delta", DELTAS)
 def test_flat_optimum_matches_closed_form(delta):
-    """Argmax of pi_A under a flat rate is n[(1-delta)(1-tau)]**e."""
+    """Argmax of pi_A under a flat rate is n[(1-delta)(1-omega)]**e."""
     y = np.arange(20_000.0, 200_000.0, 5.0)
     pi = pi_a(y, N_ABILITY, E_DEFAULT, delta, _flat_schedule)
     y_star_grid = y[int(np.argmax(pi))]
-    closed = N_ABILITY * ((1.0 - delta) * (1.0 - TAU_MAX)) ** E_DEFAULT
+    closed = N_ABILITY * ((1.0 - delta) * (1.0 - VAT_FRACTION)) ** E_DEFAULT
     assert abs(y_star_grid - closed) / closed < 1e-3
 
 
@@ -65,9 +65,9 @@ def test_value_added_factor_scales_curve():
 
 
 def test_higher_delta_pulls_registered_optimum_toward_threshold():
-    """Registered optimum n[(1-delta)(1-tau)]**e decreases in delta."""
+    """Registered optimum n[(1-delta)(1-omega)]**e decreases in delta."""
     opts = [
-        N_ABILITY * ((1.0 - d) * (1.0 - TAU_MAX)) ** E_DEFAULT for d in (0.0, 0.4, 0.8)
+        N_ABILITY * ((1.0 - d) * (1.0 - VAT_FRACTION)) ** E_DEFAULT for d in (0.0, 0.4, 0.8)
     ]
     assert opts[0] > opts[1] > opts[2]
 

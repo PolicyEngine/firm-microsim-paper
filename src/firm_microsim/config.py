@@ -16,7 +16,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict
+from typing import Any, Dict
 
 # ---------------------------------------------------------------------------
 # Repository layout
@@ -61,10 +61,43 @@ RESULTS_DIR.mkdir(exist_ok=True)
 # :meth:`Config.for_vintage`. Each vintage pins its own VAT threshold.
 #
 #   * "2023-24" — baseline matching the paper; £85k registration threshold.
-#   * "2024-25" — latest gov release (ONS 2025 + HMRC 2024-25); £90k threshold.
-VINTAGES: Dict[str, Dict[str, float]] = {
-    "2023-24": {"threshold": 85.0},
-    "2024-25": {"threshold": 90.0},
+#   * "2024-25" — ONS 2025 + HMRC 2024-25; £90k threshold.
+#
+# Each vintage also names its sources: the HMRC data year, the HMRC release it
+# is read from (year and month of publication), and the ONS edition. To rebase a
+# vintage, change its key here, run the extracts (scripts/etl_*.py) and rebuild.
+#   * 2023-24 on HMRC's revised figures: "hmrc_release": "2025-12".
+#   * 2024-25 on the ONS 2026 edition: add ukbusinessworkbook2026.xlsx to
+#     data/raw/ons/ and set "ons_edition": "2026".
+VINTAGES: Dict[str, Dict[str, Any]] = {
+    "2023-24": {
+        "threshold": 85.0,
+        "hmrc_year": "2023-24",
+        "hmrc_release": "2024-11",
+        "ons_edition": "2024",
+    },
+    "2024-25": {
+        "threshold": 90.0,
+        "hmrc_year": "2024-25",
+        "hmrc_release": "2025-12",
+        "ons_edition": "2025",
+    },
+}
+
+# Directory under data/processed/ for each (HMRC data year, HMRC release).
+HMRC_SOURCES: Dict[tuple[str, str], str] = {
+    # Provisional 2023-24 figures, first published 6 November 2024.
+    ("2023-24", "2024-11"): "2023-24",
+    # Revised 2023-24 figures, from the release of 3 December 2025.
+    ("2023-24", "2025-12"): "2023-24_revised_2025-12",
+    ("2024-25", "2025-12"): "2024-25",
+}
+
+# Directory under data/processed/ for each ONS UK Business edition.
+ONS_SOURCES: Dict[str, str] = {
+    "2024": "2023-24",
+    "2025": "2024-25",
+    "2026": "ons_2026",
 }
 DEFAULT_VINTAGE: str = os.environ.get("DATA_VINTAGE", "2023-24")
 
@@ -112,13 +145,20 @@ class Config:
         vat_liability_sector_importance: Weight on VAT-liability-by-sector targets.
         vat_liability_band_importance: Weight on VAT-liability-by-band targets.
         data_dir: Root data directory (overridable for tests / alt layouts).
-        processed_dir: Directory holding processed input CSVs.
+        hmrc_release: HMRC release to read, e.g. "2025-12". None uses the
+            vintage's own (see VINTAGES).
+        ons_edition: ONS UK Business edition to read, e.g. "2024". None uses
+            the vintage's own.
+        processed_dir: Directory holding processed input CSVs. A directory
+            outside the vintage layout is read as is, for all six files.
         synthetic_dir: Directory to which the synthetic CSV is written.
         output_file: Output CSV file name (generic, not threshold-specific).
     """
 
     # --- Data vintage (selects processed-data subdir + default threshold) --
     data_vintage: str = DEFAULT_VINTAGE
+    hmrc_release: str | None = None
+    ons_edition: str | None = None
 
     # --- The single configurable threshold -------------------------------
     # Defaults to the vintage's threshold; VAT_THRESHOLD env overrides if set.
@@ -186,6 +226,9 @@ class Config:
                 f"choose from {sorted(VINTAGES)}"
             )
 
+        # Fail here, not at load time, if a source key is unknown.
+        _ = self.hmrc_dir, self.ons_dir
+
         if self.vat_threshold is None:
             threshold = float(
                 os.environ.get(
@@ -228,13 +271,43 @@ class Config:
         return cls(**params)
 
     @property
+    def hmrc_dir(self) -> Path:
+        """Processed directory of this run's HMRC release."""
+        vintage = VINTAGES[self.data_vintage]
+        key = (vintage["hmrc_year"], self.hmrc_release or vintage["hmrc_release"])
+        if key not in HMRC_SOURCES:
+            raise ValueError(
+                f"No HMRC source for (data year, release) {key}; "
+                f"choose from {sorted(HMRC_SOURCES)}"
+            )
+        return PROCESSED_DATA_DIR / HMRC_SOURCES[key]
+
+    @property
+    def ons_dir(self) -> Path:
+        """Processed directory of this run's ONS edition."""
+        edition = self.ons_edition or VINTAGES[self.data_vintage]["ons_edition"]
+        if edition not in ONS_SOURCES:
+            raise ValueError(
+                f"Unknown ONS edition {edition!r}; choose from {sorted(ONS_SOURCES)}"
+            )
+        return PROCESSED_DATA_DIR / ONS_SOURCES[edition]
+
+    @property
     def output_path(self) -> Path:
         """Full path to the synthetic output CSV."""
         return self.synthetic_dir / self.output_file
 
     def input_path(self, key: str) -> Path:
-        """Resolve a processed input CSV path by logical key."""
-        return self.processed_dir / self.input_files[key]
+        """Resolve a processed input CSV path by logical key.
+
+        HMRC and ONS tables are looked up separately, so either source can be
+        rebased without copying the other. A bespoke ``processed_dir`` holds
+        all six files itself.
+        """
+        directory = self.processed_dir
+        if directory == PROCESSED_DATA_DIR / self.data_vintage:
+            directory = self.ons_dir if key.startswith("ons_") else self.hmrc_dir
+        return directory / self.input_files[key]
 
 
 # A module-level default instance for convenience / scripting.

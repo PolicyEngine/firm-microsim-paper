@@ -1,0 +1,44 @@
+{
+  "publisher": "HM Revenue and Customs",
+  "title": "Value Added Tax (VAT) annual statistics 2024 to 2025",
+  "workbook": "data/raw/hmrc/Annual_UK_VAT_Statistics_2024-25.ods",
+  "sha256": "03593a96d41bc91a7471a96ec2253efa34b21ed080484bb21a4b876391c93f06",
+  "release_date": "2025-12-03",
+  "data_year": "2023-24",
+  "extracted_by": "scripts/etl_hmrc_tables.py",
+  "files": {
+    "hmrc_vat_population_by_turnover_band.csv": {
+      "sheet": "T5a_VAT_pop_by_turnover_ban",
+      "published_total": 2319000,
+      "band_sum": 2318800
+    },
+    "hmrc_vat_liability_by_turnover_band.csv": {
+      "sheet": "T5b_VAT_by_turnover_band",
+      "published_total": 172200,
+      "band_sum": 172170
+    },
+    "hmrc_vat_population_by_sector.csv": {
+      "sheet": "T3_VAT_pop_by_sector",
+      "published_total": 2319000,
+      "blank_unknown_sector_not_extracted": 210,
+      "suppressed_cells": {}
+    },
+    "hmrc_vat_liability_by_sector.csv": {
+      "sheet": "T4_VAT_by_sector",
+      "published_total": 172200,
+      "blank_unknown_sector_not_extracted": 0,
+      "suppressed_cells": {
+        "00005": "SUPP",
+        "00012": "SUPP",
+        "00037": "<30",
+        "00060": "<30"
+      }
+    },
+    "hmrc_frs.csv": {
+      "sheet": "T7_Flat_Rate_Scheme"
+    },
+    "hmrc_input_output_tax.csv": {
+      "sheet": "T9_Input_and_output_tax"
+    }
+  }
+}

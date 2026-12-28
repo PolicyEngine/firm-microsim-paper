@@ -1,0 +1,24 @@
+REGISTERED TRADERS BELOW THE THRESHOLD, 2024-25 (held-out comparison)
+HMRC: Annual UK VAT Statistics, Table 5a2. Model: 2024-25 vintage,
+calibrated only to the total for GBP 1 to the threshold.
+==================================================================
+turnover band (GBP)             HMRC       model    difference
+------------------------------------------------------------------
+(0, 10,000]                  158,700      66,402        -58.2%
+(10,000, 20,000]              89,700      67,392        -24.9%
+(20,000, 30,000]              76,300      66,813        -12.4%
+(30,000, 40,000]              68,600      66,980         -2.4%
+(40,000, 50,000]              64,000      66,881         +4.5%
+(50,000, 60,000]              59,800      87,341        +46.1%
+(60,000, 70,000]              56,800      87,344        +53.8%
+(70,000, 80,000]              55,300      87,188        +57.7%
+(80,000, 90,000]              54,600      87,359        +60.0%
+------------------------------------------------------------------
+total                        683,800     683,700         -0.0%
+two bands below              109,900     174,547        +58.8%
+
+The generator draws turnover evenly inside each coarse ONS band and
+applies one registered share below the threshold, which gives a profile
+too flat at the bottom and too high near the threshold.
+
+script: python -m firm_microsim.analysis.below_threshold_bands

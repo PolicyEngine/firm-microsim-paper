@@ -1,17 +1,17 @@
 \section{Introduction}\label{sec:intro}
 
-The United Kingdom's Value Added Tax (VAT) applies above a registration threshold that is the highest in the OECD alongside Switzerland \citep{hoc_vat,hmrc_threshold}. The threshold is a \emph{notch} rather than a kink: once a firm's annual taxable turnover crosses it, VAT falls due on the firm's whole base, not only on the part above the threshold, so registration produces a discrete jump in liability rather than a marginal one. The threshold falls in a dense part of the firm distribution. Figure~\ref{fig:dist}(a) shows that VAT- and PAYE-registered UK businesses are concentrated at the lower end of the turnover distribution, and Figure~\ref{fig:dist}(b) shows that the VAT-registered population per \pounds1{,}000 of turnover is densest at and below the threshold, so the notch applies to a large number of firms.
+A UK business must register for Value Added Tax (VAT) once its annual taxable turnover exceeds a threshold. The threshold was \pounds85{,}000 from April 2017 and has been \pounds90{,}000 since April 2024. HM Revenue and Customs (HMRC) described the new level as the highest in the OECD alongside Switzerland \citep{hmrc_threshold}. The threshold is a \emph{notch} rather than a kink: once a firm registers, VAT is due on all of its taxable sales, not only on the part above the threshold. Registration therefore produces a jump in liability. Figure~\ref{fig:dist} shows the distribution of businesses. VAT- and PAYE-registered businesses are concentrated at the lower end. HMRC counts about 8{,}000 VAT traders per \pounds1{,}000 of turnover between \pounds1 and \pounds85{,}000, and 4{,}700 between \pounds85{,}000 and \pounds150{,}000.
 
 \begin{figure}[htbp]
 \centering
-\subfigure[VAT- and/or PAYE-registered businesses (ONS, 2023--24)]{%
+\subfigure[VAT- and/or PAYE-registered businesses (ONS, 2024 edition)]{%
     \includegraphics[width=0.48\textwidth]{figures/firms_by_turnover_band_85k.png}%
 }\hfill%
 \subfigure[VAT-registered firms (HMRC, 2023--24)]{%
     \includegraphics[width=0.48\textwidth]{figures/vat_firms_by_turnover_band_85k.png}%
 }
-\caption{The UK firm-size distribution and VAT registration, 2023--24 (threshold
-\pounds 85{,}000). Panel (a): number of businesses by turnover band in the ONS
+\caption{The UK firm-size distribution and VAT registration (threshold \pounds85{,}000). Panel~(a) uses ONS turnover for 2022--23 and
+panel~(b) HMRC figures for 2023--24. Panel (a): number of businesses by turnover band in the ONS
 business register, which covers businesses registered for VAT and/or PAYE
 (about 2.7 million); the full business population including unregistered
 businesses is roughly twice as large (DBT business population estimates).
@@ -25,84 +25,101 @@ turnover. Source: panel (a), ONS,
 \label{fig:dist}
 \end{figure}
 
-Firms respond to the notch by locating below the threshold. Tabulations of HMRC turnover
-data show the number of firms rising towards \pounds 84{,}000 and then dropping sharply at
-the \pounds 85{,}000 threshold, leaving excess mass just below it \citep{obr2023vat}.
-\citet{liuetal2021} document this bunching in UK administrative firm data over
-2004--05 to 2014--15, when the threshold rose from \pounds58{,}000 to
-\pounds81{,}000, and \citet{liulockwoodtam2024}
-find that firms slow their turnover growth as they approach the threshold. The notch
-therefore distorts the size distribution and the growth decisions of firms near the margin,
-which places the threshold under recurrent pressure for reform.
+Firms respond to the notch by locating below it. Tabulations of HMRC turnover
+data show the number of firms rising towards \pounds84{,}000 and dropping
+at \pounds85{,}000 \citep{obr2023vat}. \citet{liuetal2021} document this bunching in
+UK administrative data for 2004--05 to 2014--15, when the threshold rose from
+\pounds58{,}000 to \pounds81{,}000. \citet{liulockwoodtam2024} find that annual turnover
+growth slows by about one percentage point when a firm comes close to the threshold.
 
-Reform proposals change the threshold in one of three ways: its \emph{level} (raising or lowering it), its \emph{shape} (replacing the notch with a schedule that phases the rate in over a band), or its \emph{rate} (a reduced rate for firms in a band above the threshold). The three are not equivalent. Changing the level moves the notch along the turnover axis; changing the shape or the rate alters the size of the discrete jump itself. Costing the three on a common basis is the practical difficulty this paper addresses. A change in the level can be costed by mechanical accounting, but a change in the shape of the schedule cannot be evaluated with the reduced-form bunching methods used to study the threshold, because a continuous schedule leaves no single point of excess mass to exploit. The firm-level data needed to study turnover near the threshold is, in addition, not available in open form.
+Proposals to change the threshold act on its \emph{level} (a higher or lower
+threshold), its \emph{shape} (a taper that phases liability in over a band) or its
+\emph{rate} (partial relief for firms in a band above the threshold). A change in
+level moves the notch along the turnover axis. A change in shape or rate alters the
+size of the jump. Two things make it hard to compare them. The firm-level data needed
+to cost them are not openly available, and the reduced-form bunching methods used to study
+the threshold describe one notch. Bunching at it does not by itself show how firms
+would respond to a different schedule.
 
-In this paper I build an open firm-level accounting microsimulation for
-conditional costing of UK VAT threshold reforms on a common static basis. I
-construct weighted synthetic firm records calibrated to published official
-aggregates---HMRC registered-firm counts by turnover band and by sector, net
-VAT liability by turnover band, and ONS business counts and employment
-bands---for the 2023--24 tax year, when the threshold was \pounds85{,}000,
-and separately for 2024--25, when it rose to \pounds90{,}000. These are not
-reconstructed administrative records: turnover and liability within published
-bands are simulated under explicit assumptions. The released code permits
-those assumptions and counterfactual schedules to be changed and audited.
+This paper builds an open firm-level accounting microsimulation and costs the
+three types of reform on one static basis. The synthetic firm records are weighted to match
+published totals: HMRC counts of registered traders by turnover band and by sector, HMRC net
+VAT liability by turnover band, and Office for National Statistics (ONS) business counts and
+employment bands. One population describes 2023--24, when the threshold was
+\pounds85{,}000. A second describes 2024--25, when it was \pounds90{,}000. The records are not
+reconstructed administrative data. Turnover and liability within the published bands are
+simulated under stated assumptions, and the released code lets a reader change
+them.
 
-On these data I do four things. First, I cost level reforms and schedule reforms---a graduated taper and a reduced-rate band---statically, by applying each counterfactual schedule mechanically to the firm distribution. Second, I characterise the notch's distortion through its \emph{dominated region}---the exact, elasticity-free range of turnover above the threshold in which no firm profits from locating---and how each reform changes it. Third, I price the level and rate reforms behaviourally: each firm re-optimises its turnover within its schedule region, conditional on an assumed turnover elasticity $e$ that the data do not identify, reported as an $e$-sensitivity range that nests the static costing exactly in its $e\to0$ limit. Fourth, I show that the synthetic data's near-threshold structure is target-inherited and cannot support bunching inference: the \pounds85{,}000 profile is calibrated to the OBR's published \pounds1{,}000-band data and the generator contains no location-choice mechanism.
+The paper reports four sets of results. Table~\ref{tab:summary} collects the headline
+figures.
 
-Four findings follow. First, the static pipeline prices level, shape, and
-rate reforms on one basis; its anchor---the April 2024 rise from
-\pounds85{,}000 to \pounds90{,}000, whose mechanical 2025--26 cost brackets
-HMRC's published \pounds185m between the full-deregistration and 43\%
-retention conventions---is a consistency check, not a validation, because the
-registration behaviour of just-released firms is not identified
-(Section~\ref{sec:static}). Second, the shape and rate reforms act on the
-notch's distortion in a way a level change does not: the notch creates an
-model-implied \pounds21{,}250 dominated region, which a rise relocates and widens, a
-reduced-rate band splits across two notches, and only a continuous taper
-removes---and the taper's band width is a property of its shape, not a
-requirement of removal (Section~\ref{sec:model}). Third, conditional on the
-assumed elasticity, intensive-margin responses barely move the costings
-(Section~\ref{sec:behavioural}). Fourth, the synthetic data carry a
-transparency lesson: their near-threshold excess mass is inherited from
-calibration targets or band edges, is unstable across specifications, and
-cannot validate a bunching estimator or identify behaviour
-(Section~\ref{sec:bunching}); the behavioural evidence remains the
-administrative-data work of \citet{liuetal2021}. Table~\ref{tab:summary}
-collects the headline estimates.
+First, I cost each reform with turnover held fixed (Section~\ref{sec:static}). I
+compare the model with HMRC's costing of the April 2024 increase. For
+2025--26 HMRC's figure is a cost of \pounds185m. The model gives \pounds234m when every firm that the increase lets out
+of VAT deregisters, and \pounds134m when 43\% of the liability of those firms is retained. Other conventions give between
+\pounds38m and \pounds382m. I chose the conventions, so this is a
+consistency check and not a validation. Costings of threshold cuts depend on whether
+unregistered firms below the threshold make taxable supplies. No official source
+settles that, so I report a range.
+
+Second, I derive the notch's \emph{dominated region}: the range of customer receipts just above
+the threshold in which a firm keeps less than it would at the threshold
+(Section~\ref{sec:model}). At fixed customer prices output VAT is one sixth of a registered firm's receipts, before input tax is
+reclaimed. The region is \pounds17{,}000 wide at a threshold of
+\pounds85{,}000. Its width does not depend on an elasticity or on the firm's
+input share. A higher threshold moves and widens the region, and a relief band splits
+it across two notches. Of the designs costed, only the tapers, under which net revenue never falls as
+receipts rise, leave no dominated interval. Their marginal rate inside the band is 50\%, or rises to 100\%, against one sixth
+under standard VAT. The tapers are costed only with turnover fixed.
+
+Third, I let firms adjust turnover within their own part of the schedule, for assumed
+values of the turnover elasticity (Section~\ref{sec:behavioural}). Under the largest value
+the costs of the relief bands change by less than 5\%. The cost of a higher
+threshold does not change, because in this exercise firms let out of VAT may not cross the
+new threshold. Decisions to register or deregister are not modelled.
+
+Fourth, I show what the synthetic data cannot support (Section~\ref{sec:bunching}). Their density near
+\pounds85{,}000 is calibrated to \pounds1{,}000 bands published by the Office for Budget
+Responsibility (OBR), and the generator contains no location choice. The bunching
+estimates are unstable across specifications and carry no information about behaviour.
+The evidence on behaviour remains the administrative work of \citet{liuetal2021}.
 
 \subsection*{Related literature}
 
-The paper draws on four strands of work. The first is the methodology of bunching and notches \citep{chettyetal2011,saez2010,klevenwaseem2013,kleven2016,best2015}, which provides the analytic notion of a dominated region; I use the dominated region to characterise a distortion that leaves no single point of excess mass to exploit. Recent evidence from a Finnish payroll-tax notch shows that a policy threshold can impede mobility and firm growth well beyond the immediate cutoff and can bias conventional difference-in-differences comparisons \citep{jysmabenzartiharju2026}. That result strengthens the case for treating my local dominated-region metric as partial: its payroll and employment setting does not identify the response to the UK VAT turnover threshold, but it demonstrates the potentially wider dynamic margin that this accounting model omits.
+The paper draws on four strands of work. The first is the bunching and notch
+literature \citep{chettyetal2011,saez2010,klevenwaseem2013,kleven2016,best2015}, which
+supplies the dominated region. Evidence from a Finnish payroll-tax
+notch shows that a threshold can distort firm growth well beyond the cutoff
+and can bias difference-in-differences comparisons \citep{jysmabenzartiharju2026}. That
+setting differs from UK VAT, but it shows a dynamic margin that my local, static measure
+leaves out.
 
-The second is the empirical literature on VAT registration thresholds \citep{liuetal2021,liulockwoodtam2024,onji2009,harju2019,asatryanpeichl2017,nandiwarwick2020,waseem2024}. \citet{liuetal2021} is closest: it estimates bunching at the UK notch on administrative data over 2004--05 to 2014--15 and documents voluntary registration; I take its estimates as the established behavioural facts and cost shape and rate reforms statically on a common basis, which that literature does not do. The international evidence \citep{harju2019,onji2009,asatryanpeichl2017,nandiwarwick2020} notes that bunching at a VAT threshold can reflect compliance costs, firm-splitting, or reporting rather than real turnover responses.
+The second strand studies VAT registration thresholds. \citet{liuetal2021} is closest. It estimates
+bunching at the UK notch and studies voluntary registration, and I take its
+estimates as the behavioural facts. It does not cost shape or rate
+reforms. International evidence attributes responses at VAT thresholds to
+different causes: compliance costs in Finland \citep{harju2019} and large firms splitting
+into small ones in Japan \citep{onji2009}. \citet{waseem2024} find that raising the threshold
+in Pakistan increased the revenue of firms that had been held below it.
+\citet{asatryanpeichl2017} find no response at Armenia's VAT threshold, although Armenian firms
+do respond to other size thresholds, mainly by under-reporting. \citet{nandiwarwick2020} describe
+ongoing work on the same question in West Bengal.
 
-The third strand questions whether bunching identifies a structural elasticity.
-\citet{blomquistetal2021} show that it is not non-parametrically identified at a
-kink or notch without strong functional-form assumptions; \citet{bertanhaetal2023}
-develop the notch case. I therefore do not infer an elasticity from the synthetic
-data. The fourth strand is the theory of size-based tax thresholds: the optimal
-VAT threshold of \citet{keenmintz2004}, thresholds as partitions of compliance
-in \citet{kanburkeen2014}, and optimal remittance with firm-level
-administrative costs in \citet{dharmapala2011}, together with the structural
-literature on size-dependent policy \citep{garicano2016,gourioroys2014}; the
-Mirrlees Review's VAT chapter frames the UK debate \citep{crawfordkeensmith2010}.
-The present paper makes no comparable structural claim. Firm-level tax
-microsimulation has precedents in corporate-tax models such as the German
-BizTax model \citep{fossenbach2008}; to my knowledge no open firm-level model
-of the UK VAT threshold exists, which is the gap this paper fills.
+The third strand asks what bunching identifies. \citet{blomquistetal2021} show that
+bunching at a kink or a notch is uninformative about the elasticity when the distribution of
+preferences is unrestricted. \citet{bertanhaetal2023} show that a notch can identify it
+through the empty interval it leaves, while a kink cannot without further
+restrictions. Neither route is open here. The synthetic data contain no choice of location, so
+I do not infer an elasticity from them.
 
-This paper makes three contributions. First, it provides an open and auditable
-firm-level accounting microsimulation for conditional VAT-threshold scenarios,
-where the existing behavioural evidence rests on restricted administrative
-data. Second, it characterises the notch through its model-implied dominated
-region and costs two schedule reforms---a graduated taper and a reduced-rate
-band---on the same static basis as level reforms. Third, it demonstrates that
-band-calibrated synthetic data carry no sub-band information beyond their
-targets and distributional assumptions. All fiscal estimates below should
-therefore be read as conditional scenario outputs, not point forecasts with
-administrative-data precision. Identifying the turnover elasticity from
-administrative microdata, welfare accounting, revenue-neutral designs, and an
-explicit model of voluntary registration are left for future work.
+The fourth strand is the theory of size-based thresholds: the optimal VAT threshold
+of \citet{keenmintz2004}, thresholds and compliance in \citet{kanburkeen2014}, optimal
+remittance with administrative costs in \citet{dharmapala2011}, and the
+structural literature on size-dependent policy \citep{garicano2016,gourioroys2014}. The VAT chapter of the
+Mirrlees Review sets out the UK debate \citep{crawfordkeensmith2010}. This paper makes no
+structural claim. Business-tax microsimulation has precedents, such as the model
+of the German local business tax in \citet{fossenbach2008}. I found no open firm-level model
+of the UK VAT threshold.
 
-The remainder of the paper proceeds as follows. Section~\ref{sec:background} describes the institutional background of the UK VAT threshold. Section~\ref{sec:data} sets out the synthetic firm microdata and its calibration to official aggregates. Section~\ref{sec:static} sets out the static costing of threshold changes and the schedule reforms. Section~\ref{sec:bunching} shows that the synthetic data contain no usable behavioural bunching signal. Section~\ref{sec:model} develops the notch and its exact dominated region, and shows how each reform changes it. Section~\ref{sec:behavioural} prices the reforms behaviourally, conditional on an assumed elasticity, and derives the level-rise invariance. Section~\ref{sec:conclusion} concludes.
+Section~\ref{sec:background} describes the institutional background and Section~\ref{sec:data} the data. Section~\ref{sec:static} gives the static costings. Section~\ref{sec:bunching} covers the limits of the data for bunching. Section~\ref{sec:model} derives the dominated region, Section~\ref{sec:behavioural} adds turnover responses, and Section~\ref{sec:conclusion} concludes.

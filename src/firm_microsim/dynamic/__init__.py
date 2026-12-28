@@ -10,7 +10,7 @@ did not depend on ``e`` at all.
 Every headline number is cross-checked against the analytic dominated region,
 the verified iso-elastic marginal buncher (reused from :mod:`notch.model` and
 re-derived independently here), the elasticity identity
-``d ln y*/d ln(1-tau) = e``, and the trusted static reform costs (recovered as
+``d ln y*/d ln(1-omega) = e``, and the trusted static reform costs (recovered as
 the ``e -> 0`` limit of the behavioural costs). See :func:`dynamic.model.crosscheck`.
 """
 
@@ -21,6 +21,7 @@ from .model import (
     T_STAR,
     TAPER_TOP,
     TAPER_WIDE_TOP,
+    VAT_FRACTION,
     build_reforms,
     crosscheck,
     dominated_region_width,
@@ -41,6 +42,7 @@ from .model import (
 
 __all__ = [
     "TAU_MAX",
+    "VAT_FRACTION",
     "T_STAR",
     "TAPER_TOP",
     "TAPER_WIDE_TOP",

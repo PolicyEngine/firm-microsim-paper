@@ -8,18 +8,18 @@ notch geometry (dominated region + marginal buncher).
 
 The profit of a firm with ability ``n`` choosing turnover ``y`` is::
 
-    pi(y; n) = (1 - tau(y)) * y - (n / (1 + 1/e)) * (y / n) ** (1 + 1/e)
+    pi(y; n) = (1 - wedge(y)) * y - (n / (1 + 1/e)) * (y / n) ** (1 + 1/e)
 
 with marginal cost ``c'(y) = (y/n) ** (1/e)``.  Under a FLAT effective rate
-``tau`` levied on the whole base the interior optimum is the closed form::
+``wedge`` levied on the whole base the interior optimum is the closed form::
 
-    y* = n * (1 - tau) ** e,
+    y* = n * (1 - wedge) ** e,
 
-with the frictionless (no-tax) optimum ``y = n`` recovered as ``tau -> 0`` or
-``e -> 0``.  Under the hard NOTCH (statutory rate on the WHOLE turnover above
+with the frictionless (no-tax) optimum ``y = n`` recovered as ``wedge -> 0`` or
+``e -> 0``.  Under the hard NOTCH (the VAT fraction on the WHOLE of receipts above
 ``T*``) profit is DISCONTINUOUS at ``T*`` and the firm makes a discrete choice
 between bunching just below ``T*`` (unregistered) and registering at the
-interior optimum ``y* = n(1-tau)**e`` (valid only when ``y* >= T*``).
+interior optimum ``y* = n(1-wedge)**e`` (valid only when ``y* >= T*``).
 
 Everything structural is IMPORTED from :mod:`firm_microsim.dynamic.model`
 (``iso_cost``, ``iso_mc``, ``iso_profit``, ``recover_ability``,
@@ -46,18 +46,18 @@ from firm_microsim.config import RESULTS_DIR
 from .model import (
     ELASTICITIES,
     T_STAR,
-    TAU_MAX,
+    VAT_FRACTION,
     dominated_region_width,
     iso_profit,
     marginal_buncher,
     marginal_buncher_iso,
 )
 
-# Flat effective rates probed: the ~3% net VAT wedge and the statutory 20%.
-FLAT_RATES = (0.03, 0.20)
+# Flat wedges on receipts probed: a small one and the VAT fraction (1/6).
+FLAT_WEDGES = (0.03, VAT_FRACTION)
 
 # Paper's published marginal-buncher abilities n_H(e) (pounds).
-PAPER_NH = {0.05: 112_795.0, 0.17: 127_382.0, 0.32: 143_527.0}
+PAPER_NH = {0.05: 108_038.0, 0.17: 120_839.0, 0.32: 134_478.0}
 
 # House style (matches firm_microsim.dynamic.figures).
 PALETTE = ["#326b77", "#122740", "#1b485e", "#568b87", "#80ae9a", "#b5d1ae"]
@@ -70,26 +70,26 @@ TICK_SIZE = 13
 # ---------------------------------------------------------------------------
 # Closed form and numerical optimisers
 # ---------------------------------------------------------------------------
-def closed_form_ystar(n, e, tau):
-    """Flat-rate interior optimum ``y* = n*(1-tau)**e`` (£)."""
-    return float(n) * (1.0 - tau) ** e
+def closed_form_ystar(n, e, wedge):
+    """Flat-rate interior optimum ``y* = n*(1-wedge)**e`` (£)."""
+    return float(n) * (1.0 - wedge) ** e
 
 
-def grid_argmax(n, e, tau, *, npts=400_001, lo_frac=0.70, hi_frac=1.05):
-    """Maximise ``iso_profit`` over a fine y-grid for a flat rate ``tau``.
+def grid_argmax(n, e, wedge, *, npts=400_001, lo_frac=0.70, hi_frac=1.05):
+    """Maximise ``iso_profit`` over a fine y-grid for a flat rate ``wedge``.
 
     Searches ``y`` in ``[lo_frac*n, hi_frac*n]`` (the interior optimum is
-    ``n*(1-tau)**e <= n``). Returns the maximising ``y``.
+    ``n*(1-wedge)**e <= n``). Returns the maximising ``y``.
     """
     grid = np.linspace(lo_frac * n, hi_frac * n, npts)
-    profit = iso_profit(grid, n, e, net=1.0 - tau)
+    profit = iso_profit(grid, n, e, net=1.0 - wedge)
     return float(grid[int(np.argmax(profit))])
 
 
-def scalar_argmax(n, e, tau):
+def scalar_argmax(n, e, wedge):
     """Maximise ``iso_profit`` with bounded ``minimize_scalar`` (minimise -profit)."""
     res = minimize_scalar(
-        lambda y: -float(iso_profit(y, n, e, net=1.0 - tau)),
+        lambda y: -float(iso_profit(y, n, e, net=1.0 - wedge)),
         bounds=(1e-6, 2.0 * n),
         method="bounded",
         options={"xatol": 1e-8},
@@ -97,10 +97,10 @@ def scalar_argmax(n, e, tau):
     return float(res.x)
 
 
-def numerical_second_derivative(n, e, tau, y, *, h_frac=1e-4):
-    """Central finite-difference ``pi''(y)`` for a flat rate ``tau``."""
+def numerical_second_derivative(n, e, wedge, y, *, h_frac=1e-4):
+    """Central finite-difference ``pi''(y)`` for a flat rate ``wedge``."""
     h = h_frac * y
-    net = 1.0 - tau
+    net = 1.0 - wedge
     f_p = float(iso_profit(y + h, n, e, net=net))
     f_0 = float(iso_profit(y, n, e, net=net))
     f_m = float(iso_profit(y - h, n, e, net=net))
@@ -110,28 +110,28 @@ def numerical_second_derivative(n, e, tau, y, *, h_frac=1e-4):
 # ---------------------------------------------------------------------------
 # Check 1: flat-rate optimum (grid + scalar vs closed form)
 # ---------------------------------------------------------------------------
-def check_flat_rate(n_grid, *, elasticities=ELASTICITIES, rates=FLAT_RATES):
+def check_flat_rate(n_grid, *, elasticities=ELASTICITIES, wedges=FLAT_WEDGES):
     """Compare grid-argmax and ``minimize_scalar`` to the closed form ``y*``.
 
-    Returns a dict keyed by ``(e, tau)`` with max absolute and relative errors
-    of each numerical optimiser against ``y* = n*(1-tau)**e`` over ``n_grid``,
+    Returns a dict keyed by ``(e, wedge)`` with max absolute and relative errors
+    of each numerical optimiser against ``y* = n*(1-wedge)**e`` over ``n_grid``,
     plus the overall worst relative error.
     """
     out = {}
     worst_rel = 0.0
     for e in elasticities:
-        for tau in rates:
+        for wedge in wedges:
             abs_grid = abs_scal = 0.0
             rel_grid = rel_scal = 0.0
             for n in n_grid:
-                y_cf = closed_form_ystar(n, e, tau)
-                y_g = grid_argmax(n, e, tau)
-                y_s = scalar_argmax(n, e, tau)
+                y_cf = closed_form_ystar(n, e, wedge)
+                y_g = grid_argmax(n, e, wedge)
+                y_s = scalar_argmax(n, e, wedge)
                 abs_grid = max(abs_grid, abs(y_g - y_cf))
                 abs_scal = max(abs_scal, abs(y_s - y_cf))
                 rel_grid = max(rel_grid, abs(y_g - y_cf) / y_cf)
                 rel_scal = max(rel_scal, abs(y_s - y_cf) / y_cf)
-            out[(e, tau)] = {
+            out[(e, wedge)] = {
                 "abs_grid": abs_grid, "rel_grid": rel_grid,
                 "abs_scalar": abs_scal, "rel_scalar": rel_scal,
             }
@@ -141,16 +141,16 @@ def check_flat_rate(n_grid, *, elasticities=ELASTICITIES, rates=FLAT_RATES):
 
 
 # ---------------------------------------------------------------------------
-# Check 2: FOC / elasticity identity  d ln y* / d ln(1-tau) = e
+# Check 2: FOC / elasticity identity  d ln y* / d ln(1-wedge) = e
 # ---------------------------------------------------------------------------
-def check_foc_identity(n, *, elasticities=ELASTICITIES, tau=0.20, dtau=1e-3):
-    """Finite-difference ``d ln y* / d ln(1-tau)`` and compare to ``e``."""
+def check_foc_identity(n, *, elasticities=ELASTICITIES, wedge=VAT_FRACTION, dwedge=1e-3):
+    """Finite-difference ``d ln y* / d ln(1-wedge)`` and compare to ``e``."""
     out = {}
     for e in elasticities:
-        y0 = closed_form_ystar(n, e, tau)
-        y1 = closed_form_ystar(n, e, tau + dtau)
+        y0 = closed_form_ystar(n, e, wedge)
+        y1 = closed_form_ystar(n, e, wedge + dwedge)
         slope = (np.log(y1) - np.log(y0)) / (
-            np.log(1.0 - (tau + dtau)) - np.log(1.0 - tau)
+            np.log(1.0 - (wedge + dwedge)) - np.log(1.0 - wedge)
         )
         out[e] = {"slope": float(slope), "err": abs(float(slope) - e)}
     return out
@@ -159,21 +159,21 @@ def check_foc_identity(n, *, elasticities=ELASTICITIES, tau=0.20, dtau=1e-3):
 # ---------------------------------------------------------------------------
 # Check 3: second-order condition (strict concavity, unique interior max)
 # ---------------------------------------------------------------------------
-def check_soc(n_grid, *, elasticities=ELASTICITIES, rates=FLAT_RATES):
+def check_soc(n_grid, *, elasticities=ELASTICITIES, wedges=FLAT_WEDGES):
     """Confirm ``pi''(y*) < 0`` and that the grid has a single interior max."""
     out = {}
     worst_pp = -np.inf  # largest (least negative) second derivative seen
     all_single = True
     for e in elasticities:
-        for tau in rates:
+        for wedge in wedges:
             for n in n_grid:
-                y_cf = closed_form_ystar(n, e, tau)
-                pp = numerical_second_derivative(n, e, tau, y_cf)
+                y_cf = closed_form_ystar(n, e, wedge)
+                pp = numerical_second_derivative(n, e, wedge, y_cf)
                 worst_pp = max(worst_pp, pp)
                 # Single interior maximum: profit on the grid has exactly one
                 # sign change in its first difference (rise then fall).
                 grid = np.linspace(0.5 * n, 1.05 * n, 4001)
-                prof = iso_profit(grid, n, e, net=1.0 - tau)
+                prof = iso_profit(grid, n, e, net=1.0 - wedge)
                 d = np.diff(prof)
                 sign_changes = int(np.sum(np.diff(np.sign(d)) != 0))
                 if sign_changes != 1:
@@ -187,11 +187,11 @@ def check_soc(n_grid, *, elasticities=ELASTICITIES, rates=FLAT_RATES):
 # ---------------------------------------------------------------------------
 # Check 4: e -> 0 frictionless limit  y* -> n
 # ---------------------------------------------------------------------------
-def check_e_limit(n_grid, *, tau=0.20, es=(0.1, 0.01, 1e-3, 1e-4)):
+def check_e_limit(n_grid, *, wedge=VAT_FRACTION, es=(0.1, 0.01, 1e-3, 1e-4)):
     """Confirm ``y* -> n`` as ``e -> 0`` (frictionless optimum = ability)."""
     rows = []
     for e in es:
-        rel = max(abs(closed_form_ystar(n, e, tau) - n) / n for n in n_grid)
+        rel = max(abs(closed_form_ystar(n, e, wedge) - n) / n for n in n_grid)
         rows.append({"e": e, "max_rel_gap": rel})
     return {"rows": rows, "limit_rel_gap": rows[-1]["max_rel_gap"]}
 
@@ -199,44 +199,44 @@ def check_e_limit(n_grid, *, tau=0.20, es=(0.1, 0.01, 1e-3, 1e-4)):
 # ---------------------------------------------------------------------------
 # Check 5: notch case (discontinuity, dominated region, marginal buncher)
 # ---------------------------------------------------------------------------
-def notch_profit_candidates(n, e, *, T=T_STAR, tau=TAU_MAX):
+def notch_profit_candidates(n, e, *, T=T_STAR, wedge=VAT_FRACTION):
     """Return the two candidate optima under the hard notch.
 
     ``bunch``: locate just below ``T*`` (unregistered, ``net=1``).
-    ``register``: interior registered optimum ``y* = n(1-tau)**e`` (valid only
+    ``register``: interior registered optimum ``y* = n(1-wedge)**e`` (valid only
     when ``y* >= T*``; otherwise registration is infeasible at the optimum).
     Returns ``(pi_bunch, y_register, pi_register, registers)``.
     """
     pi_bunch = float(iso_profit(min(n, T), n, e, net=1.0))
-    y_reg = n * (1.0 - tau) ** e
+    y_reg = n * (1.0 - wedge) ** e
     if y_reg >= T:
-        pi_reg = float(iso_profit(y_reg, n, e, net=1.0 - tau))
+        pi_reg = float(iso_profit(y_reg, n, e, net=1.0 - wedge))
     else:
         pi_reg = -np.inf  # registering would force y below its own optimum
     registers = pi_reg > pi_bunch
     return pi_bunch, float(y_reg), pi_reg, bool(registers)
 
 
-def check_notch(*, elasticities=ELASTICITIES, T=T_STAR, tau=TAU_MAX):
+def check_notch(*, elasticities=ELASTICITIES, T=T_STAR, wedge=VAT_FRACTION):
     """Verify discontinuity, the dominated region, and the marginal buncher."""
-    a = dominated_region_width(T=T, tau=tau)
+    a = dominated_region_width(T=T, wedge=wedge)
     dom_lo, dom_hi = T, T + a
 
     out = {"dominated_region": (dom_lo, dom_hi), "a": a, "by_e": {}}
     for e in elasticities:
         # Marginal buncher: highest ability still preferring to bunch.
         nH_model, _ = marginal_buncher(e)
-        nH_iso, _ = marginal_buncher_iso(e, T=T, tau=tau)
+        nH_iso, _ = marginal_buncher_iso(e, T=T, wedge=wedge)
         paper = PAPER_NH[e]
 
         # Lowest registered turnover ever optimally chosen = y* at n_H.
-        y_reg_at_nH = nH_iso * (1.0 - tau) ** e
+        y_reg_at_nH = nH_iso * (1.0 - wedge) ** e
 
         # Scan abilities and confirm no optimum lands in (dom_lo, dom_hi).
         n_scan = np.linspace(T, 160_000.0, 1501)
         chosen = []
         for n in n_scan:
-            pi_b, y_reg, pi_r, reg = notch_profit_candidates(n, e, T=T, tau=tau)
+            pi_b, y_reg, pi_r, reg = notch_profit_candidates(n, e, T=T, wedge=wedge)
             chosen.append(y_reg if reg else min(n, T))
         chosen = np.array(chosen)
         in_dom = np.any((chosen > dom_lo + 1.0) & (chosen < dom_hi - 1.0))
@@ -269,25 +269,25 @@ def make_figure(path=None, *, e=0.17):
     fig, (axL, axR) = plt.subplots(1, 2, figsize=(15, 6))
 
     # --- Panel A: flat-rate profit with numerical + closed-form optima. ----
-    tau = TAU_MAX
+    wedge = VAT_FRACTION
     ns = [80_000.0, 120_000.0, 160_000.0]
     for i, n in enumerate(ns):
         grid = np.linspace(0.55 * n, 1.02 * n, 800)
-        prof = iso_profit(grid, n, e, net=1.0 - tau)
+        prof = iso_profit(grid, n, e, net=1.0 - wedge)
         col = PALETTE[i]
         axL.plot(grid / 1000.0, prof / 1000.0, color=col, lw=2.2,
                  label=f"$n$ = £{n/1000:.0f}k")
-        y_num = scalar_argmax(n, e, tau)
-        y_cf = closed_form_ystar(n, e, tau)
-        axL.plot(y_num / 1000.0, iso_profit(y_num, n, e, 1.0 - tau) / 1000.0,
+        y_num = scalar_argmax(n, e, wedge)
+        y_cf = closed_form_ystar(n, e, wedge)
+        axL.plot(y_num / 1000.0, iso_profit(y_num, n, e, 1.0 - wedge) / 1000.0,
                  "o", color=col, ms=10, zorder=5)
-        axL.plot(y_cf / 1000.0, iso_profit(y_cf, n, e, 1.0 - tau) / 1000.0,
+        axL.plot(y_cf / 1000.0, iso_profit(y_cf, n, e, 1.0 - wedge) / 1000.0,
                  "x", color="black", ms=9, mew=2.0, zorder=6)
     axL.plot([], [], "o", color="gray", label="numerical optimum")
     axL.plot([], [], "x", color="black", mew=2.0, label="closed form $y^*$")
     axL.set_xlabel("Turnover $y$ (£k)", fontsize=LABEL_SIZE)
     axL.set_ylabel("Profit $\\pi(y;n)$ (£k)", fontsize=LABEL_SIZE)
-    axL.set_title(f"Flat rate $\\tau$ = {tau:.2f}, $e$ = {e}", fontsize=LABEL_SIZE)
+    axL.set_title(f"Flat rate $\\omega$ = {wedge:.2f}, $e$ = {e}", fontsize=LABEL_SIZE)
     _style_ax(axL)
     axL.legend(frameon=False, fontsize=TICK_SIZE, loc="lower right")
 
@@ -297,15 +297,15 @@ def make_figure(path=None, *, e=0.17):
     nH, _ = marginal_buncher_iso(e)
     n_demo = nH  # the marginal buncher: indifferent between bunching/registering
     grid = np.linspace(60_000.0, 175_000.0, 1600)
-    # Notch net rate: 1 below T*, (1-tau) at/above T*.
-    net = np.where(grid >= T_STAR, 1.0 - TAU_MAX, 1.0)
+    # Notch net rate: 1 up to T*, (1-wedge) above T*.
+    net = np.where(grid > T_STAR, 1.0 - VAT_FRACTION, 1.0)
     prof = iso_profit(grid, n_demo, e, net=net)
     # Split at the discontinuity so matplotlib does not bridge the jump.
-    below = grid < T_STAR
+    below = grid <= T_STAR
     axR.plot(grid[below] / 1000.0, prof[below] / 1000.0, color=PRIMARY, lw=2.4,
-             label="unregistered ($\\tau$=0)")
+             label="unregistered ($\\omega$=0)")
     axR.plot(grid[~below] / 1000.0, prof[~below] / 1000.0, color=ACCENT, lw=2.4,
-             label="registered ($\\tau$=0.20)")
+             label="registered ($\\omega$=1/6)")
     axR.axvspan(T_STAR / 1000.0, dom_hi / 1000.0, color=PALETTE[5], alpha=0.45,
                 label=f"dominated region (£{T_STAR/1000:.0f}k–£{dom_hi/1000:.0f}k)")
     axR.axvline(T_STAR / 1000.0, color="gray", ls="--", lw=1.4)
@@ -343,20 +343,20 @@ def build_report(flat, foc, soc, elim, notch):
     L = []
     L.append("Iso-elastic firm optimum — verification report")
     L.append("=" * 72)
-    L.append("Profit: pi(y;n) = (1-tau)*y - (n/(1+1/e))*(y/n)**(1+1/e)")
-    L.append("Closed form (flat rate): y* = n*(1-tau)**e ; frictionless y=n.")
+    L.append("Profit: pi(y;n) = (1-wedge)*y - (n/(1+1/e))*(y/n)**(1+1/e)")
+    L.append("Closed form (flat rate): y* = n*(1-wedge)**e ; frictionless y=n.")
     L.append("")
 
     # 1. Flat-rate optimum.
     L.append("1. FLAT-RATE OPTIMUM (numerical vs closed form)")
     L.append("-" * 72)
-    L.append(f"   {'e':>5} {'tau':>6} {'rel_grid':>12} {'rel_scalar':>12}"
+    L.append(f"   {'e':>5} {'wedge':>6} {'rel_grid':>12} {'rel_scalar':>12}"
              f" {'abs_grid(£)':>14} {'abs_scalar(£)':>15}")
     for key, v in flat.items():
         if not isinstance(key, tuple):
             continue
-        e, tau = key
-        L.append(f"   {e:>5} {tau:>6.2f} {v['rel_grid']:>12.2e}"
+        e, wedge = key
+        L.append(f"   {e:>5} {wedge:>6.4f} {v['rel_grid']:>12.2e}"
                  f" {v['rel_scalar']:>12.2e} {v['abs_grid']:>14.4f}"
                  f" {v['abs_scalar']:>15.4f}")
     L.append(f"   worst relative error across grid: {flat['worst_rel']:.2e}"
@@ -364,7 +364,7 @@ def build_report(flat, foc, soc, elim, notch):
     L.append("")
 
     # 2. FOC identity.
-    L.append("2. FOC / ELASTICITY IDENTITY  d ln y* / d ln(1-tau) = e")
+    L.append("2. FOC / ELASTICITY IDENTITY  d ln y* / d ln(1-wedge) = e")
     L.append("-" * 72)
     foc_ok = True
     for e, v in foc.items():
@@ -425,14 +425,14 @@ def build_report(flat, foc, soc, elim, notch):
         L.append("The iso-elastic profit function is WELL-BEHAVED. Under any flat")
         L.append("effective rate it has a SINGLE strictly-concave interior maximum")
         L.append("that the numerical optimisers recover to better than 1e-4 relative")
-        L.append("error against the closed form y* = n(1-tau)**e. The FOC reproduces")
-        L.append("the elasticity identity d ln y*/d ln(1-tau) = e exactly, and the")
+        L.append("error against the closed form y* = n(1-wedge)**e. The FOC reproduces")
+        L.append("the elasticity identity d ln y*/d ln(1-wedge) = e exactly, and the")
         L.append("frictionless limit y* -> n is recovered as e -> 0, so ability n is")
         L.append("the firm's undistorted turnover. Under the hard notch the geometry")
         L.append("is exactly Kleven-Waseem: profit is discontinuous at T*, the")
-        L.append("dominated region (£85,000, £106,250) is never optimally chosen, and")
-        L.append("the marginal buncher n_H(e) matches the paper's 112,795 / 127,382 /")
-        L.append("143,527 for e = 0.05 / 0.17 / 0.32.")
+        L.append("dominated region (£85,000, £102,000) is never optimally chosen, and")
+        L.append("the marginal buncher n_H(e) matches the paper's 108,038 / 120,839 /")
+        L.append("134,478 for e = 0.05 / 0.17 / 0.32.")
     else:
         L.append("One or more checks FAILED — see the per-section PASS/FAIL flags.")
     L.append("")

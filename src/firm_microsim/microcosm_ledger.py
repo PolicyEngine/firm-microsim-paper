@@ -94,6 +94,9 @@ class ParityTable:
     same_keys: bool
     values_equal: bool
     max_abs_numeric_diff: float | None
+    # Cells HMRC suppressed, which the paper's table leaves missing. They are
+    # not compared.
+    suppressed_cells_skipped: int = 0
 
 
 @dataclass(frozen=True)
@@ -116,6 +119,10 @@ class ParitySummary:
             if table.max_abs_numeric_diff is not None
         ]
         return max(diffs, default=0.0)
+
+    @property
+    def suppressed_cells_skipped(self) -> int:
+        return sum(table.suppressed_cells_skipped for table in self.tables)
 
 
 # Manually captured reference snapshots.
@@ -302,6 +309,11 @@ def format_comparison_report(
         interpretation_target_sentence = (
             "The target surface is not identical in this recompute, "
         )
+    if parity.suppressed_cells_skipped:
+        parity_sentence += (
+            f" Cells suppressed by HMRC are missing in the paper's tables: "
+            f"{parity.suppressed_cells_skipped} skipped."
+        )
     lines = [
         "# Populace/Ledger firm-generation comparison",
         "",
@@ -388,9 +400,19 @@ def provenance_payload(
             "tables_checked": len(parity.tables),
             "mismatched_tables": list(parity.mismatched_tables),
             "max_abs_numeric_diff": parity.max_abs_numeric_diff,
-            "tables": [asdict(table) for table in parity.tables],
+            "tables": [_table_payload(table) for table in parity.tables],
         },
     }
+
+
+def _table_payload(table: ParityTable) -> dict:
+    """The table as a dict; the skipped-cell count appears only when not zero,
+    so the pinned June 2026 record, made before the cells were left missing, keeps
+    its form."""
+    out = asdict(table)
+    if not table.suppressed_cells_skipped:
+        del out["suppressed_cells_skipped"]
+    return out
 
 
 def load_microcosm_source_data(facts_jsonl: Path):
@@ -552,6 +574,7 @@ def _compare_by_key(
     *,
     paper_filter_key: str | None = None,
 ) -> ParityTable:
+    import numpy as np
     import pandas as pd
 
     ledger = ledger_df[key_cols + value_cols].copy()
@@ -572,10 +595,18 @@ def _compare_by_key(
     same_keys = same_shape and ledger[key_cols].equals(paper[key_cols])
     max_abs = None
     values_equal = False
+    skipped = 0
     if same_shape and same_keys:
-        diff = (ledger[value_cols].astype(float) - paper[value_cols].astype(float)).abs()
-        max_abs = float(diff.to_numpy().max()) if diff.size else 0.0
-        values_equal = max_abs < 1e-9
+        ours = paper[value_cols].astype(float).to_numpy()
+        theirs = ledger[value_cols].astype(float).to_numpy()
+        # A cell missing in the paper's table was suppressed at source: skip it.
+        # A cell missing only in the Ledger is a real mismatch.
+        published = ~np.isnan(ours)
+        skipped = int((~published).sum())
+        missing_in_ledger = bool(np.isnan(theirs[published]).any())
+        diff = np.abs(theirs - ours)[published]
+        max_abs = float(np.nanmax(diff)) if np.isfinite(diff).any() else 0.0
+        values_equal = max_abs < 1e-9 and not missing_in_ledger
 
     return ParityTable(
         name=name,
@@ -584,6 +615,7 @@ def _compare_by_key(
         same_keys=bool(same_keys),
         values_equal=bool(values_equal),
         max_abs_numeric_diff=max_abs,
+        suppressed_cells_skipped=skipped,
     )
 
 

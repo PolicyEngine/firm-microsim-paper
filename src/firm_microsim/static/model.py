@@ -42,9 +42,9 @@ VINTAGE_BASE_GROWTH = {"2023-24": 1.0, "2024-25": 1.0310}
 
 # The deregistration threshold sits £2,000 below the registration threshold
 # (£83k/£85k to March 2024; £88k/£90k from April 2024). A registered firm may
-# deregister only if its turnover falls below the deregistration threshold, so
-# when the threshold rises the mechanically "released" band is
-# [old threshold, new threshold - gap): firms in the top £2,000 of the raised
+# deregister only if its turnover does not exceed the deregistration threshold,
+# so when the threshold rises the mechanically "released" band is
+# (old threshold, new threshold - gap]: firms in the top £2,000 of the raised
 # band stay registered.
 DEREGISTRATION_GAP = 2_000.0
 
@@ -123,17 +123,19 @@ class StaticVATModel:
         threshold: float,
         gap: float = DEREGISTRATION_GAP,
         retain_voluntary: bool = False,
+        unregistered_below_in_scope: bool = True,
     ) -> pd.Series:
         """Registration under a counterfactual ``threshold`` (£).
 
         With aged turnover ``y`` and the data-year threshold ``T0``, an
         in-scope firm is registered if
 
-        * ``y >= threshold`` (required under the counterfactual); or
-        * it was registered at the data year and ``y >= threshold - gap``
-          (cannot deregister: turnover is above the deregistration
-          threshold); or
-        * it is a baseline voluntary registrant with ``y < T0`` (never
+        * ``y > threshold`` (required: turnover has exceeded the threshold,
+          VATA 1994 Sch. 1 para 1(1)); or
+        * it was registered at the data year and ``y > threshold - gap``
+          (cannot deregister: turnover exceeds the deregistration threshold,
+          Sch. 1 para 4); or
+        * it is a baseline voluntary registrant with ``y <= T0`` (never
           required under either regime, so its status is unchanged); or
         * ``retain_voluntary`` and it is a baseline voluntary registrant
           (fixed-preference convention: a firm that chose registration below
@@ -148,13 +150,21 @@ class StaticVATModel:
         registration, so treating it as revealed preference
         (``retain_voluntary=True``) is reported as a sensitivity, not the
         headline.
+
+        ``unregistered_below_in_scope`` (default True) is the headline
+        convention that every below-threshold frame firm is in the VAT net and
+        becomes liable with certainty when a threshold reaches it. No official
+        source supports it. With False, firms not registered at the data year
+        never become liable, which gives the other end of the range.
         """
         y = df["turnover"]
         registered0 = df["mandatory"] | df["voluntary"]
-        reg = (y >= threshold) | (registered0 & (y >= threshold - gap))
-        reg = reg | (df["voluntary"] & (y < self.data_threshold))
+        reg = (y > threshold) | (registered0 & (y > threshold - gap))
+        reg = reg | (df["voluntary"] & (y <= self.data_threshold))
         if retain_voluntary:
             reg = reg | df["voluntary"]
+        if not unregistered_below_in_scope:
+            reg = reg & registered0
         return df["scope"] & reg
 
     def _revenue(self, df: pd.DataFrame, threshold: float, **kw) -> float:
@@ -164,13 +174,13 @@ class StaticVATModel:
 
     @staticmethod
     def _mandatory_base(df: pd.DataFrame, threshold: float) -> float:
-        """Weighted net VAT (£) of in-scope firms at or above ``threshold``.
+        """Weighted net VAT (£) of in-scope firms above ``threshold``.
 
         Excludes below-threshold voluntary remittances, whose model liability
         is not calibrated, so the figure is comparable to HMRC's
         above-threshold liability bands.
         """
-        mask = df["scope"] & (df["turnover"] >= threshold)
+        mask = df["scope"] & (df["turnover"] > threshold)
         return float((df["liab"].where(mask, 0.0) * df["weight"]).sum())
 
     def _vat_paying_firms(self, df: pd.DataFrame, threshold: float, **kw) -> float:
@@ -233,6 +243,7 @@ class StaticVATModel:
         year: str = "2025-26",
         thresholds: list | None = None,
         baseline: int = POLICY_THRESHOLD,
+        unregistered_below_in_scope: bool = True,
     ) -> pd.DataFrame:
         """Revenue (£m) and VAT-paying-firm (000s) changes vs ``baseline``.
 
@@ -240,20 +251,23 @@ class StaticVATModel:
         threshold draws in-scope, not-yet-registered firms in (positive);
         raising it releases in-scope registered firms (negative). Turnover and
         liability are aged to the fiscal year by the same nominal-growth
-        factor, so membership is evaluated on aged turnover.
+        factor, so membership is evaluated on aged turnover. Every row that
+        lowers the threshold rests on ``unregistered_below_in_scope`` (see
+        :meth:`_registered`); with False those rows are zero.
         """
+        kw = dict(unregistered_below_in_scope=unregistered_below_in_scope)
         thresholds = thresholds or SWEEP_THRESHOLDS
         df = self._aged(self._growth(year))
-        base_revenue = self._revenue(df, baseline)
-        base_firms = self._vat_paying_firms(df, baseline)
+        base_revenue = self._revenue(df, baseline, **kw)
+        base_firms = self._vat_paying_firms(df, baseline, **kw)
 
         rows = []
         for t in thresholds:
             rows.append(
                 {
                     "threshold_k": t / 1000.0,
-                    "revenue_change_m": (self._revenue(df, t) - base_revenue) / 1e6,
-                    "firms_change_k": (self._vat_paying_firms(df, t) - base_firms) / 1000.0,
+                    "revenue_change_m": (self._revenue(df, t, **kw) - base_revenue) / 1e6,
+                    "firms_change_k": (self._vat_paying_firms(df, t, **kw) - base_firms) / 1000.0,
                 }
             )
         return pd.DataFrame(rows)
@@ -263,6 +277,7 @@ class StaticVATModel:
         gap: float = DEREGISTRATION_GAP,
         retention: float = 0.0,
         retain_voluntary: bool = False,
+        unregistered_below_in_scope: bool = True,
     ) -> pd.DataFrame:
         """£85k→£90k anchor-reform impact (£m) per year: model vs HMRC.
 
@@ -271,11 +286,13 @@ class StaticVATModel:
         ``retention`` scales the released liability by ``1 - retention`` (a
         share of released firms assumed to stay registered voluntarily, e.g.
         the Liu et al. 43%). ``retain_voluntary`` applies the fixed-preference
-        convention of :meth:`_registered`.
+        convention of :meth:`_registered`, and
+        ``unregistered_below_in_scope=False`` drops firms not registered at
+        the data year.
 
         Simple band-sum on the loaded vintage. Use the £85k (2023-24) vintage —
         the basis HMRC actually had at the 6 March 2024 costing (the threshold
-        was still £85k until 1 April 2024). There the affected [baseline, £90k)
+        was still £85k until 1 April 2024). There the affected (baseline, £90k]
         firms sit ABOVE the £85k registration threshold, so the band is cleanly
         populated with in-scope registered firms. Each year's impact is the
         revenue under the £90k policy minus revenue under that year's
@@ -289,12 +306,16 @@ class StaticVATModel:
             df = self._aged(self._growth(fy["year"]))
             base_t, pol_t = float(fy["baseline"]), float(fy["policy"])
             # Revenue under each regime from the same registration rule:
-            # in-scope firms at/above the regime's threshold, data-year
+            # in-scope firms above the regime's threshold, data-year
             # registrants retained down to its deregistration threshold,
             # voluntary registrants throughout. Differencing the two regimes
             # handles both the release years and the 2028-29 sign flip.
             liab_w = df["liab"] * df["weight"]
-            kw = dict(gap=gap, retain_voluntary=retain_voluntary)
+            kw = dict(
+                gap=gap,
+                retain_voluntary=retain_voluntary,
+                unregistered_below_in_scope=unregistered_below_in_scope,
+            )
             r_policy = float(liab_w[self._registered(df, pol_t, **kw)].sum())
             r_base = float(liab_w[self._registered(df, base_t, **kw)].sum())
             pe_impact = (r_policy - r_base) / 1e6

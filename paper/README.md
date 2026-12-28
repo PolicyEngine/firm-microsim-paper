@@ -31,10 +31,7 @@ deployment is:
 
 <https://firm-microsim-paper.vercel.app/>
 
-For direct LaTeX debugging, `main.tex` is kept as a thin wrapper around the same
-shared inputs:
-
-```bash
-cd paper
-latexmk -lualatex -interaction=nonstopmode -halt-on-error main.tex
-```
+`main.tex` is a thin wrapper around the same inputs. From the repository root,
+`make paper` builds `paper/main.pdf` with latexmk (LuaLaTeX) or, if that is not
+installed, with tectonic. `make check-pdf` then fails if a pound sign printed as
+a dollar sign or a reference is unresolved.

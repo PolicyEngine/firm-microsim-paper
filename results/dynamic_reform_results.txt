@@ -1,5 +1,5 @@
 Iso-elastic (Kleven-Waseem) dynamic VAT-notch simulator — reform results
-vintage=2023-24  T*=£85,000  tau_max=0.20  reduced-rate band top=£105,000  taper top=£141,667
+vintage=2023-24  T*=£85,000  standard rate=0.20  VAT fraction of receipts=0.1667  reduced-rate band top=£105,000  taper top=£127,500
 Repo-generated baseline registered VAT base = £175.105bn.
 A SINGLE turnover elasticity e governs the response. The behavioural cost is
 now a defensible e-SENSITIVITY RANGE over e in {0.05,0.17,0.32} (headline 0.17).
@@ -11,20 +11,25 @@ Liabilities are in-scope only: out-of-scope (PAYE-only/exempt) enterprises remit
 Marginal buncher n_H(e, delta) [analytic; £]. delta = deductible-input
 share: it scales revenue but not own-factor cost, so n_H rises with delta;
 delta=0 is the turnover-tax solve, 0.6 the population mean input share.
-  e=0.05  n_H(delta=0)=£ 112.8k  dy*=£ 27.8k   n_H(delta=0.4)=£ 115.7k   n_H(delta=0.6)=£ 118.1k
-  e=0.17  n_H(delta=0)=£ 127.4k  dy*=£ 42.4k   n_H(delta=0.4)=£ 138.9k   n_H(delta=0.6)=£ 148.9k
-  e=0.32  n_H(delta=0)=£ 143.5k  dy*=£ 58.5k   n_H(delta=0.4)=£ 169.0k   n_H(delta=0.6)=£ 192.4k
+  e=0.05  n_H(delta=0)=£ 108.0k  dy*=£ 23.0k   n_H(delta=0.4)=£ 110.8k   n_H(delta=0.6)=£ 113.1k
+  e=0.17  n_H(delta=0)=£ 120.8k  dy*=£ 35.8k   n_H(delta=0.4)=£ 131.8k   n_H(delta=0.6)=£ 141.2k
+  e=0.32  n_H(delta=0)=£ 134.5k  dy*=£ 49.5k   n_H(delta=0.4)=£ 158.4k   n_H(delta=0.6)=£ 180.3k
+
+Turnover response factors, ((1-omega f1)/(1-omega))^e - 1, omega = 1/6:
+  e=0.05  released firm +0.92%   10% band firm +0.48%   15% band firm +0.24%
+  e=0.17  released firm +3.15%   10% band firm +1.63%   15% band firm +0.83%
+  e=0.32  released firm +6.01%   10% band firm +3.10%   15% band firm +1.57%
 
 Reform costs (change vs £85k-notch baseline):
   reform                              static      e=0.05      e=0.17      e=0.32    #reopt(e=0.17)    near-thr Δ
-  Raise threshold to £100k        £    -742m  £    -742m  £    -742m  £    -742m         114,418            +0
-  Graduated taper (£85k→£141.7k, monotone)£   -1406m           —           —           —
-  Flat 50% marginal taper (£85k→£141.7k)£    -968m           —           —           —
-  Reduced rate 10% (£85k–£105k)   £    -446m  £    -444m  £    -437m  £    -430m         136,084            +0
-  Reduced rate 15% (£85k–£105k)   £    -223m  £    -221m  £    -216m  £    -210m         136,084            +0
+  Raise threshold to £100k        £    -742m  £    -742m  £    -742m  £    -742m         114,416            +0
+  Graduated taper (£85k→£127.5k, monotone)£   -1106m           —           —           —
+  Flat 50% marginal taper (£85k→£127.5k)£    -784m           —           —           —
+  Reduced rate 10% (£85k–£105k)   £    -446m  £    -444m  £    -439m  £    -433m         136,082            +0
+  Reduced rate 15% (£85k–£105k)   £    -223m  £    -221m  £    -218m  £    -213m         136,082            +0
 
 Reading: the raise row is flat in e by construction of the region-confined solve
 (released firms leave the base; no other firm's rate changes). Reduced-rate bands
-get cheaper as e rises: band firms scale turnover up by ((1-tau f1)/(1-tau f0))^e,
+get cheaper as e rises: band firms scale turnover up by ((1-omega f1)/(1-omega f0))^e,
 widening the taxed base. The tapers have no behavioural row: their rate varies
 continuously with turnover, outside the region-confined flat-rate solve.
