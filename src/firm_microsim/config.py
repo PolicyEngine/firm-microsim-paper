@@ -61,39 +61,39 @@ RESULTS_DIR.mkdir(exist_ok=True)
 # :meth:`Config.for_vintage`. Each vintage pins its own VAT threshold.
 #
 #   * "2023-24" — baseline matching the paper; £85k registration threshold.
-#   * "2024-25" — ONS 2025 + HMRC 2024-25; £90k threshold.
+#   * "2024-25" — ONS 2026 + HMRC 2024-25; £90k threshold.
 #
 # Each vintage also names its sources: the HMRC data year, the HMRC release it
 # is read from (year and month of publication), and the ONS edition. To rebase a
 # vintage, change its key here, run the extracts (scripts/etl_*.py) and rebuild.
-#   * 2023-24 on HMRC's revised figures: "hmrc_release": "2025-12".
-#   * 2024-25 on the ONS 2026 edition: add ukbusinessworkbook2026.xlsx to
-#     data/raw/ons/ and set "ons_edition": "2026".
+# Until December 2026 the paper used hmrc_release "2024-11" for 2023-24 and
+# ons_edition "2025" for 2024-25; both still load.
 VINTAGES: Dict[str, Dict[str, Any]] = {
     "2023-24": {
         "threshold": 85.0,
         "hmrc_year": "2023-24",
-        "hmrc_release": "2024-11",
+        "hmrc_release": "2025-12",
         "ons_edition": "2024",
     },
     "2024-25": {
         "threshold": 90.0,
         "hmrc_year": "2024-25",
         "hmrc_release": "2025-12",
-        "ons_edition": "2025",
+        "ons_edition": "2026",
     },
 }
 
 # Directory under data/processed/ for each (HMRC data year, HMRC release).
 HMRC_SOURCES: Dict[tuple[str, str], str] = {
     # Provisional 2023-24 figures, first published 6 November 2024.
-    ("2023-24", "2024-11"): "2023-24",
+    ("2023-24", "2024-11"): "archive/2023-24_provisional_2024-11",
     # Revised 2023-24 figures, from the release of 3 December 2025.
-    ("2023-24", "2025-12"): "2023-24_revised_2025-12",
+    ("2023-24", "2025-12"): "2023-24",
     ("2024-25", "2025-12"): "2024-25",
 }
 
-# Directory under data/processed/ for each ONS UK Business edition.
+# Directory under data/processed/ for each ONS UK Business edition. The
+# directory names are the vintages the 2024 and 2025 editions first served.
 ONS_SOURCES: Dict[str, str] = {
     "2024": "2023-24",
     "2025": "2024-25",
