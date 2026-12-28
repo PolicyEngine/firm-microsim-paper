@@ -1,0 +1,90 @@
+SIC Code,Description,0-4,5-9,10-19,20-49,50-99,100-249,250+,Total
+01,Crop and animal production; hunting and related service activities,115980,10610,3170,1115,365,160,100,131500
+02,Forestry and logging,4300,480,185,65,15,5,0,5050
+03,Fishing and aquaculture,3495,255,105,15,5,5,5,3885
+05,Mining of coal and lignite,0,0,0,0,0,0,0,0
+06,Extraction of crude petroleum and natural gas,70,10,10,0,5,5,15,115
+07,Mining of metal ores,0,0,0,0,0,0,0,0
+08,Other mining and quarrying,400,115,80,60,20,20,5,700
+09,Mining support service activities,260,35,10,25,15,5,15,365
+10,Manufacture of food products,5030,1490,1170,850,390,295,260,9485
+11,Manufacture of beverages,1695,375,245,155,70,25,35,2600
+12,Manufacture of tobacco products,0,0,0,0,0,0,0,0
+13,Manufacture of textiles,2655,670,415,260,105,45,20,4170
+14,Manufacture of wearing apparel,2420,420,220,120,40,10,5,3235
+15,Manufacture of leather and related products,365,70,45,25,15,5,5,530
+16,Manufacture of wood and of products of wood and cork; except furniture; manufacture of articles of straw and plaiting materials,7625,1225,660,400,135,55,25,10125
+17,Manufacture of paper and paper products,645,145,155,180,105,65,35,1330
+18,Printing and reproduction of recorded media,6715,1370,595,365,115,70,30,9260
+19,Manufacture of coke and refined petroleum products,30,10,0,15,10,5,10,80
+20,Manufacture of chemicals and chemical products,1755,395,285,300,190,135,70,3130
+21,Manufacture of basic pharmaceutical products and pharmaceutical preparations,360,55,35,40,30,30,60,610
+22,Manufacture of rubber and plastic products,2145,900,660,630,360,210,90,4995
+23,Manufacture of other non-metallic mineral products,2235,695,435,325,125,70,45,3930
+24,Manufacture of basic metals,1015,250,170,180,85,55,35,1790
+25,Manufacture of fabricated metal products; except machinery and equipment,12640,3420,2455,1765,620,260,75,21235
+26,Manufacture of computer; electronic and optical products,2990,710,455,460,235,145,60,5055
+27,Manufacture of electrical equipment,1530,420,340,340,180,85,45,2940
+28,Manufacture of machinery and equipment n.e.c.,3770,1065,705,680,370,180,100,6870
+29,Manufacture of motor vehicles; trailers and semi-trailers,2350,400,220,180,130,95,70,3445
+30,Manufacture of other transport equipment,1290,200,100,70,65,55,60,1840
+31,Manufacture of furniture,4235,985,575,385,160,80,25,6445
+32,Other manufacturing,6825,1420,590,350,135,75,35,9430
+33,Repair and installation of machinery and equipment,12575,1550,820,375,130,80,65,15595
+35,Electricity; gas; steam and air conditioning supply,5880,560,255,80,45,25,40,6885
+36,Water collection; treatment and supply,35,10,5,15,10,5,20,100
+37,Sewerage,875,205,100,95,15,10,0,1300
+38,Waste collection; treatment and disposal activities; materials recovery,3885,905,630,445,160,95,60,6180
+39,Remediation activities and other waste management services,870,185,105,75,15,5,0,1255
+41,Construction of buildings,110365,8255,3145,1210,395,165,95,123630
+42,Civil engineering,18545,2210,1005,625,240,130,85,22840
+43,Specialised construction activities,211995,21035,8345,3710,855,315,125,246380
+45,Wholesale and retail trade and repair of motor vehicles and motorcycles,64475,13555,4310,1510,460,265,210,84785
+46,Wholesale trade; except of motor vehicles and motorcycles,68300,14705,9235,5370,1895,855,490,100850
+47,Retail trade; except of motor vehicles and motorcycles,161190,33595,13460,5445,1295,485,460,215930
+49,Land transport and transport via pipelines,53800,5255,3015,1735,625,270,185,64885
+50,Water transport,1110,165,75,60,20,10,10,1450
+51,Air transport,715,45,30,30,10,20,20,870
+52,Warehousing and support activities for transportation,12225,1800,1015,860,410,255,180,16745
+53,Postal and courier activities,33475,1110,385,165,55,30,25,35245
+55,Accommodation,12805,2905,2270,2170,1035,435,200,21820
+56,Food and beverage service activities,82540,38290,24420,10965,1595,545,495,158850
+58,Publishing activities,9995,1180,680,435,160,65,50,12565
+59,Motion picture; video and television programme production; sound recording and music publishing activities,33155,1380,740,400,160,85,45,35965
+60,Programming and broadcasting activities,1910,135,50,25,10,15,20,2165
+61,Telecommunications,6090,625,350,310,155,105,70,7705
+62,Computer programming; consultancy and related activities,106675,7640,4590,3050,1195,525,315,123990
+63,Information service activities,6500,690,460,260,105,55,45,8115
+64,Financial service activities; except insurance and pension funding,22205,1255,505,315,180,120,160,24740
+65,Insurance; reinsurance and pension funding; except compulsory social security,4975,130,80,65,25,20,70,5365
+66,Activities auxiliary to financial services and insurance activities,22165,3415,1605,770,465,265,215,28900
+68,Real estate activities,110915,12095,4895,1290,385,220,240,130040
+69,Legal and accounting activities,58435,8465,4320,2165,745,415,315,74860
+70,Activities of head offices; management consultancy activities,144990,8495,4480,2275,855,340,225,161660
+71,Architectural and engineering activities; technical testing and analysis,68160,6375,3370,1980,705,310,190,81090
+72,Scientific research and development,3915,750,555,385,175,100,95,5975
+73,Advertising and market research,21320,1840,1130,740,310,120,110,25570
+74,Other professional; scientific and technical activities,66600,4825,2115,905,260,70,30,74805
+75,Veterinary activities,2125,645,605,300,75,30,20,3800
+77,Rental and leasing activities,13675,2280,1225,685,235,125,75,18300
+78,Employment activities,20880,3100,2380,1705,1155,585,455,30260
+79,Travel agency; tour operator and other reservation service and related activities,7730,1030,455,260,130,70,35,9710
+80,Security and investigation activities,8330,1110,750,555,270,175,95,11285
+81,Services to buildings and landscape activities,42375,6895,3425,1625,620,330,300,55570
+82,Office administrative; office support and other business support activities,79675,7355,3770,1630,605,285,230,93550
+84,Public administration and defence; compulsory social security,6685,565,220,135,50,55,440,8150
+85,Education,33605,6150,4385,2785,1605,1485,1730,51745
+86,Human health activities,51460,8085,6665,4220,1340,420,500,72690
+87,Residential care activities,3620,1395,2185,2845,1675,710,445,12875
+88,Social work activities without accommodation,14980,7795,7020,4170,1545,640,355,36505
+90,Creative; arts and entertainment activities,31350,1715,775,350,150,80,30,34450
+91,Libraries; archives; museums and other cultural activities,1025,320,235,225,140,85,55,2085
+92,Gambling and betting activities,380,180,115,90,40,35,25,865
+93,Sports activities and amusement and recreation activities,27980,5560,3690,2375,680,290,230,40805
+94,Activities of membership organisations,15305,4155,1875,925,310,150,95,22815
+95,Repair of computers and personal and household goods,7975,830,285,140,40,20,15,9305
+96,Other personal service activities,71605,12120,3910,990,235,75,35,88970
+97,Activities of households as employers of domestic personnel,0,0,0,0,0,0,0,0
+98,Undifferentiated goods- and services-producing activities of private households for own use,0,0,0,0,0,0,0,0
+99,Activities of extraterritorial organisations and bodies,0,0,0,0,0,0,0,0
+,Total,2179250,305115,160610,85675,30150,14725,11460,2786985

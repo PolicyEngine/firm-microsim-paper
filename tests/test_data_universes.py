@@ -36,10 +36,11 @@ def _sic_rows(path: Path) -> pd.DataFrame:
     return df[~df["Description"].str.contains("Total", na=False) & df["SIC Code"].notna()]
 
 
-@pytest.mark.parametrize("vintage", sorted(VINTAGES))
-def test_employment_and_turnover_tables_agree_to_rounding(vintage: str) -> None:
-    emp = _sic_rows(PROCESSED_DATA_DIR / vintage / "ons_firm_employment.csv")
-    turn = _sic_rows(PROCESSED_DATA_DIR / vintage / "ons_firm_turnover.csv")
+@pytest.mark.parametrize("edition", sorted(ONS_SOURCES))
+def test_employment_and_turnover_tables_agree_to_rounding(edition: str) -> None:
+    directory = PROCESSED_DATA_DIR / ONS_SOURCES[edition]
+    emp = _sic_rows(directory / "ons_firm_employment.csv")
+    turn = _sic_rows(directory / "ons_firm_turnover.csv")
     assert len(emp) == len(turn) == 88
     # ONS rounds cells independently to the nearest 5: per-SIC totals may
     # differ by a few units, never by the local-unit/enterprise gap (~15%).
@@ -120,7 +121,7 @@ def test_extract_scripts_write_where_the_config_reads() -> None:
     assert written.items() <= HMRC_SOURCES.items()
     # The provisional 2023-24 tables are the only ones without an extract.
     assert HMRC_SOURCES.keys() - written.keys() == {("2023-24", PROVISIONAL)}
-    assert {e: d for e, (_, d) in ons.EDITIONS.items()} == ONS_SOURCES
+    assert {e: i["directory"] for e, i in ons.EDITIONS.items()} == ONS_SOURCES
 
 
 # ---------------------------------------------------------------------------

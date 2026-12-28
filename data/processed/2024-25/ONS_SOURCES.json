@@ -1,0 +1,17 @@
+{
+  "publisher": "Office for National Statistics",
+  "title": "UK Business, activity, size and location, 2025",
+  "workbook": "data/raw/ons/ukbusinessworkbook2025new.xlsx",
+  "sha256": "5e51666eb97e6170051154aa09181fc785558712fa66816d2590aef998a09b6b",
+  "release_date": "24th September 2025",
+  "turnover_financial_year": "2023/2024",
+  "extracted_by": "scripts/etl_ons_tables.py",
+  "files": {
+    "ons_firm_turnover.csv": {
+      "sheet": "Table 8"
+    },
+    "ons_firm_employment.csv": {
+      "sheet": "Table 3"
+    }
+  }
+}
