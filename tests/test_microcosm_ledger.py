@@ -211,8 +211,9 @@ def test_suppressed_cells_are_skipped_and_counted(
 def test_descriptive_figures_follow_the_source_switch(monkeypatch) -> None:
     from firm_microsim import config, figures
 
-    labels, provisional = figures._load_hmrc_bands("2023-24", "£85k")
-    monkeypatch.setitem(config.VINTAGES["2023-24"], "hmrc_release", "2025-12")
-    _, revised = figures._load_hmrc_bands("2023-24", "£85k")
+    assert config.VINTAGES["2023-24"]["hmrc_release"] == "2025-12"
+    labels, revised = figures._load_hmrc_bands("2023-24", "£85k")
+    monkeypatch.setitem(config.VINTAGES["2023-24"], "hmrc_release", "2024-11")
+    _, provisional = figures._load_hmrc_bands("2023-24", "£85k")
     assert labels[1] == "£1-£85k"
     assert (provisional[1], revised[1]) == (678.35, 671.1)
