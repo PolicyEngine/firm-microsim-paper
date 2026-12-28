@@ -6,7 +6,7 @@ and recomputes, on each build, the headline numbers the paper quotes:
 
   * excess mass E and b_llat (default estimator settings),
   * the raise-to-100k cost (direct band-sum of (85k, 100k] liability),
-  * the graduated-taper cost (shared dynamic schedule code, static mode),
+  * the linear-taper cost, on the statutory base (shared dynamic schedule code, static mode),
   * the registered VAT base (> 85k).
 
 The paper reports point estimates with no standard errors (the construction

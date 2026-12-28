@@ -738,13 +738,13 @@ def build_reforms():
     return {
         "raise100k": (make_schedule_raise(100_000.0),
                       "Raise threshold to £100k"),
-        "taper": (schedule_taper, "Graduated taper (£85k→£127.5k, monotone)"),
+        "taper": (schedule_taper, "Linear taper (£85k→£127.5k)"),
         "taper_flat50": (make_schedule_taper_flat(0.5),
-                         "Flat 50% marginal taper (£85k→£127.5k)"),
+                         "Constant 50% taper (£85k→£127.5k)"),
         "rate10": (make_schedule_reduced_rate(0.10),
-                   "Reduced rate 10% (£85k–£105k)"),
+                   "10% relief band (£85k–£105k)"),
         "rate15": (make_schedule_reduced_rate(0.15),
-                   "Reduced rate 15% (£85k–£105k)"),
+                   "15% relief band (£85k–£105k)"),
     }
 
 

@@ -62,7 +62,8 @@ from firm_microsim.bunching.model import (
     bin_index,
     in_range_mask,
 )
-from firm_microsim.config import SYNTHETIC_DATA_DIR, RESULTS_DIR, VINTAGES
+from firm_microsim.config import RESULTS_DIR, SYNTHETIC_DATA_DIR, VINTAGES, Config
+from firm_microsim.data_loader import load_data
 
 VINTAGE = "2023-24"
 T_STAR = float(VINTAGES[VINTAGE]["threshold"])  # 85.0
@@ -194,7 +195,8 @@ def rebuild_placebo_b() -> None:
         rows.append({"label": label, **{k: (bool(r[k]) if k == "y_R_censored" else float(r[k]))
                                         for k in _STATS}})
     REBUILD_JSON.write_text(json.dumps(
-        {"provenance": "rebuilt with this version of the code", "rows": rows}, indent=2) + "\n")
+        {"provenance": "rebuilt with this version of the code, on HMRC release "
+                       + VINTAGES[VINTAGE]["hmrc_release"], "rows": rows}, indent=2) + "\n")
 
 
 def main(rebuild: bool = False) -> None:
@@ -238,6 +240,8 @@ def main(rebuild: bool = False) -> None:
     stored = json.loads(REBUILD_JSON.read_text()) if REBUILD_JSON.exists() else None
 
     # --- Write results ----------------------------------------------------
+    bands = load_data(Config.for_vintage(VINTAGE)).hmrc_bands
+    below, above = bands["£1_to_Threshold"], bands["£Threshold_to_£150k"]
     lines = []
     lines.append("PLACEBO BUNCHING TEST — £85k UK VAT threshold (vintage 2023-24)")
     lines.append("=" * 70)
@@ -246,9 +250,9 @@ def main(rebuild: bool = False) -> None:
     lines.append("------")
     lines.append(
         "The HMRC turnover-band targets are coarse: one count for <= £85k\n"
-        "(£1_to_Threshold = 678,350) and one for £85k-£150k\n"
-        "(£Threshold_to_£150k = 305,320). Their average per-£1k densities differ\n"
-        "(7,981 vs 4,697 firms/£1k), so the calibration target ITSELF contains a\n"
+        f"(£1_to_Threshold = {below:,.0f}) and one for £85k-£150k\n"
+        f"(£Threshold_to_£150k = {above:,.0f}). Their average per-£1k densities differ\n"
+        f"({below / T_STAR:,.0f} vs {above / (150.0 - T_STAR):,.0f} firms/£1k), so the calibration target ITSELF contains a\n"
         "density step at exactly £85k. The generator has no firm location-choice,\n"
         "so any density discontinuity is inherited from this target.\n"
     )

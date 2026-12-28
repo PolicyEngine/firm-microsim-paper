@@ -79,7 +79,7 @@ def main(argv=None):
     lines.append("Iso-elastic (Kleven-Waseem) dynamic VAT-notch simulator — reform results")
     lines.append(f"vintage={args.vintage}  T*=£85,000  standard rate=0.20  "
                  f"VAT fraction of receipts={VAT_FRACTION:.4f}  "
-                 f"reduced-rate band top=£105,000  taper top=£{TAPER_WIDE_TOP:,.0f}")
+                 f"relief band top=£105,000  taper top=£{TAPER_WIDE_TOP:,.0f}")
     lines.append(f"Repo-generated baseline registered VAT base = £{base_bn:,.3f}bn.")
     lines.append("A SINGLE turnover elasticity e governs the response. The "
                  "behavioural cost is")
@@ -119,7 +119,7 @@ def main(argv=None):
 
     # --- Results table: static + behavioural(e) per reform. -----------------
     lines.append("\nReform costs (change vs £85k-notch baseline):")
-    hdr = (f"  {'reform':<32}{'static':>10}"
+    hdr = (f"  {'reform':<34}{'static':>10}"
            + "".join(f"{'e=' + str(e):>12}" for e in elasticities)
            + f"{'#reopt(e=' + str(E_HEADLINE) + ')':>18}"
            + f"{'near-thr Δ':>14}")
@@ -135,7 +135,7 @@ def main(argv=None):
             for e in elasticities:
                 beh[e] = reform_revenue(df, sched, e, behavioural=True)
 
-        cells = f"  {label:<32}£{rs['d_rev']/1e6:>+8.0f}m"
+        cells = f"  {label:<34}£{rs['d_rev']/1e6:>+8.0f}m"
         for e in elasticities:
             if e in beh:
                 cells += f"  £{beh[e]['d_rev']/1e6:>+8.0f}m"
@@ -157,7 +157,7 @@ def main(argv=None):
     lines.append("Reading: the raise row is flat in e by construction of the "
                  "region-confined solve")
     lines.append("(released firms leave the base; no other firm's rate changes). "
-                 "Reduced-rate bands")
+                 "Relief bands")
     lines.append("get cheaper as e rises: band firms scale turnover up by "
                  "((1-omega f1)/(1-omega f0))^e,")
     lines.append("widening the taxed base. The tapers have no behavioural row: "

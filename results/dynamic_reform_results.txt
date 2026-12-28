@@ -1,5 +1,5 @@
 Iso-elastic (Kleven-Waseem) dynamic VAT-notch simulator — reform results
-vintage=2023-24  T*=£85,000  standard rate=0.20  VAT fraction of receipts=0.1667  reduced-rate band top=£105,000  taper top=£127,500
+vintage=2023-24  T*=£85,000  standard rate=0.20  VAT fraction of receipts=0.1667  relief band top=£105,000  taper top=£127,500
 Repo-generated baseline registered VAT base = £173.244bn.
 A SINGLE turnover elasticity e governs the response. The behavioural cost is
 now a defensible e-SENSITIVITY RANGE over e in {0.05,0.17,0.32} (headline 0.17).
@@ -21,15 +21,15 @@ Turnover response factors, ((1-omega f1)/(1-omega))^e - 1, omega = 1/6:
   e=0.32  released firm +6.01%   10% band firm +3.10%   15% band firm +1.57%
 
 Reform costs (change vs £85k-notch baseline):
-  reform                              static      e=0.05      e=0.17      e=0.32    #reopt(e=0.17)    near-thr Δ
-  Raise threshold to £100k        £    -746m  £    -746m  £    -746m  £    -746m         114,451            +0
-  Graduated taper (£85k→£127.5k, monotone)£   -1110m           —           —           —
-  Flat 50% marginal taper (£85k→£127.5k)£    -787m           —           —           —
-  Reduced rate 10% (£85k–£105k)   £    -448m  £    -446m  £    -441m  £    -435m         135,822            +0
-  Reduced rate 15% (£85k–£105k)   £    -224m  £    -222m  £    -219m  £    -214m         135,822            +0
+  reform                                static      e=0.05      e=0.17      e=0.32    #reopt(e=0.17)    near-thr Δ
+  Raise threshold to £100k          £    -746m  £    -746m  £    -746m  £    -746m         114,451            +0
+  Linear taper (£85k→£127.5k)       £   -1110m           —           —           —
+  Constant 50% taper (£85k→£127.5k) £    -787m           —           —           —
+  10% relief band (£85k–£105k)      £    -448m  £    -446m  £    -441m  £    -435m         135,822            +0
+  15% relief band (£85k–£105k)      £    -224m  £    -222m  £    -219m  £    -214m         135,822            +0
 
 Reading: the raise row is flat in e by construction of the region-confined solve
-(released firms leave the base; no other firm's rate changes). Reduced-rate bands
+(released firms leave the base; no other firm's rate changes). Relief bands
 get cheaper as e rises: band firms scale turnover up by ((1-omega f1)/(1-omega f0))^e,
 widening the taxed base. The tapers have no behavioural row: their rate varies
 continuously with turnover, outside the region-confined flat-rate solve.
