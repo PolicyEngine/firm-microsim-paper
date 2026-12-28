@@ -538,7 +538,11 @@ def _conventions(c: Manifest) -> None:
     both = [(float(a), float(b)) for a, b in re.findall(r"^  20\d\d-\d\d\s+(-?[\d.]+)\s+(-?[\d.]+)$", block, re.M)]
     if [a for a, _ in both] != act:
         raise ValueError("the table row no longer rests on 'none ever liable'; the text says that it does")
-    liable = [b for _, b in both]
+    # The report prints one decimal; the unrounded values decide the last digit.
+    exact = json.loads(_read("engine_crosscheck_provenance.json"))["results"]["anchor"]
+    if any(abs(r["engine_statutory_all_m"] - b) > 0.051 for r, (_, b) in zip(exact, both)):
+        raise ValueError("the cross-check report and its provenance file disagree")
+    liable = [round(r["engine_statutory_all_m"], 3) for r in exact]
     if [round(a) for a, b in zip(act, liable) if round(a) != round(b)] != [round(act[2])]:
         raise ValueError("past liability moves a year other than 2026-27; the text says only that one")
     c.add("anchor_past_liability", art, "both histories, 2026-27", [act[2], liable[2]],

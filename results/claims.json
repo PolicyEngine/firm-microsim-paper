@@ -2086,7 +2086,7 @@
     "pattern": "both histories, 2026-27",
     "value": [
       -217.3,
-      -230.5
+      -230.511
     ],
     "tex": "2026--27: $-\\pounds217$m if no firm",
     "tex_file": "paper/Sections/static.tex",
@@ -2097,8 +2097,8 @@
     "key": "anchor_past_liability_all",
     "artifact": "engine_crosscheck.txt",
     "pattern": "all had been liable, 2026-27",
-    "value": -230.5,
-    "tex": "$-\\pounds230$m if all had been",
+    "value": -230.511,
+    "tex": "$-\\pounds231$m if all had been",
     "tex_file": "paper/Sections/static.tex",
     "note": "",
     "carried_forward": ""
