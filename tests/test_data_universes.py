@@ -36,10 +36,11 @@ def _sic_rows(path: Path) -> pd.DataFrame:
     return df[~df["Description"].str.contains("Total", na=False) & df["SIC Code"].notna()]
 
 
-@pytest.mark.parametrize("vintage", sorted(VINTAGES))
-def test_employment_and_turnover_tables_agree_to_rounding(vintage: str) -> None:
-    emp = _sic_rows(PROCESSED_DATA_DIR / vintage / "ons_firm_employment.csv")
-    turn = _sic_rows(PROCESSED_DATA_DIR / vintage / "ons_firm_turnover.csv")
+@pytest.mark.parametrize("edition", sorted(ONS_SOURCES))
+def test_employment_and_turnover_tables_agree_to_rounding(edition: str) -> None:
+    directory = PROCESSED_DATA_DIR / ONS_SOURCES[edition]
+    emp = _sic_rows(directory / "ons_firm_employment.csv")
+    turn = _sic_rows(directory / "ons_firm_turnover.csv")
     assert len(emp) == len(turn) == 88
     # ONS rounds cells independently to the nearest 5: per-SIC totals may
     # differ by a few units, never by the local-unit/enterprise gap (~15%).
@@ -88,15 +89,24 @@ def test_switching_hmrc_release_is_one_key(monkeypatch) -> None:
     assert provisional.ons_total == revised.ons_total
 
 
+def test_baseline_sources() -> None:
+    """The paper's baseline: HMRC's December 2025 release and, for 2024-25,
+    the ONS edition whose turnover refers to the same year."""
+    assert VINTAGES["2023-24"]["hmrc_release"] == VINTAGES["2024-25"]["hmrc_release"] == REVISED
+    assert load_data(Config.for_vintage("2023-24")).hmrc_bands["£1_to_Threshold"] == 671_100
+    assert load_data(Config.for_vintage("2024-25")).ons_total == 2_786_980
+
+
 def test_release_can_be_set_for_one_run() -> None:
-    cfg = Config.for_vintage("2023-24", hmrc_release=REVISED)
-    assert load_data(cfg).hmrc_bands["£1_to_Threshold"] == 671_100
+    cfg = Config.for_vintage("2023-24", hmrc_release=PROVISIONAL)
+    assert load_data(cfg).hmrc_bands["£1_to_Threshold"] == 678_350
     # It survives replace(), which generate() uses for its overrides.
     assert replace(cfg, seed=7).hmrc_dir == cfg.hmrc_dir
 
 
 def test_ons_edition_is_one_key(monkeypatch) -> None:
-    before = Config.for_vintage("2024-25")
+    before = _with_key(monkeypatch, "2024-25", "ons_edition", "2025")
+    assert {before.input_path(k).parent for k in ONS_KEYS} == {PROCESSED_DATA_DIR / "2024-25"}
     after = _with_key(monkeypatch, "2024-25", "ons_edition", "2026")
     assert [after.input_path(k) for k in HMRC_KEYS] == [before.input_path(k) for k in HMRC_KEYS]
     assert {after.input_path(k).parent for k in ONS_KEYS} == {PROCESSED_DATA_DIR / "ons_2026"}
@@ -120,7 +130,7 @@ def test_extract_scripts_write_where_the_config_reads() -> None:
     assert written.items() <= HMRC_SOURCES.items()
     # The provisional 2023-24 tables are the only ones without an extract.
     assert HMRC_SOURCES.keys() - written.keys() == {("2023-24", PROVISIONAL)}
-    assert {e: d for e, (_, d) in ons.EDITIONS.items()} == ONS_SOURCES
+    assert {e: i["directory"] for e, i in ons.EDITIONS.items()} == ONS_SOURCES
 
 
 # ---------------------------------------------------------------------------

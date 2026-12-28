@@ -10,70 +10,71 @@ unit-weight scores.
 ================================================================
   Vintage 2023-24  |  threshold £85k
 ================================================================
-  rows (firm types):   2,941,275
-  weighted ONS-frame population: 2,717,539 firms  (registered traders 2,178,281)
+  rows (firm types):   2,940,875
+  weighted ONS-frame population: 2,719,656 firms  (registered traders 2,176,913)
 ----------------------------------------------------------------
   Dimension                   calibrated       error    unit wts
 ----------------------------------------------------------------
   HMRC Turnover Bands             100.0%        0.0%      100.0%
-  ONS Population                   99.7%        0.3%      100.0%
+  ONS Population                   99.8%        0.2%      100.0%
   Employment Bands                 99.8%        0.2%       99.7%
-  Sector Distribution              93.3%        6.7%       67.7%
-  VAT Liability by Band            96.9%        3.1%       51.1%
+  Sector Distribution              93.5%        6.5%       67.2%
+  VAT Liability by Band            97.5%        2.5%       51.9%
 ----------------------------------------------------------------
-  Overall (5 calibrated dims)       98.0%        2.0%       83.7%
+  Overall (5 calibrated dims)       98.1%        1.9%       83.8%
 ----------------------------------------------------------------
   unit wts: every firm at weight 1, before the optimiser runs; the
   registered share of each HMRC band is set to the HMRC count.
-  shuffled calibrated weights: sector 67.7%, liability by band 50.8%
+  shuffled calibrated weights: sector 66.2%, liability by band 52.0%
 ----------------------------------------------------------------
   Informational diagnostics (not calibration targets):
-  VAT Liability by Sector          40.4%       59.6%
-  VAT Liability below Thresh.      31.2%       68.8%
+  VAT Liability by Sector          45.1%       54.9%
+  VAT Liability below Thresh.      38.6%       61.4%
+  (sector liability skips 4 cells HMRC suppressed)
 ----------------------------------------------------------------
   Input tax over output tax (equals inputs over turnover in the model):
-  model, registered firms: 0.59 (turnover £2,175bn, inputs £1,287bn)
+  model, registered firms: 0.60 (turnover £2,171bn, inputs £1,293bn)
   HMRC Table 9, 2023-24: 0.81 (input tax £737.3bn, output tax £909.5bn)
 ================================================================
   Calibration-weight diagnostics:
-  effective sample size: 132,165 (4.5% of rows)
-  min / p50 / p90 / p99 / max: 0.083 / 0.999 / 1.002 / 2.687 / 2417.013
-  coefficient of variation: 4.610
+  effective sample size: 150,195 (5.1% of rows)
+  min / p50 / p90 / p99 / max: 0.083 / 0.999 / 1.002 / 2.637 / 2139.704
+  coefficient of variation: 4.310
 ================================================================
 
 ================================================================
   Vintage 2024-25  |  threshold £90k
 ================================================================
-  rows (firm types):   2,946,015
-  weighted ONS-frame population: 2,731,034 firms  (registered traders 2,170,760)
+  rows (firm types):   2,998,380
+  weighted ONS-frame population: 2,780,222 firms  (registered traders 2,170,873)
 ----------------------------------------------------------------
   Dimension                   calibrated       error    unit wts
 ----------------------------------------------------------------
   HMRC Turnover Bands             100.0%        0.0%      100.0%
-  ONS Population                   99.9%        0.1%      100.0%
-  Employment Bands                 99.9%        0.1%       99.4%
-  Sector Distribution              92.5%        7.5%       67.4%
-  VAT Liability by Band            98.1%        1.9%       55.1%
+  ONS Population                   99.8%        0.2%      100.0%
+  Employment Bands                 99.8%        0.2%       99.4%
+  Sector Distribution              92.3%        7.7%       66.2%
+  VAT Liability by Band            97.8%        2.2%       55.0%
 ----------------------------------------------------------------
-  Overall (5 calibrated dims)       98.1%        1.9%       84.4%
+  Overall (5 calibrated dims)       97.9%        2.1%       84.1%
 ----------------------------------------------------------------
   unit wts: every firm at weight 1, before the optimiser runs; the
   registered share of each HMRC band is set to the HMRC count.
-  shuffled calibrated weights: sector 67.1%, liability by band 55.1%
+  shuffled calibrated weights: sector 65.4%, liability by band 55.0%
 ----------------------------------------------------------------
   Informational diagnostics (not calibration targets):
-  VAT Liability by Sector          46.3%       53.7%
+  VAT Liability by Sector          46.0%       54.0%
   VAT Liability below Thresh.       0.0%      100.0%
   (sector liability skips 4 cells HMRC suppressed)
 ----------------------------------------------------------------
   Input tax over output tax (equals inputs over turnover in the model):
-  model, registered firms: 0.59 (turnover £2,252bn, inputs £1,332bn)
+  model, registered firms: 0.59 (turnover £2,253bn, inputs £1,334bn)
   HMRC Table 9, 2024-25: 0.80 (input tax £726.7bn, output tax £903.8bn)
 ================================================================
   Calibration-weight diagnostics:
-  effective sample size: 180,070 (6.1% of rows)
-  min / p50 / p90 / p99 / max: 0.087 / 0.999 / 1.001 / 3.030 / 1857.241
-  coefficient of variation: 3.919
+  effective sample size: 214,765 (7.2% of rows)
+  min / p50 / p90 / p99 / max: 0.088 / 0.999 / 1.001 / 3.008 / 1939.142
+  coefficient of variation: 3.600
 ================================================================
 
 Done: 2/2 vintage(s) reported.

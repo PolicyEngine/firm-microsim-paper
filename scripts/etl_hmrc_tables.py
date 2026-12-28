@@ -67,7 +67,7 @@ RELEASES = {
 # directories are the ones ``firm_microsim.config.HMRC_SOURCES`` points to.
 EXTRACTS = {
     "2024-25": ("2025-12", "2024-25"),
-    "2023-24_revised_2025-12": ("2025-12", "2023-24"),
+    "2023-24": ("2025-12", "2023-24"),
 }
 
 SHEETS = {

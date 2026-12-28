@@ -13,7 +13,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 SCRIPT = REPO / "scripts" / "etl_hmrc_tables.py"
-REVISED = "2023-24_revised_2025-12"
+REVISED = "2023-24"
 
 pytestmark = pytest.mark.skipif(
     not (REPO / "data/raw/hmrc/Annual_UK_VAT_Statistics_2024-25.ods").exists(),

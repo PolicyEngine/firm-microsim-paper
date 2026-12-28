@@ -11,36 +11,36 @@ The data's turnover excludes VAT, so neither count below is a count of
 firms inside the dominated region.
 
 BASELINE COUNTS
-  (1) in-scope firms within one width above the threshold, reported turnover (GBP 85,000, GBP 102,000]: 125,852
-  (2) registered frame firms with reported turnover (GBP 70,833, GBP 85,000]: 135,096
-      all frame firms in the same interval: 150,878
+  (1) in-scope firms within one width above the threshold, reported turnover (GBP 85,000, GBP 102,000]: 126,008
+  (2) registered frame firms with reported turnover (GBP 70,833, GBP 85,000]: 133,654
+      all frame firms in the same interval: 151,064
 
 ONE WIDTH ABOVE THE THRESHOLD, BY RATE (in-scope firms, reported turnover)
   OBS = weighted firms in the interval; CF = the bunching estimator's
   polynomial counterfactual integrated over the same interval.
 rate / band            width a (GBP)    interval (GBP k)         OBS          CF
 --------------------------------------------------------------------------------
-20% (baseline notch)          17,000       (85, 102.000]     125,852     109,659
-15% band                      12,143        (85, 97.143]      95,456      83,507
-10% band                       7,727        (85, 92.727]      60,670      56,594
+20% (baseline notch)          17,000       (85, 102.000]     126,008     109,127
+15% band                      12,143        (85, 97.143]      96,644      83,047
+10% band                       7,727        (85, 92.727]      60,617      56,273
 --------------------------------------------------------------------------------
 
 SECOND STEP at the reduced-rate band top (T1 = GBP 105,000):
   the wedge rises from phi omega to omega; width T1 tau (1 - phi).
   15% band  jumps GBP 10,625 at T* and GBP 4,375 at T1
-  15% band  secondary (105, 110.250] width GBP 5,250  OBS = 20,863
+  15% band  secondary (105, 110.250] width GBP 5,250  OBS = 20,810
             total width GBP 17,393 (baseline 17,000, +2.3%)
-            primary OBS 95,456 + secondary OBS 20,863 = TOTAL 116,319  (baseline 125,852, -7.6%)
+            primary OBS 96,644 + secondary OBS 20,810 = TOTAL 117,454  (baseline 126,008, -6.8%)
   10% band  jumps GBP 7,083 at T* and GBP 8,750 at T1
-  10% band  secondary (105, 115.500] width GBP 10,500  OBS = 41,504
+  10% band  secondary (105, 115.500] width GBP 10,500  OBS = 41,566
             total width GBP 18,227 (baseline 17,000, +7.2%)
-            primary OBS 60,670 + secondary OBS 41,504 = TOTAL 102,174  (baseline 125,852, -18.8%)
+            primary OBS 60,617 + secondary OBS 41,566 = TOTAL 102,183  (baseline 126,008, -18.9%)
 
 REDUCED-FORM BUNCHING on the IN-SCOPE density (context only; the paper's
   bunching headline runs on the full ONS-frame density):
-  frame-density headline: E = 9,652 (gross), E_net = 3,431, Delta_R = 0, y_R = GBP 100,000 [censored]
-  in-scope excess mass below T*  E       = 16,894 firms
-  missing mass above T*      Delta_R = 1,879 firms
+  frame-density headline: E = 9,827 (gross), E_net = 4,008, Delta_R = 0, y_R = GBP 100,000 [censored]
+  in-scope excess mass below T*  E       = 17,250 firms
+  missing mass above T*      Delta_R = 1,470 firms
   marginal buncher           y_R     = GBP 100,000 [censored at search cap]
 
 script: firm-microsim-dominated-region
