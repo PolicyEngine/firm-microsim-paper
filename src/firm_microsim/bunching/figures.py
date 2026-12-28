@@ -58,7 +58,8 @@ def plot_bunching(est: BunchingEstimator, vintage: str) -> None:
     # Registration-threshold marker, styled like the OBR figure (Fig. 2):
     # grey dotted line + horizontal grey label at top.
     ax.axvline(t_star, color="0.35", lw=1, ls=":", zorder=5)
-    ax.text(t_star, ax.get_ylim()[1] * 0.97,
+    ax.set_ylim(top=ax.get_ylim()[1] * 1.14)  # room for the label above the curve
+    ax.text(t_star, ax.get_ylim()[1] * 0.985,
             f" Registration\n threshold (£{int(t_star)}k)",
             ha="left", va="top", fontsize=TICK_SIZE, color="0.3")
     ax.set_xlim(lo, hi)

@@ -1,0 +1,145 @@
+ENGINE CROSS-CHECK: STATIC VAT ACCOUNTING RECOMPUTED BY POLICYENGINE-UK
+==============================================================================
+Engine : policyengine-uk ecc84552e501601a71647f4ce5f1bd5ed25678cb
+         (PR #3738, an unmerged draft on 2026-12-28)
+Core   : policyengine-core dfe6c1fa4843f69d5cdd52f9ffbc09c47c9ca5a0
+Firms  : in-frame synthetic firms with data-year turnover of GBP50,000 to GBP150,000
+         2023-24: 829,632 rows, file SHA-256 1bf1c743ea3e9e2d...
+         2024-25: 810,348 rows, file SHA-256 6bfd679ab63bb860...
+Money in GBP million, weighted, unless a line says otherwise.
+
+What this does not show
+------------------------------------------------------------------------------
+- It checks rule logic. It does not validate the data or the costings: both
+  sides use the same synthetic firms, inputs and weights.
+- It says nothing about behaviour, or about HMRC's costing.
+- The engine's firm rules are an unmerged draft.
+- The taper and the reduced-rate band are not law and are not checked.
+- The flat rate scheme, partial exemption, margin schemes, zero and reduced
+  rates and imports are not exercised: the synthetic firms have no such inputs.
+- Only the firms above are loaded, so the paper's full VAT base is not recomputed.
+
+Checks
+------------------------------------------------------------------------------
+  PASS  1 registration: 1 firm-level differences in 25 comparisons, 0 unexplained
+  PASS  2 net VAT by firm: largest gap GBP0.0081, tolerance GBP2
+  PASS  3 net VAT above the threshold: largest relative gap 0.0000030%, tolerance 0.01%
+  PASS  4 raise to GBP100,000: largest gap GBP0.0000m, tolerance GBP0.5m
+  PASS  5 threshold sweep: largest gap GBP0.0000m over 11 rows
+  PASS  6 anchor, paper's status convention: largest gap GBP0.0352m (headline), GBP0.0453m (voluntary kept)
+
+Data year, engine's own thresholds
+------------------------------------------------------------------------------
+  2023-24, threshold GBP85,000 (681,252 of 829,632 rows in scope)
+    registered firms (weighted)                    634,749.0       634,749.0
+    taxable turnover                              59,490.097      59,490.097
+    input VAT, registered firms                    7,034.349       7,034.349
+    net VAT, registered firms                      4,285.553       4,285.554
+    net VAT, above the threshold                   2,513.720       2,513.720
+  2024-25, threshold GBP90,000 (692,040 of 810,348 rows in scope)
+    registered firms (weighted)                    626,149.2       626,149.2
+    taxable turnover                              60,697.448      60,697.448
+    input VAT, registered firms                    7,022.099       7,022.099
+    net VAT, registered firms                      4,357.330       4,357.330
+    net VAT, above the threshold                   2,431.767       2,431.767
+    (columns: paper, engine)
+
+Raise to GBP100,000, 2023-24 vintage, unaged
+------------------------------------------------------------------------------
+                                         paper    engine   firms leaving: paper
+  deregistration at GBP100,000          -746.3    -746.3       117,851 / 117,851 engine
+  deregistration at GBP98,000           -643.0    -643.0       103,339 / 103,339 engine
+
+Threshold sweep, 2024-25 vintage, 2025-26, against GBP90,000
+------------------------------------------------------------------------------
+   threshold       paper      engine  leaving: paper    engine
+      70,000     170.640     170.640               0         0
+      75,000     132.728     132.728               0         0
+      80,000      91.465      91.465               0         0
+      85,000      46.477      46.477               0         0
+      90,000       0.000       0.000               0         0
+      95,000    -182.594    -182.594          26,017    26,017
+     100,000    -430.845    -430.845          64,219    64,219
+     105,000    -664.650    -664.650          96,868    96,868
+     110,000    -827.703    -827.703         118,490   118,490
+     115,000    -998.657    -998.657         139,281   139,281
+     120,000   -1175.407   -1175.407         160,073   160,073
+
+Anchor: GBP90,000 against the counterfactual path, 2023-24 vintage
+------------------------------------------------------------------------------
+                       headline      voluntary kept     every firm free
+                                                      to leave has left
+  year          paper    engine     paper    engine              engine
+  2024-25      -250.0    -250.0     -45.9     -45.9              -250.0
+  2025-26      -236.1    -236.1     -41.1     -41.1              -370.6
+  2026-27      -199.4    -199.4     -24.8     -24.8              -217.3
+  2027-28       -64.9     -64.9      -7.1      -7.1               -65.0
+  2028-29       124.0     124.0      14.9      14.9               103.2
+  Firms leaving (weighted), headline: 36,342, 34,031, 28,911, 9,289, 0
+  Firms leaving (weighted), last column: 36,342, 53,282, 30,715, 9,223, 0
+  Last column less headline, firms voluntary at the data year: +0.0, -115.5, -17.9, -0.1, -17.9
+  Last column less headline, firms above the threshold at the data year: +0.0, -19.0, +0.0, +0.0, +0.0
+  The last column is one end of a range, not the Act applied to the data (see below).
+
+  Every firm free to leave has left, under both histories before the data year:
+  year         none ever liable   all had been liable
+  2024-25                -250.0                -250.0
+  2025-26                -370.6                -370.6
+  2026-27                -217.3                -230.5
+  2027-28                 -65.0                 -65.0
+  2028-29                 103.2                 103.2
+  'None' and 'all' refer to registrants at or below the threshold at the data year.
+
+Differences and what the law says (VATA 1994; Sch. = Schedule 1)
+------------------------------------------------------------------------------
+  Made-up firms at the edges, thresholds GBP90,000 and GBP88,000: registered?
+    at the registration threshold, not registered before  paper no   engine no
+    GBP1 above it, not registered before                  paper yes  engine yes
+    at the deregistration threshold, liable before        paper no   engine no
+    GBP1 above it, liable before                          paper yes  engine yes
+    0 firm-level registration differences: turnover exactly at the registration threshold
+    0 firm-level registration differences: turnover exactly at the deregistration threshold
+    0 firm-level registration differences: voluntary, turnover exactly at the data-year threshold
+    1 firm-level registration differences: within the engine's single-precision rounding of a threshold
+    0 firm-level registration differences: UNEXPLAINED
+  Inequality. Both sides follow the law: a trader must register when
+    supplies have 'exceeded' the threshold (Sch. para 1(1)(a)) and ceases to be
+    liable when they 'will not exceed' the lower one (para 4(1)). A firm exactly at
+    either amount is not held registered, and one that registered by choice there
+    was never liable.
+  Single precision. Not a legal difference. The engine stores money in 32 bits.
+  Firms free to leave in an earlier year. A REAL DISAGREEMENT, in the anchor from
+    2025-26 on. Most firms the paper holds between GBP88,000 and GBP90,000 in 2025-26
+    had supplies of GBP88,000 or less in 2024-25. A liable trader ceased to be liable
+    then (para 4(1)); one registered by choice (para 9) was not liable. Either could
+    cancel on request (para 13(1), subject to 13(4) and (6)), and once off the
+    register must return only when supplies exceed GBP90,000 (para 1(1)). The paper
+    counts these firms as leaving in 2024-25 and as registered again in 2025-26.
+    The last column follows paras 1 and 4 year by year and takes every firm free
+    to leave to have left. Cancellation is on request, so for this group it is one
+    end of a range. The headline is the other end: all of them on the register.
+    ASSUMPTION that one year of data cannot test: no registrant at or below the
+    data-year threshold had ever been liable. The second table also gives the
+    opposite case. Past liability does not explain the gap to the headline in
+    2025-26; whether firms that left are back on the register does.
+    The first four columns feed the engine the paper's convention, so their
+    agreement does not test that convention.
+  Menu row. The raise to GBP100,000 moves the deregistration threshold to
+    GBP100,000 too. The Act sets the two amounts separately (paras 1 and 4); by
+    order they have been GBP2,000 apart since April 2010. The second row keeps
+    that gap. It is a convention of the reform, not a reading of current law.
+
+Conventions both sides share, which this check cannot test
+------------------------------------------------------------------------------
+  Release. A firm that may leave is taken to leave. In law cancellation is on
+    request (para 13(1)); how many firms would ask is not modelled.
+  Timing. One year's turnover stands in for the rolling 12-month test, the 30-day
+    test and the forward look of paras 1 and 4.
+  Out-of-scope firms are entered as making exempt supplies only (s.4(2), s.31).
+    The engine then gives them no taxable turnover and does not register them.
+  Input VAT is credited to registered firms only (ss.24 to 26). The engine also
+    reports what an unregistered firm could recover; that figure is not compared.
+  Value of supplies of a firm newly brought in by a cut. Both sides charge 20% on
+    top of its turnover. Its turnover carried no VAT, so if customer prices do not
+    change the value is the receipts less VAT (s.19(2)) and the VAT is one sixth.
+    Effect of that on the cut rows, not included above: 70k -71.1, 75k -55.3, 80k -38.1, 85k -19.4

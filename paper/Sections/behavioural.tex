@@ -1,255 +1,123 @@
-\section{Behavioural reform costs}
+\section{Turnover responses for assumed elasticities}
 \label{sec:behavioural}
 
-The reforms of Section~\ref{sec:static} are costed \emph{statically}: each
-schedule is re-applied to a fixed turnover distribution, and the revenue change is
-the mechanical reclassification of firms with no response in turnover.
-Section~\ref{sec:bunching} shows that the synthetic data contain no behavioural
-signal from which a response could be estimated, and Section~\ref{sec:model}
-supplies the one object that needs no behavioural calibration at all: the exact
-dominated region. What is missing from this sequence is the behavioural layer
-itself---a costing that lets firms re-optimise turnover when a reform changes the
-effective rate they face. This section supplies that layer for an \emph{assumed}
-turnover elasticity $e$, reported as an $e$-sensitivity range rather than a point
-estimate, and nesting the static costing exactly in its $e\to0$ limit. Its
-headline is deflationary, and usefully so: on the intensive margin the static
-costings are robust. A pure threshold rise has \emph{exactly} zero
-intensive-margin revenue offset at every $e$, and the reduced-rate bands' offsets
-stay under $6\%$ of the static cost across the sweep.
+The static costings hold turnover fixed. This section lets firms change turnover when a reform
+changes the rate they face, for an \emph{assumed} elasticity $e$. The synthetic data
+contain no information about $e$ (Section~\ref{sec:bunching}), so the results are a sensitivity
+analysis. As $e$ goes to zero they return the static costs exactly.
 
-\subsection{An iso-elastic simulator on the intensive margin}
+\subsection{The model}
 \label{ssec:simulator}
 
-I adapt the iso-elastic model of \citet{klevenwaseem2013}, in the
-sufficient-statistics tradition of \citet{saez2010}, writing the tax on
-\emph{value added} rather than on turnover. (\citet{liuetal2021} show that the
-bunching response at a VAT notch depends on the input-cost ratio and the share
-of sales to consumers; the value-added statement below is the adaptation this
-requires.) In this statement---formulation~A---a firm of ability $n_i$ chooses
-turnover $y$ to maximise
+I use the iso-elastic model of \citet{klevenwaseem2013}, with the tax falling on value added. A firm of ability $n_i$
+chooses receipts $y$ to maximise
 \begin{equation}
-  \pi_i(y) \;=\; (1-\delta_i)\,\bigl(1-\tau\,f(y)\bigr)\,y \;-\;
+  \pi_i(y) \;=\; (1-\delta_i)\,\bigl(1-\omega\,f(y)\bigr)\,y \;-\;
   C(y;n_i,e), \qquad
   C(y;n,e)=\frac{n}{1+1/e}\left(\frac{y}{n}\right)^{1+1/e},
   \label{eq:isoelastic}
 \end{equation}
-where $\delta_i\in[0,1)$ is the firm's \emph{deductible-input share} of turnover,
-so that value added is $(1-\delta_i)\,y$; $\tau$ is the statutory VAT rate; and
-$f(y)\in[0,1]$ is the fraction of $\tau$ that the schedule levies on the firm once
-registered ($f=0$ below the threshold, $f=1$ for a fully registered firm under the
-standard rate). Here $e>0$ is the elasticity of turnover with respect to the
-net-of-tax rate.
+where $\delta_i$ is the share of receipts spent on VAT-bearing purchases, including their VAT, $\omega=1/6$ is
+the VAT fraction of equation~\eqref{eq:vat-fraction}, and $f(y)$ is the share of standard net VAT that the schedule
+charges. Without registration $f=0$, and under the standard schedule $f=1$. The elasticity $e$ is that of receipts with respect to the
+share the firm keeps. The cost $C$ covers what is not in $\delta_i y$: wages,
+the owner's effort and purchases without VAT. Purchases with VAT are already deducted.
 
-It is essential to read $C$ correctly. Because the deductible inputs $\delta_i\,y$
-are already netted out of revenue through the $(1-\delta_i)$ factor,
-$C(y;n_i,e)$ must be understood as the firm's \emph{own-factor production
-cost}---the labour and capital effort the firm itself supplies---and \emph{not} its
-total cost of production. Reading $C$ as total cost would double-count the bought-in
-inputs, which the value-added factor has already removed. Marginal own-factor cost
-is $(y/n)^{1/e}$, so with no tax and no bought-in inputs ($\delta=0$) the
-optimum is $y=n$; with a positive deductible share the untaxed optimum is
-$n(1-\delta)^{e}$, and ability $n$ is the firm's frictionless turnover in the
-own-factor technology. A firm registered under a flat rate ($f\equiv1$) chooses
+With a constant $f$ the best choice is
 \begin{equation}
-  y^{*} \;=\; n\,\bigl[(1-\delta)(1-\tau)\bigr]^{e},
+  y^{*} \;=\; n\,\bigl[(1-\delta)(1-\omega f)\bigr]^{e} .
   \label{eq:flat-optimum}
 \end{equation}
-so the retained wedge facing the firm is the product $(1-\delta)(1-\tau)$ of the
-value-added share and the statutory net-of-tax rate, and
-$\mathrm{d}\ln y^{*}/\mathrm{d}\ln\!\bigl[(1-\delta)(1-\tau)\bigr]=e$: $e$ is
-exactly the knob that governs the intensive response.
-Figure~\ref{fig:formulation_a_optima} traces the formulation-A profit and its
-optima across the notch and taper schedules for three deductible shares.
+Figure~\ref{fig:formulation_a_optima} shows profit and its maxima under the notch and under a taper for
+three input shares.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/formulation_a_optima.png}
-\caption{Optima of the formulation-A profit function~\eqref{eq:isoelastic} at
-$\tau=0.20$, $n=\pounds130$k, $e=0.17$, under the registration notch (left) and
-the graduated taper (right), for deductible-input shares
-$\delta\in\{0.0,0.4,0.8\}$. Dots mark local maxima, the star the global
-optimum, and the dashed line the \pounds85{,}000 threshold. A higher $\delta$
-scales the profit curve down and pulls the registered optimum
-$y^{*}=n[(1-\delta)(1-\tau)]^{e}$ toward the threshold, eventually tipping the
-global optimum to bunching at the notch.}
+\caption{Profit from equation~\eqref{eq:isoelastic} for $\omega=1/6$, $n=\pounds130{,}000$ and
+$e=0.17$, under the notch (left) and the linear taper (right), for input shares 0, 0.4 and 0.8.
+Dots mark local maxima, stars the highest one, and the dashed line the
+\pounds85{,}000 threshold. A higher input share lowers the registered optimum towards the threshold.}
 \label{fig:formulation_a_optima}
 \end{figure}
 
-\paragraph{The response ratio is free of the deductible share.} The reform
-costing needs each firm's optimal turnover under a counterfactual schedule,
-\emph{given} that its observed turnover is optimal under the baseline notch.
-Formulation~A makes this a one-line object. Inverting~\eqref{eq:flat-optimum}
-at the baseline (fraction $f_0$) and re-solving at the reform (fraction $f_1$
-on the firm's region of the schedule), the ability and the deductible share
-cancel in the ratio:
+\paragraph{The response ratio.} Assume that a firm's observed turnover is its best choice within its part
+of the baseline schedule, where the fraction is $f_0$. If the reform sets the fraction to $f_1$,
+equation~\eqref{eq:flat-optimum} gives
 \begin{equation}
   y^{*}_i \;=\; y_{\mathrm{obs},i}\,
-  \left(\frac{1-\tau f_1}{1-\tau f_0}\right)^{e}.
+  \left(\frac{1-\omega f_1}{1-\omega f_0}\right)^{e}.
   \label{eq:rescale}
 \end{equation}
-The intensive response depends only on $e$, the statutory rate, and the
-schedule fractions---not on $\delta_i$, not on the firm's net remittance rate,
-and not on the recovered ability level. Ability recovery
-($n_i=y_{\mathrm{obs},i}/(1-\delta_i)^{e}$ below the threshold,
-$n_i=y_{\mathrm{obs},i}/[(1-\delta_i)(1-\tau)]^{e}$ above; the released code
-sets $\delta_i=0$ in this anchor, which is immaterial because no reform number
-depends on it) is an
-\emph{accounting anchor}---it rationalises the observed allocation given
-$e$ and reproduces the baseline by construction---but no reform number below
-depends on it.
+Ability and the input share cancel. The ratio is applied to reported turnover in the data.
 
-\paragraph{Region-confined scope.} The margin priced here is purely
-\emph{intensive}: each firm re-optimises within the region of the reform
-schedule that contains its observed turnover, per~\eqref{eq:rescale}, clipped
-at its region's edges. Relocation across a notch---bunching below a threshold
-from above, or de-registering past a band edge---is the \emph{extensive}
-margin, which is the separate analytic object of Section~\ref{sec:model}
-(the dominated region and the marginal buncher) and is deliberately out of
-scope: the synthetic data contain no information about it
-(Section~\ref{sec:bunching}), and pricing it would require assumptions about
-re-bunching dynamics the paper has declined to make. Confining the response to
-the firm's own region also makes the $e\to0$ limit collapse onto the static
-costing \emph{exactly}, with no solver tolerance.\footnote{An earlier
-version solved the registered optimum by damped fixed-point iteration, which
-has no fixed point for abilities that straddle a reform notch; the
-replication repository's changelog records the change to the closed-form
-region-confined solve.}
+\paragraph{What is left out.} Each firm stays in the part of the schedule that contains its
+observed turnover, and its response is cut off at the edges. Moving across a notch, by bunching, registering
+or deregistering, is not modelled. The data hold no information on it. I also do not check that observed turnover is the
+firm's best choice over the whole schedule. The tapers have no result here,
+because their rate varies with turnover and equation~\eqref{eq:rescale} does not apply.
 
-\paragraph{Conditional on $e$.} The elasticity $e$ is not identified from
-these data, so every behavioural magnitude below is conditional on the assumed
-$e$, and the sweep is a sensitivity analysis rather than a set of forecasts.
-The sweep values $e\in\{0.05,\,0.17,\,0.32\}$ are assumptions: $0.05$ is
-the external anchor---\citet{klevenwaseem2013} find that structural
-elasticities recovered from notches, once optimisation frictions are
-accounted for, are small (for the taxable income of individuals in Pakistan,
-not firm turnover)---and $0.17$ and $0.32$ are illustrative larger values. \citet{liuetal2021} report the
-excess-bunching ratio but do not convert it into an elasticity or estimate
-optimisation frictions, so no published UK VAT-base elasticity anchors the
-sweep. A reader may substitute any preferred value directly.
-The robust, $e$-free headline objects remain the static costs of
-Section~\ref{sec:static} and the dominated region of Section~\ref{sec:model}.
+\paragraph{The elasticity values.} I use $e=0.05$, $0.17$ and $0.32$. I found no published estimate of this
+elasticity for the UK. \citet{klevenwaseem2013} find a modest structural elasticity for taxable income in
+Pakistan, which is why the lowest value is small. The values 0.17 and 0.32 are my own illustrations and have no
+source. The code accepts any other value.
 
 \subsection{Results}
 \label{ssec:behavioural-results}
 
-Table~\ref{tab:behavioural_costs} reports the behavioural cost of each of the
-three flat-rate reforms---the raised threshold and the two reduced-rate
-bands---measured as the change in revenue relative to the
-\pounds85{,}000-notch baseline, alongside the static figure of
-Table~\ref{tab:schedule_costs}, for each $e$. For context, the marginal
-buncher $n_H(e,\delta)$---the highest ability that still finds bunching at the
-threshold optimal, the extensive-margin object held fixed here---depends on the
-deductible share, because $\delta$ scales revenue but not own-factor cost in
-formulation~A: with $\delta=0$ it sits at \pounds112{,}795, \pounds127{,}382
-and \pounds143{,}527 for $e=0.05, 0.17, 0.32$; at the population-mean input
-share $\delta=0.6$ it rises to about \pounds118{,}100, \pounds148{,}900 and
-\pounds192{,}400 (\texttt{results/dynamic\_reform\_results.txt}). Firms with
-higher input shares find registration less attractive relative to bunching, as
-Figure~\ref{fig:formulation_a_optima} shows.
+Table~\ref{tab:behavioural_costs} gives the results for the higher threshold and the two relief
+bands.
 
 \begin{table}[htbp]
 \centering
-\caption{Behavioural revenue effect of the three flat-rate reforms relative to
-the \pounds85{,}000-notch baseline, by assumed turnover elasticity $e$, with
-the static ($e\to0$ limit) figure for comparison. Each behavioural figure
-re-solves every firm's optimum within its schedule region
-per~\eqref{eq:rescale}, holding $e$ fixed. The final column reports the
-number of firms whose optimal turnover moves by more than \pounds500 at
-$e=0.17$. Estimates are conditional
-on the assumed $e$ (Section~\ref{ssec:simulator}). The graduated taper is
-excluded; see the paragraph below.}
+\caption{Revenue effect with turnover responses inside each firm's part of the schedule, against the
+\pounds85{,}000 threshold in 2023--24 (\pounds m), by assumed elasticity $e$. The last column counts firms whose
+turnover changes by more than \pounds500 at $e=0.17$. The solve covers in-scope firms with turnover between \pounds70{,}000 and
+\pounds130{,}000. Source: \texttt{results/dynamic\_reform\_results.txt}.}
 \label{tab:behavioural_costs}
 \small
-\begin{tabular}{@{}lrrrrr@{}}
+\begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
 \toprule
-Reform & Static & $e=0.05$ & $e=0.17$ & $e=0.32$ & Firms ($e{=}0.17$) \\
+Reform & Static & $e=0.05$ & $e=0.17$ & $e=0.32$ & Firms \\
 \midrule
-Raise threshold to \pounds100{,}000
-  & $-\pounds742$m & $-\pounds742$m & $-\pounds742$m & $-\pounds742$m & $114{,}418$ \\
-Reduced rate $10\%$ $[\pounds85\text{k},\pounds105\text{k}]$
-  & $-\pounds446$m & $-\pounds444$m & $-\pounds437$m & $-\pounds430$m & $136{,}084$ \\
-Reduced rate $15\%$ $[\pounds85\text{k},\pounds105\text{k}]$
-  & $-\pounds223$m & $-\pounds221$m & $-\pounds216$m & $-\pounds210$m & $136{,}084$ \\
+Raise threshold to \pounds100{,}000 & $-746$ & $-746$ & $-746$ & $-746$ & $114{,}451$ \\
+10\% band, \pounds85{,}000--\pounds105{,}000 & $-448$ & $-446$ & $-441$ & $-435$ & $135{,}822$ \\
+15\% band, \pounds85{,}000--\pounds105{,}000 & $-224$ & $-222$ & $-219$ & $-214$ & $135{,}822$ \\
 \bottomrule
-\end{tabular}
-
-\smallskip
-{\footnotesize \emph{Note.} The tapers are omitted: their rate varies
-continuously with turnover, so their intensive response is outside the
-region-confined solve, and their marginal-rate channel is not represented by
-the flat-rate first-order condition. Their $e$-free figures---the static costs
-of \(-\)\pounds1{,}406m (linear) and \(-\)\pounds968m (constant $50\%$) and the exact
-removal of the dominated region---are in Sections~\ref{sec:static}
-and~\ref{sec:model}. Firms are in-scope VAT firms with turnover in
-\pounds70{,}000--\pounds130{,}000, the range the region-confined solve
-re-optimises.}
+\end{tabularx}
 \end{table}
 
-\paragraph{A level rise has no intensive-margin offset.} The raise-to-
-\pounds100{,}000 row is identical to its static cost at every $e$; this follows
-from the region-confined convention rather than from a failure to respond. Partition the firms. Those with observed
-turnover below \pounds85{,}000 face $f=0$ before and after; nothing changes.
-Those released by the raise ($y_{\mathrm{obs}}\in[\pounds85\text{k},
-\pounds100\text{k})$) see their rate fall to zero and expand
-per~\eqref{eq:rescale} by the factor $(1-\tau)^{-e}$ (about $+3.9\%$ at
-$e=0.17$)---but their expansion is \emph{untaxed}: they have left the VAT
-base, so the revenue loss is their full baseline remittance, exactly the
-static figure. Those above \pounds100{,}000 face $f=1$ before and after;
-nothing changes. The only candidates for a taxed response are released firms
-whose expansion would carry them across the new threshold. The region-confined
-solve does not evaluate that discrete choice: it clips such firms at the new
-threshold by construction, so the invariance is a property of the maintained
-status convention---released firms deregister and are not permitted to re-cross
-the new notch---rather than a computed statement about their global optimum.
-Under that convention, base broadening from a threshold rise is real economic
-activity that generates no VAT, and the static costing of a level move
-coincides with the intensive-margin behavioural costing. A released firm whose
-ability exceeded the new marginal buncher would instead register at its taxed
-optimum and remit VAT; that is an extensive-margin case outside this exercise.
-The simulator asserts the conditional invariance programmatically (to
-\pounds0.1m at each swept $e$).
+\paragraph{Higher threshold.} The cost does not change with $e$, and this follows from the set-up. Firms between
+\pounds85{,}000 and \pounds100{,}000 leave VAT. They increase turnover by a factor of $(1+\tau)^{e}$,
+or 3.1\% at $e=0.17$, but that turnover is not taxed, so the loss is their
+full baseline VAT. Other firms face the same schedule as before. The release itself follows the static rule on VAT-exclusive turnover
+(Section~\ref{sec:static}). A released firm that would grow past \pounds100{,}000 and register again
+is held at the threshold. The zero is therefore a result of that rule. It is not evidence that
+a higher threshold has no behavioural effect on revenue.
 
-\paragraph{Reduced-rate offsets are second order.} A reduced-rate band lowers
-the rate on band firms from $\tau$ to $r$, so each scales up
-by~\eqref{eq:rescale} with $f_1 = r/\tau$: about $+2.0\%$ at the $10\%$ rate
-and $e=0.17$, and about $+1.0\%$ at $15\%$. Remittance scales with turnover,
-so the offset is roughly the scale gain times the band's (rate-reduced)
-remittance---about \pounds9m against a static \pounds446m at $e=0.17$ for
-the $10\%$ band, reaching about \pounds16m only at $e=0.32$. The direction is
-uniform---a larger $e$ makes the bands slightly cheaper---but the magnitude
-never approaches the static term. Figure~\ref{fig:reform_dist} traces the
-costs across the full range of $e$: the raise is exactly flat, the bands
-nearly so.
+\paragraph{Relief bands.} Firms in the 10\% band raise turnover by 1.6\% at $e=0.17$, and firms in the 15\%
+band by 0.8\%. Their VAT rises in proportion. This offsets about \pounds7m of the \pounds448m static cost of
+the 10\% band at $e=0.17$ and about \pounds13m at $e=0.32$. No offset exceeds 5\% of the static cost (Figure~\ref{fig:reform_dist}).
 
-\paragraph{Validation.} Three properties are asserted programmatically in the
-released code on every run: the baseline solve reproduces each firm's observed
-turnover exactly (the accounting anchor is internally consistent); the $e\to0$
-behavioural cost equals the static cost to \pounds0.1m for every priced
-reform; and the solved response satisfies
-$\mathrm{d}\ln y^{*}/\mathrm{d}\ln(1-\tau f)=e$ to machine precision. The
-static costing is thus the $e=0$ corner of the same machine, not a separate
-calculation.
+\paragraph{The marginal buncher.} For reference, I also compute the highest ability $n_H$ at which a firm still prefers to
+stay at the threshold. Without VAT-bearing purchases it is about \pounds108{,}000, \pounds120{,}800 and \pounds134{,}500 for
+the three values of $e$. With an input share of 0.6 it is about \pounds113{,}100, \pounds141{,}200 and
+\pounds180{,}300. A higher input share raises it because it lowers revenue but not the firm's own costs. No costing uses
+$n_H$.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.78\textwidth]{figures/dynamic_cost_vs_elasticity.png}
-\caption{Behavioural reform cost against the assumed turnover elasticity $e$,
-for the three flat-rate reforms. Each curve is the change in revenue relative
-to the \pounds85{,}000-notch baseline; the intercept at $e=0$ is the static
-cost of Table~\ref{tab:schedule_costs}. The raise-to-\pounds100{,}000 line is
-exactly flat (no intensive-margin offset); the reduced-rate lines decline by
-under 6\% of their static values across the plotted range. Dotted lines mark
-the swept values $e\in\{0.05,0.17,0.32\}$. Estimates are conditional on the
-assumed $e$ (Section~\ref{ssec:simulator}).}
+\caption{Reform cost against the assumed elasticity $e$, for the higher threshold and the relief bands. The value at
+$e=0$ is the static cost in Table~\ref{tab:schedule_costs}. The higher threshold is flat because of the rule that
+released firms do not register again. Vertical lines mark the three values of $e$ in
+Table~\ref{tab:behavioural_costs}.}
 \label{fig:reform_dist}
 \end{figure}
 
-This section completes the costing framework, and its contribution is a
-robustness statement. Where Section~\ref{sec:static} prices each reform
-mechanically and Section~\ref{sec:model} measures the distortion each removes,
-the intensive-margin layer shows that naming an elasticity barely moves the
-static numbers: not at all for a level move, and by under $6\%$ for the
-reduced-rate bands. The behavioural uncertainty that could move these costings
-materially sits on the \emph{extensive} margin---registration, de-registration,
-and location choice at the notch---which the synthetic data cannot identify
-and which this paper prices only through its exact analytic geometry.
+The code checks three properties on every run: the baseline solve returns observed turnover, the result
+at $e\to0$ equals the static cost to \pounds0.1m, and the solved response has elasticity $e$.
+
+Within this set-up the assumed elasticity changes the costs by less than 5\%. The responses that could change
+them more are registration, deregistration and the choice of location near the notch. The data
+cannot inform those, and the results here do not bound them.

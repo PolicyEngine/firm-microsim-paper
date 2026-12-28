@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pandas as pd
 import pytest  # compat: populace alias, remove after 1.1.0
 
 from firm_microsim.microcosm_ledger import (
@@ -10,6 +11,7 @@ from firm_microsim.microcosm_ledger import (
     ParityTable,
     REFERENCE_MICROCOSM_LEDGER_2024_25,
     REFERENCE_PARITY,
+    _compare_by_key,
     TargetSummary,  # compat: populace alias, remove after 1.1.0
     comparison_rows,
     format_comparison_report,
@@ -180,3 +182,38 @@ def test_old_keywords_still_work() -> None:  # compat: populace alias, remove af
 def test_old_and_new_keyword_together_raise(call) -> None:  # compat: populace alias, remove after 1.1.0
     with pytest.raises(TypeError, match="both"):  # compat: populace alias, remove after 1.1.0
         call(REFERENCE_MICROCOSM_LEDGER_2024_25)  # compat: populace alias, remove after 1.1.0
+
+
+@pytest.mark.parametrize(
+    ("ledger_values", "equal", "max_diff"),
+    [
+        ([10.0, 5.0, 30.0], True, 0.0),  # the suppressed cell is not compared
+        ([10.0, None, 33.0], False, 3.0),
+        ([None, 5.0, 30.0], False, 0.0),  # missing in the Ledger only
+    ],
+)
+def test_suppressed_cells_are_skipped_and_counted(
+    tmp_path, ledger_values, equal, max_diff
+) -> None:
+    paper = tmp_path / "paper.csv"
+    paper.write_text("Trade_Sector,2024-25\n1,10\n2,\n3,30\n")
+    ledger = pd.DataFrame({"Trade_Sector": [1, 2, 3], "2024-25": ledger_values})
+
+    table = _compare_by_key("t", ledger, paper, ["Trade_Sector"], ["2024-25"])
+
+    assert table.suppressed_cells_skipped == 1
+    assert table.values_equal is equal
+    assert table.max_abs_numeric_diff == max_diff
+    report = format_comparison_report(parity=ParitySummary(1, "abc", (table,)))
+    assert "1 skipped" in report
+
+
+def test_descriptive_figures_follow_the_source_switch(monkeypatch) -> None:
+    from firm_microsim import config, figures
+
+    assert config.VINTAGES["2023-24"]["hmrc_release"] == "2025-12"
+    labels, revised = figures._load_hmrc_bands("2023-24", "£85k")
+    monkeypatch.setitem(config.VINTAGES["2023-24"], "hmrc_release", "2024-11")
+    _, provisional = figures._load_hmrc_bands("2023-24", "£85k")
+    assert labels[1] == "£1-£85k"
+    assert (provisional[1], revised[1]) == (678.35, 671.1)

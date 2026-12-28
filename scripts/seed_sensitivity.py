@@ -5,9 +5,9 @@ Rebuilds the full-size 2023-24 population under alternative generator seeds
 and recomputes, on each build, the headline numbers the paper quotes:
 
   * excess mass E and b_llat (default estimator settings),
-  * the raise-to-100k cost (direct band-sum of [85k, 100k) liability),
-  * the graduated-taper cost (shared dynamic schedule code, static mode),
-  * the registered VAT base (>= 85k).
+  * the raise-to-100k cost (direct band-sum of (85k, 100k] liability),
+  * the linear-taper cost, on the statutory base (shared dynamic schedule code, static mode),
+  * the registered VAT base (> 85k).
 
 The paper reports point estimates with no standard errors (the construction
 is deterministic given the seed; there is no sampling estimand), so this
@@ -53,7 +53,7 @@ def headline_stats(df: pd.DataFrame) -> dict:
     in_range = in_range_mask(tk, T_STAR / 1000.0)
     est = _run_estimator(tk[in_range], w[in_range], T_STAR / 1000.0)
 
-    band = (t >= T_STAR) & (t < T_NEW)
+    band = (t > T_STAR) & (t <= T_NEW)
     raise_m = (liab[band] * w[band]).sum() / 1e6
 
     reform_df = pd.DataFrame({"turnover": t, "liab": liab, "weight": w})
@@ -61,7 +61,7 @@ def headline_stats(df: pd.DataFrame) -> dict:
     taper = reform_revenue(reform_df, taper_schedule, E_HEADLINE, behavioural=False)
     taper_m = -taper["d_rev"] / 1e6
 
-    reg = t >= T_STAR
+    reg = t > T_STAR
     base_bn = (liab[reg] * w[reg]).sum() / 1e9
 
     return {

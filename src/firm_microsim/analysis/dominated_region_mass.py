@@ -1,20 +1,24 @@
-"""Empirical mass in the VAT-notch DOMINATED REGION.
+"""Firms near the VAT threshold, by the widths the notch algebra implies.
 
-Gives the dominated-region arithmetic identity empirical bite by quantifying the
-WEIGHTED firm mass it concerns:
+The dominated region is an interval of RECEIPTS at customer prices: at fixed
+prices a registered firm with receipts of £85,000 to £102,000 keeps less than
+it would at £85,000 unregistered. The data's turnover (HMRC, ONS) EXCLUDES VAT.
+For a registered firm that absorbs the tax, those receipts are VAT-exclusive
+turnover of £70,833 to £85,000. The report therefore gives two counts and
+labels each:
 
-  * OBSERVED mass        -- weighted firms the data place in [T*, T*+a];
-  * COUNTERFACTUAL mass  -- weighted firms the mass-conserving "no-bunching"
-                            counterfactual density places in [T*, T*+a], i.e.
-                            how many firms WOULD locate in the dominated region
-                            absent the notch (the displaced mass the region
-                            concerns).
+  * in-scope firms with reported turnover within one width above the threshold
+    (£85,000 to £102,000): a density measure, not a count of firms inside the
+    dominated region;
+  * registered frame firms with reported turnover of £70,833 to £85,000: where
+    the dominated receipts interval falls for a registered firm that absorbs
+    the tax.
 
-The dominated-region width is the exact Kleven-Waseem ``a = T* * tau/(1-tau)``
-from ``notch/model.py``. We also report the analogous masses for the
-reform-shrunk bands at lower headline rates (15% -> width £15,000, 10% ->
-width £9,444), and sanity-check the counterfactual band mass against the paper's
-excess-mass E and mass-conservation geometry recovered from ``bunching/model.py``.
+It also reports the primary and secondary widths of the two reduced-rate bands
+and the in-scope firms within one width above each step. A band firm remits the
+fraction phi = r/tau of its net VAT, so with omega = tau/(1+tau) the widths are
+T* phi omega / (1 - phi omega) at the threshold and T1 tau (1 - phi) at the
+band top.
 
 Run:  firm-microsim-dominated-region
 Out:  results/dominated_region_mass.txt
@@ -25,46 +29,51 @@ from __future__ import annotations
 import argparse
 
 import numpy as np
+import pandas as pd
 
 # Reuse the authoritative model code so definitions never drift.
 from firm_microsim.bunching.model import (
-    BunchingEstimator,
     BIN_WIDTH,
-    bin_density,
-    fit_counterfactual,
-    DEFAULT_DEGREE,
-    DEFAULT_WINDOW,
+    BunchingEstimator,
 )
-from firm_microsim.config import RESULTS_DIR
-from firm_microsim.notch.model import NotchModel, TAU
+from firm_microsim.config import RESULTS_DIR, SYNTHETIC_DATA_DIR
+from firm_microsim.dynamic.model import (
+    TAPER_TOP,
+    TAU_MAX,
+    T_STAR,
+    VAT_FRACTION,
+    dominated_region_width,
+)
 
 VINTAGE = "2023-24"          # the £85k baseline used by the paper
 RESULTS = RESULTS_DIR / "dominated_region_mass.txt"
 
-# Headline-rate variants and the dominated-region width each implies:
-#   a(tau) = T* * tau / (1 - tau)
-#   20% -> 85 * 0.20/0.80 = 21.250 (£21,250)  [baseline notch]
-#   15% -> 85 * 0.15/0.85 = 15.000 (£15,000)
-#   10% -> 85 * 0.10/0.90 =  9.444 (£ 9,444)
+# Statutory label and the fraction phi = r/tau of net VAT remitted in the band.
 RATE_VARIANTS = [
-    ("20% (baseline notch)", 0.20),
-    ("15% band", 0.15),
-    ("10% band", 0.10),
+    ("20% (baseline notch)", 1.0),
+    ("15% band", 0.75),
+    ("10% band", 0.50),
 ]
 
-# Reduced-rate band runs [T*, T*+BAND_WIDTH]; at the band top it reverts to the
-# standard rate tau, creating a SECOND notch whose dominated width is
-#   a' = T1 * (tau - r) / (1 - tau),  T1 = T* + BAND_WIDTH.
-REDUCED_RATE_BAND_WIDTH = 20.0  # £k (band [85k, 105k] in the paper)
+
+def primary_width(phi: float, T: float = T_STAR) -> float:
+    """Dominated width (£) at a threshold where the wedge becomes ``phi omega``."""
+    return dominated_region_width(T, wedge=phi * VAT_FRACTION)
+
+
+def secondary_width(phi: float, T1: float = TAPER_TOP) -> float:
+    """Dominated width (£) at the band top, where the wedge rises from
+    ``phi omega`` to ``omega``: ``T1 omega (1-phi)/(1-omega) = T1 tau (1-phi)``."""
+    return T1 * VAT_FRACTION * (1.0 - phi) / (1.0 - VAT_FRACTION)
 
 
 def mass_in_band(centres, density, lo, hi, bin_width=BIN_WIDTH):
     """Integrate a binned density over [lo, hi) -> weighted firm count.
 
     Each bin spans (centre - bin_width/2, centre + bin_width/2], on the
-    estimator's threshold-aligned edges; its contribution is its density times its overlap with [lo, hi), so partial
-    bins at the band edges count fractionally. (An earlier version used
-    bin-centre membership, which shifted every band by half a bin.)
+    estimator's threshold-aligned edges; its contribution is its
+    density times its overlap with the band, so partial bins at the band edges
+    count fractionally.
     """
     left = centres - bin_width / 2.0
     right = centres + bin_width / 2.0
@@ -73,179 +82,125 @@ def mass_in_band(centres, density, lo, hi, bin_width=BIN_WIDTH):
 
 
 def mass_in_band_exact(turnover, weight, lo, hi):
-    """Weighted firm mass with turnover in [lo, hi), exact microdata masks."""
-    import numpy as _np
-    m = (turnover >= lo) & (turnover < hi)
-    return float(_np.sum(weight[m]))
+    """Weighted firm count with turnover in (lo, hi], exact microdata masks.
+
+    A firm at exactly the threshold has not exceeded it (VATA 1994 Sch. 1
+    para 1(1)), so it is not counted above it.
+    """
+    m = (turnover > lo) & (turnover <= hi)
+    return float(np.sum(weight[m]))
+
+
+def load_counts_frame(vintage: str = VINTAGE) -> pd.DataFrame:
+    """Turnover (£), weight and flags for every synthetic firm."""
+    df = pd.read_csv(
+        SYNTHETIC_DATA_DIR / f"synthetic_firms_{vintage}.csv",
+        usecols=["annual_turnover_k", "weight", "vat_scope", "vat_registered", "in_frame"],
+    )
+    out = pd.DataFrame({"turnover": df["annual_turnover_k"] * 1000.0, "weight": df["weight"]})
+    for c in ("vat_scope", "vat_registered", "in_frame"):
+        out[c] = df[c].astype(bool)
+    return out
+
+
+def band_counts(df: pd.DataFrame) -> dict:
+    """The two baseline counts and the reduced-rate counts, from the microdata."""
+    scope = df[df["vat_scope"]]
+    t, w = scope["turnover"].to_numpy(), scope["weight"].to_numpy()
+    rows = []
+    for label, phi in RATE_VARIANTS:
+        a, b = primary_width(phi), secondary_width(phi)
+        rows.append({
+            "label": label, "phi": phi, "a": a, "b": b,
+            "jump": phi * VAT_FRACTION * T_STAR,
+            "jump_b": (1.0 - phi) * VAT_FRACTION * TAPER_TOP,
+            "obs": mass_in_band_exact(t, w, T_STAR, T_STAR + a),
+            "obs_b": mass_in_band_exact(t, w, TAPER_TOP, TAPER_TOP + b) if b else 0.0,
+        })
+    reg = df[df["vat_registered"] & df["in_frame"]]
+    frame = df[df["in_frame"]]
+    lo = T_STAR / (1.0 + TAU_MAX)
+    return {
+        "rows": rows,
+        "absorb_lo": lo,
+        "absorb_registered": mass_in_band_exact(
+            reg["turnover"].to_numpy(), reg["weight"].to_numpy(), lo, T_STAR),
+        "absorb_frame": mass_in_band_exact(
+            frame["turnover"].to_numpy(), frame["weight"].to_numpy(), lo, T_STAR),
+    }
 
 
 def main() -> None:
-    t_star = float(NotchModel(VINTAGE).t_star)  # 85.0 (£k), from VINTAGES config
+    counts = band_counts(load_counts_frame())
+    rows, base = counts["rows"], counts["rows"][0]
 
-    # --- Build observed + mass-conserving counterfactual densities ----------
-    # Exposure counts are for firms that face the notch: in-scope VAT firms
-    # (issue #37). Out-of-scope enterprises are not liable at any turnover.
-    est = BunchingEstimator(VINTAGE, scope_only=True)
-    res = est.estimate()  # reduced-form solve on the in-scope density
-    centres = res["centres"]
-    f_obs = res["f_obs"]
-    f_cf = res["f_cf"]
-    E = res["E"]            # excess mass below T* (weighted firms)
-    y_R = res["y_R"]        # endogenous marginal buncher (£k)
-    Delta_R = res["Delta_R"]
+    # Smooth counterfactual density on the in-scope firms, for context.
+    res = BunchingEstimator(VINTAGE, scope_only=True).estimate()
+    cf = {
+        r["label"]: mass_in_band(
+            res["centres"], res["f_cf"], T_STAR / 1000.0, (T_STAR + r["a"]) / 1000.0)
+        for r in rows
+    }
+    frame_res = BunchingEstimator(VINTAGE).estimate()
 
-    # Cross-check the counterfactual is the one used internally (same fn/args).
-    c2, fobs2 = bin_density(
-        est.firms["annual_turnover_k"].to_numpy(),
-        est.firms["weight"].to_numpy(),
-        t_star,
-    )
-    fcf2 = fit_counterfactual(c2, fobs2, t_star, DEFAULT_DEGREE, DEFAULT_WINDOW, DEFAULT_WINDOW)
-    assert np.allclose(f_cf, fcf2), "counterfactual density mismatch"
-
-    total_obs_mass = float(np.sum(f_obs) * BIN_WIDTH)
-
-    # --- Per-variant dominated-region masses --------------------------------
-    rows = []
-    tk = est.firms["annual_turnover_k"].to_numpy()
-    wt = est.firms["weight"].to_numpy()
-    for label, tau in RATE_VARIANTS:
-        a = t_star * tau / (1.0 - tau)          # Kleven-Waseem width (£k)
-        lo, hi = t_star, t_star + a
-        obs = mass_in_band_exact(tk, wt, lo, hi)
-        cf = mass_in_band(centres, f_cf, lo, hi)
-        rows.append({
-            "label": label,
-            "tau": tau,
-            "a": a,
-            "lo": lo,
-            "hi": hi,
-            "obs": obs,
-            "cf": cf,
-            "net": cf - obs,   # net missing (displaced) mass in band
-        })
-
-    # --- Secondary dominated region at the reduced-rate band top ------------
-    # A banded reduced rate reverts to the standard rate tau at the band top
-    # T1, creating a SECOND notch with dominated width a' = T1*(tau-r)/(1-tau).
-    # The total dominated turnover under a reduced rate is primary + secondary.
-    band_top = t_star + REDUCED_RATE_BAND_WIDTH      # £105k
-    sec_rows = []
-    for label, tau_r in RATE_VARIANTS[1:]:           # 15% and 10% only
-        a_sec = band_top * (TAU - tau_r) / (1.0 - TAU)
-        lo, hi = band_top, band_top + a_sec
-        obs = mass_in_band_exact(tk, wt, lo, hi)
-        cf = mass_in_band(centres, f_cf, lo, hi)
-        prim = next(r for r in rows if r["tau"] == tau_r)
-        sec_rows.append({
-            "label": label, "tau": tau_r, "a_sec": a_sec,
-            "lo": lo, "hi": hi, "obs": obs, "cf": cf,
-            "prim_obs": prim["obs"], "total_obs": prim["obs"] + obs,
-        })
-
-    # Baseline (20%) is the paper's actual dominated region.
-    base = rows[0]
-
-    # --- Context shares -----------------------------------------------------
-    # "All firms near the threshold": below-window + above up to marginal buncher.
-    near_lo = t_star - DEFAULT_WINDOW
-    near_hi = max(y_R, base["hi"])
-    near_mass_obs = mass_in_band(centres, f_obs, near_lo, near_hi)
-    cf_share_of_near = base["cf"] / near_mass_obs if near_mass_obs else float("nan")
-
-    # Missing mass above T* (cf - obs) within the baseline dominated band:
-    # this is the directly displaced mass the dominated region concerns.
-    missing_in_band = base["cf"] - base["obs"]
-
-    # --- Write report -------------------------------------------------------
-    lines = []
+    lines: list[str] = []
     W = lines.append
-    W("=" * 74)
-    W("EMPIRICAL MASS IN THE VAT-NOTCH DOMINATED REGION")
-    W(f"vintage = {VINTAGE}   T* = GBP {t_star*1000:,.0f}   tau = {TAU:.2f}")
-    W("=" * 74)
+    W("=" * 78)
+    W("FIRMS NEAR THE THRESHOLD, BY DOMINATED-REGION WIDTH")
+    W(f"vintage = {VINTAGE}   T* = GBP {T_STAR:,.0f}   standard rate = {TAU_MAX:.2f}   "
+      f"VAT fraction = {VAT_FRACTION:.4f}")
+    W("=" * 78)
     W("")
-    W("Dominated region (Kleven-Waseem):  a = T* * tau/(1-tau)")
-    W("Bands measured on the WEIGHTED in-scope (VAT-liable) synthetic firms;")
-    W("  out-of-scope PAYE-only/exempt enterprises face no notch and are excluded.")
-    W("  OBS uses exact band masks on the microdata; CF integrates the binned")
-    W("  counterfactual with fractional edge-bin overlap.")
-    W("  OBS = observed weighted firms in band")
-    W("  CF  = weighted firms the mass-conserving no-bunching counterfactual")
-    W("        density places in band  (total smooth density across the band)")
-    W("  NET = CF - OBS: positive = mass the counterfactual places in the band")
-    W("        beyond what is observed (missing/displaced); NEGATIVE = observed")
-    W("        surplus over the smooth counterfactual (no displacement read).")
+    W("Dominated region, in RECEIPTS at customer prices:")
+    W(f"  a = T* omega/(1-omega) = tau T* = GBP {base['a']:,.0f}, "
+      f"from GBP {T_STAR:,.0f} to GBP {T_STAR + base['a']:,.0f}")
+    W(f"  jump in net revenue at T*: omega T* = GBP {base['jump']:,.0f}; "
+      f"at a 40% value-added share GBP {0.4 * base['jump']:,.0f}")
     W("")
-    hdr = (f"{'rate / band':<22}{'width a (GBP)':>14}{'band (GBP k)':>18}"
-           f"{'OBS':>12}{'CF':>12}{'NET disp.':>12}")
+    W("The data's turnover excludes VAT, so neither count below is a count of")
+    W("firms inside the dominated region.")
+    W("")
+    W("BASELINE COUNTS")
+    W(f"  (1) in-scope firms within one width above the threshold, reported "
+      f"turnover (GBP {T_STAR:,.0f}, GBP {T_STAR + base['a']:,.0f}]: {base['obs']:,.0f}")
+    W(f"  (2) registered frame firms with reported turnover "
+      f"(GBP {counts['absorb_lo']:,.0f}, GBP {T_STAR:,.0f}]: {counts['absorb_registered']:,.0f}")
+    W(f"      all frame firms in the same interval: {counts['absorb_frame']:,.0f}")
+    W("")
+    W("ONE WIDTH ABOVE THE THRESHOLD, BY RATE (in-scope firms, reported turnover)")
+    W("  OBS = weighted firms in the interval; CF = the bunching estimator's")
+    W("  polynomial counterfactual integrated over the same interval.")
+    hdr = f"{'rate / band':<22}{'width a (GBP)':>14}{'interval (GBP k)':>20}{'OBS':>12}{'CF':>12}"
     W(hdr)
     W("-" * len(hdr))
     for r in rows:
-        band = f"[{r['lo']:.0f}, {r['hi']:.3f})"
-        W(f"{r['label']:<22}{r['a']*1000:>14,.0f}{band:>18}"
-          f"{r['obs']:>12,.0f}{r['cf']:>12,.0f}{r['net']:>12,.0f}")
+        band = f"({T_STAR/1000:.0f}, {(T_STAR + r['a'])/1000:.3f}]"
+        W(f"{r['label']:<22}{r['a']:>14,.0f}{band:>20}{r['obs']:>12,.0f}{cf[r['label']]:>12,.0f}")
     W("-" * len(hdr))
     W("")
-    W("INTERPRETATION (baseline 20% notch, band [85,000, 106,250)):")
-    W(f"  Observed firms in dominated region ........ {base['obs']:>12,.0f}")
-    W(f"  Counterfactual total density in band (CF).. {base['cf']:>12,.0f}")
-    W(f"  NET displaced mass in band (CF - OBS) ..... {missing_in_band:>12,.0f}")
-    W(f"  CF mass as share of firms near threshold .. {cf_share_of_near:>12.3f}")
+    W(f"SECOND STEP at the relief band top (T1 = GBP {TAPER_TOP:,.0f}):")
+    W("  the wedge rises from phi omega to omega; width T1 tau (1 - phi).")
+    for r in rows[1:]:
+        total, width = r["obs"] + r["obs_b"], r["a"] + r["b"]
+        W(f"  {r['label']}  jumps GBP {r['jump']:,.0f} at T* and GBP {r['jump_b']:,.0f} at T1")
+        W(f"  {r['label']}  secondary ({TAPER_TOP/1000:.0f}, {(TAPER_TOP + r['b'])/1000:.3f}] "
+          f"width GBP {r['b']:,.0f}  OBS = {r['obs_b']:,.0f}")
+        W(f"            total width GBP {width:,.0f} (baseline {base['a']:,.0f}, "
+          f"{100*(width/base['a']-1):+.1f}%)")
+        W(f"            primary OBS {r['obs']:,.0f} + secondary OBS {r['obs_b']:,.0f}"
+          f" = TOTAL {total:,.0f}  (baseline {base['obs']:,.0f},"
+          f" {100*(total/base['obs']-1):+.1f}%)")
     W("")
-    W("  Note: the headline displaced-mass number is NET (CF - OBS), not the")
-    W("  total CF density. The band is wide, so most CF firms in it would")
-    W("  relocate to OTHER registered turnover levels, not disappear; only the")
-    W("  NET deficit is the mass the notch evacuates from the dominated region.")
-    W("")
-    W("REFORM-SHRUNK BANDS (net displaced mass):")
-    W(f"  15% -> band width GBP {rows[1]['a']*1000:,.0f}: net displaced = {rows[1]['net']:,.0f} firms"
-      f"  (CF total {rows[1]['cf']:,.0f})")
-    W(f"  10% -> band width GBP {rows[2]['a']*1000:,.0f}: net displaced = {rows[2]['net']:,.0f} firms"
-      f"  (CF total {rows[2]['cf']:,.0f})")
-    W("")
-    W(f"SECONDARY NOTCH at the reduced-rate band top (T1 = GBP {band_top*1000:,.0f}):")
-    W("  A banded reduced rate reverts to tau=20% at T1, adding a SECOND")
-    W("  dominated region a' = T1*(tau-r)/(1-tau). Total dominated turnover and")
-    W("  mass = primary [T*, T*+a] + secondary [T1, T1+a'].")
-    for s in sec_rows:
-        W(f"  {s['label']:<9} secondary [{s['lo']:.0f}, {s['hi']:.3f}) "
-          f"width GBP {s['a_sec']*1000:,.0f}  OBS = {s['obs']:,.0f}")
-        W(f"            primary OBS {s['prim_obs']:,.0f} + secondary OBS {s['obs']:,.0f}"
-          f" = TOTAL {s['total_obs']:,.0f}  (baseline {base['obs']:,.0f},"
-          f" {100*(s['total_obs']/base['obs']-1):+.1f}%)")
-    W("")
-    W("REDUCED-FORM BUNCHING on the IN-SCOPE density (context for the masses above;")
-    W("  NOT the paper's bunching headline, which runs on the full ONS-frame density):")
-    frame_res = BunchingEstimator(VINTAGE).estimate()
+    W("REDUCED-FORM BUNCHING on the IN-SCOPE density (context only; the paper's")
+    W("  bunching headline runs on the full ONS-frame density):")
     W(f"  frame-density headline: E = {frame_res['E']:,.0f} (gross), "
       f"E_net = {frame_res['E_net']:,.0f}, Delta_R = {frame_res['Delta_R']:,.0f}, "
       f"y_R = GBP {frame_res['y_R']*1000:,.0f}"
       + (" [censored]" if frame_res['y_R_censored'] else ""))
-    W(f"  in-scope excess mass below T*  E       = {E:,.0f} firms")
-    W(f"  missing mass above T*      Delta_R = {Delta_R:,.0f} firms")
-    W(f"  marginal buncher           y_R     = GBP {y_R*1000:,.0f}"
+    W(f"  in-scope excess mass below T*  E       = {res['E']:,.0f} firms")
+    W(f"  missing mass above T*      Delta_R = {res['Delta_R']:,.0f} firms")
+    W(f"  marginal buncher           y_R     = GBP {res['y_R']*1000:,.0f}"
       + (" [censored at search cap]" if res['y_R_censored'] else ""))
-    W(f"  NET displaced mass in 20% dominated band = {missing_in_band:,.0f} firms")
-    W("")
-    if E < 100:
-        W("  The estimator finds NO excess mass below the threshold on this")
-        W("  population (E ~ 0): the corrected net-liability calibration produces")
-        W("  no synthetic bunching, so the dominated-region masses above are")
-        W("  TARGET-BAND GEOMETRY (weighted firms located in each band), not")
-        W("  behavioural displacement. The band masses answer 'how many weighted")
-        W("  firms sit where the schedule makes location dominated', which is the")
-        W("  policy-relevant exposure count for each reform variant.")
-    else:
-        W("  By mass conservation the excess mass E that bunches just below T*")
-        W("  is the mass that, absent the notch, would have spread into the")
-        W("  region above T*. Compare magnitudes of E, Delta_R, and the NET band")
-        W("  mass; the wide band also captures smooth-density deficit beyond y_R.")
-        W("  (The TOTAL CF density in the band is NOT the displaced mass and")
-        W("  should not be compared to E -- that would be a category error.)")
-    W("")
-    W(f"  total observed weighted mass on [{est.firms['annual_turnover_k'].min():.0f},"
-      f"{est.firms['annual_turnover_k'].max():.0f}] est. range = {total_obs_mass:,.0f}")
     W("")
     W("script: firm-microsim-dominated-region")
     text = "\n".join(lines)

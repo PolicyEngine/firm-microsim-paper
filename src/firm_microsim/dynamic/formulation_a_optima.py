@@ -3,18 +3,18 @@
 This module draws the firm-problem geometry behind Section~\\ref{sec:behavioural}
 of the paper. It plots the value-added (formulation~A) profit
 
-    pi_A(y) = (1 - delta) * (1 - tau * f(y)) * y - C(y; n, e),
+    pi_A(y) = (1 - delta) * (1 - omega * f(y)) * y - C(y; n, e),
     C(y; n, e) = (n / (1 + 1/e)) * (y / n) ** (1 + 1/e),
 
-for the statutory rate ``tau = TAU_MAX`` and a fixed ability ``n`` and turnover
+for the VAT fraction ``omega = tau/(1+tau)`` (1/6 at 20%) and a fixed ability ``n`` and turnover
 elasticity ``e``, under two reform schedules ``f(y)`` -- the hard registration
-notch and the graduated taper -- and three deductible-input shares
+notch and the linear taper -- and three deductible-input shares
 ``delta in {0.0, 0.4, 0.8}``.  Each curve's local maxima are marked with dots and
 its global optimum with a star; a dashed vertical line marks the
 \\pounds85{,}000 threshold.  The value-added factor ``(1 - delta)`` simply scales
 the whole curve, while a higher ``delta`` shrinks the retained wedge
-``(1 - delta)(1 - tau)`` and so pulls the registered optimum
-``y* = n[(1 - delta)(1 - tau)]**e`` back toward the threshold.
+``(1 - delta)(1 - omega)`` and so pulls the registered optimum
+``y* = n[(1 - delta)(1 - omega)]**e`` back toward the threshold.
 
 House style matches :mod:`firm_microsim.dynamic.figures`: single teal palette,
 300 dpi, tight bounding box, dashed grid, top/right spines off, small per-axis
@@ -37,8 +37,8 @@ import numpy as np
 from firm_microsim.config import PAPER_DIR, RESULTS_DIR
 
 from .model import (
-    TAU_MAX,
     T_STAR,
+    VAT_FRACTION,
     iso_cost,
     schedule_notch,
     schedule_taper,
@@ -66,24 +66,24 @@ Y_MIN, Y_MAX, Y_STEP = 30_000.0, 180_000.0, 25.0
 
 SCHEDULES = (
     ("hard notch", schedule_notch),
-    ("graduated taper", schedule_taper),
+    ("linear taper", schedule_taper),
 )
 
 
 # ---------------------------------------------------------------------------
 # Formulation-A value-added profit and optima detection
 # ---------------------------------------------------------------------------
-def pi_a(y, n, e, delta, schedule, tau=TAU_MAX):
+def pi_a(y, n, e, delta, schedule, wedge=VAT_FRACTION):
     """Value-added (formulation~A) profit ``pi_A(y)`` (pounds).
 
-    ``pi_A(y) = (1 - delta)(1 - tau f(y)) y - C(y; n, e)`` where the schedule
-    factor ``f(y) = schedule(y) in [0, 1]`` is the fraction of the statutory
-    rate ``tau`` levied once registered and ``C`` is the iso-elastic own-factor
+    ``pi_A(y) = (1 - delta)(1 - wedge f(y)) y - C(y; n, e)`` where the schedule
+    factor ``f(y) = schedule(y) in [0, 1]`` is the fraction of the
+    VAT fraction ``wedge`` levied once registered and ``C`` is the iso-elastic own-factor
     cost :func:`firm_microsim.dynamic.model.iso_cost`.
     """
     y = np.asarray(y, dtype=float)
     f = np.asarray(schedule(y), dtype=float)
-    net = (1.0 - delta) * (1.0 - tau * f)
+    net = (1.0 - delta) * (1.0 - wedge * f)
     return net * y - iso_cost(y, n, e)
 
 
@@ -158,7 +158,7 @@ def make_figure(path, *, n=N_ABILITY, e=E_DEFAULT, deltas=DELTAS) -> Path:
         ax.axvline(T_STAR / 1000.0, color="gray", ls="--", lw=1.3, alpha=0.85,
                    zorder=2)
         ax.set_title(title, fontsize=LABEL_SIZE)
-        ax.set_xlabel("Annual turnover (£k)", fontsize=LABEL_SIZE)
+        ax.set_xlabel("Annual receipts at customer prices (£k)", fontsize=LABEL_SIZE)
         ax.set_xlim(Y_MIN / 1000.0, Y_MAX / 1000.0)
         _style_ax(ax)
 

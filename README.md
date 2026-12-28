@@ -5,9 +5,11 @@ Synthetic firm-level microsimulation of the UK VAT registration threshold.
 This repository builds an open, firm-level synthetic population of UK businesses
 — calibrated to official ONS and HMRC aggregates — that resolves the turnover
 distribution at the individual-firm level around the VAT registration threshold,
-where published statistics only report coarse bands. It supports bunching
-estimation, static revenue costings, and dynamic firm re-optimisation around the
-threshold notch.
+where published statistics only report coarse bands. It supports static
+revenue costings and turnover responses for assumed elasticities. It also runs a bunching
+estimator as a test of the data. No synthetic firm chooses its turnover, so the excess it finds
+is not independent evidence of how firms behave. For 2023-24 it comes at least largely
+from the calibration targets.
 
 ## Layout
 
@@ -44,9 +46,9 @@ threshold:
    relative-error loss) on **two declared universes** (issue #37):
    - the **ONS VAT/PAYE enterprise frame** (~2.72M enterprises): the population
      total, the employment-band totals and the OBR near-threshold shape;
-   - the **HMRC VAT-registered subset** (~2.18M traders in the provisional
-     2023-24 release; revised to 2.32M, including 141,300 of unknown turnover,
-     in the December 2025 release): trader counts by
+   - the **HMRC VAT-registered subset** (~2.18M traders of known turnover in 2023-24,
+     December 2025 release; the published total is 2.32M, including 141,300 of
+     unknown turnover): trader counts by
      turnover band and by trade sector, and net VAT liability by band. Each
      frame firm enters these rows with a *registration propensity* — the HMRC
      count in its turnover band divided by the frame's mass in that band
@@ -61,7 +63,7 @@ threshold:
 
 The result is ~2.94M firm rows (2.72M frame draws plus 0.22M appended traders)
 weighted to ~2.72M frame enterprises, of which ~2.18M are VAT-registered
-(2023-24, provisional HMRC release; see `data/README.md`).
+(2023-24; the 2024-25 population has ~3.00M rows and ~2.78M frame enterprises).
 Because the population is calibrated **to** the HMRC aggregates, agreement
 with them is an internal consistency check, not external validation.
 
@@ -79,8 +81,8 @@ with a single switch (see `data/README.md`):
 
 | Vintage | Data | Threshold | Role |
 | --- | --- | --- | --- |
-| `2023-24` (default) | ONS 2024 + HMRC 2023-24 | £85,000 | Paper baseline |
-| `2024-25` | ONS 2025 + HMRC 2024-25 | £90,000 | Latest gov data |
+| `2023-24` (default) | ONS 2024 + HMRC 2023-24 (revised, December 2025) | £85,000 | Paper baseline |
+| `2024-25` | ONS 2026 + HMRC 2024-25 | £90,000 | Latest gov data |
 
 ## Usage
 
@@ -128,14 +130,16 @@ traders. Static and behavioural costings use in-scope firms only.
 ```bash
 make sync              # install the locked environment
 make reproduce         # rebuild both vintages (seed 42) and the checked artifacts
-make reproduce-heavy   # reproduce, plus seed sensitivity and placebo B
+make results           # the same without the two builds, from data/synthetic/ on disk
+make reproduce-heavy   # reproduce, plus seed sensitivity and the placebo rebuild
+make rebase            # after changing a data source in config.py
 ```
 
-`make reproduce` runs the ONS extract, builds both synthetic vintages with seed
-42, regenerates the `results/*.txt` and `results/*.png` artifacts the paper
-reads, copies the figures into `paper/figures/` and runs
+`make reproduce` runs the ONS and HMRC extracts, builds both synthetic vintages
+with seed 42, regenerates the `results/*.txt` and `results/*.png` artifacts the
+paper reads, copies the figures into `paper/figures/` and runs
 `scripts/claims.py --check` against the manuscript. It takes about five minutes
-on a recent laptop. It does not regenerate three things:
+on a recent laptop with free memory. It does not regenerate these:
 
 - the OBR chart `paper/figures/obr_vat_bunching_85k.png` and
   `data/processed/obr_vat_bunching.csv` (run
@@ -144,16 +148,23 @@ on a recent laptop. It does not regenerate three things:
 - the Microcosm/Ledger comparison `results/populace_ledger_comparison.txt` and
   `results/populace_ledger_provenance.json` (see
   [Microcosm/Ledger migration check](#microcosmledger-migration-check));
-- the heavy artifacts `results/seed_sensitivity.txt` and
-  `results/placebo_bunching.txt`, which `make reproduce-heavy` adds (three
-  full builds for the seed sensitivity, one for placebo B).
+- `results/seed_sensitivity.txt` (three full builds) and the placebo runs that
+  rebuild a population, which `make reproduce-heavy` adds;
+- the rules-engine cross-check (`make crosscheck PE_UK=... PE_CORE=...`, two pinned checkouts).
 
-The PDF is rendered by the Paper workflow in CI (see `paper/README.md`).
+The Microcosm/Ledger comparison is carried over from June 2026 and was not rerun on the
+current sources. `results/claims.json` marks any number in the paper that is carried
+forward from an earlier build; at present there is none.
+
+The Paper workflow in CI renders the PDF. `make paper` builds it locally with
+latexmk or [tectonic](https://tectonic-typesetting.github.io/), and
+`make check-pdf` checks that pound signs print.
 
 The processed ONS tables are rebuilt from the raw workbooks by
 `scripts/etl_ons_tables.py` (Table 8 for turnover sizebands, Table 3 for
-employment sizebands, both counting enterprises); `--check` fails if a checked
-CSV differs from the extract, and `tests/test_data_universes.py` runs it.
+employment sizebands, both counting enterprises), and the HMRC tables by
+`scripts/etl_hmrc_tables.py`. `--check` fails if a checked CSV differs from the
+extract.
 
 ## Paper
 
@@ -178,8 +189,26 @@ artifacts to `paper/out/`; the checked-in submission PDF is `paper/main.pdf`.
 The legacy direct-LaTeX entrypoint `paper/main.tex` remains available for
 debugging and uses the same shared frontmatter/body inputs.
 
-The current Vercel deployment is
-<https://firm-microsim-paper.vercel.app/>.
+The Vercel deployment is <https://firm-microsim-paper.vercel.app/>. It may lag
+behind the checked-in paper.
+
+## VAT base
+
+VAT is 20% of the VAT-exclusive price, so at fixed customer prices a registered
+firm owes 1/6 of its receipts (VATA 1994 s.19(2)). The notch model uses that
+fraction: the dominated region at £85,000 is £17,000 wide and the costed tapers
+end at £127,500. Versions before December 2026 applied 20% to receipts, which
+gave £21,250 and £141,667.
+
+## Rules-engine cross-check
+
+`make crosscheck` recomputes the static VAT accounting with the firm VAT rules of
+[policyengine-uk](https://github.com/PolicyEngine/policyengine-uk), a separate
+encoding of the VAT Act 1994, for the synthetic firms with turnover of £50,000 to
+£150,000. It writes `results/engine_crosscheck.txt`. Those rules are an unmerged
+draft, read at commit `ecc8455`, the head of draft pull request 3738 (a stack whose
+title is about court fees), so the check is not part of `make reproduce`. It
+tests rule logic only. Both sides use the same synthetic firms and weights.
 
 ## Citation and licensing
 
@@ -190,33 +219,30 @@ MIT licence does not relicense third-party data. A submission release should be
 tagged and archived with a DOI, which can then be added to `CITATION.cff` and
 the manuscript without changing the computational results.
 
-## Calibration accuracy
+## Calibration fit
 
-The population is calibrated to **five** official ONS + HMRC target groups; the
-validator scores each dimension as
-`accuracy = max(0, 1 − |synthetic − target| / |target|)`, HMRC dimensions on
-VAT-registered rows and ONS dimensions on frame rows. The displayed error is
-the clipped complement of that score, not a signed relative error. **Overall**
-is the simple mean over the five calibrated dimensions below.
-Reproduce with:
+The population is calibrated to **five** official ONS + HMRC target groups. The
+validator scores each target as `max(0, 1 - |synthetic - target| / |target|)`
+and averages within the group, HMRC dimensions on VAT-registered rows and ONS
+dimensions on frame rows. "Before" is the score with every weight equal to one.
+Three of the five dimensions hold before any optimisation, so the sector counts
+and liability by band are the ones that show what the calibration does. The
+scores measure fit to targets. They do not show that the rows resemble real
+firms. Reproduce with `uv run firm-microsim-report`.
 
-```bash
-uv run firm-microsim-report
-```
-
-| Calibrated dimension | 85k (2023-24) | 90k (2024-25) |
-| --- | ---: | ---: |
-| HMRC turnover bands (registered rows; hold by construction) | 100.0% | 100.0% |
-| ONS population (frame rows) | 99.7% | 99.9% |
-| Employment bands (frame rows) | 99.8% | 99.9% |
-| Sector distribution (registered rows) | 93.3% | 92.5% |
-| VAT liability by band (6 calibrated bands, registered rows) | 96.9% | 98.1% |
-| **Overall (5 calibrated dimensions)** | **98.0%** | **98.1%** |
+| Dimension | 2023-24 before | 2023-24 after | 2024-25 before | 2024-25 after |
+| --- | --- | --- | --- | --- |
+| HMRC turnover bands (registered rows; hold by construction) | 100.0% | 100.0% | 100.0% | 100.0% |
+| ONS population (frame rows) | 100.0% | 99.8% | 100.0% | 99.8% |
+| Employment bands (frame rows) | 99.7% | 99.8% | 99.4% | 99.8% |
+| Sector distribution (registered rows) | 67.2% | 93.5% | 66.2% | 92.3% |
+| VAT liability by band (6 calibrated bands, registered rows) | 51.9% | 97.5% | 55.0% | 97.8% |
+| Overall (mean of the five) | 83.8% | 98.1% | 84.1% | 97.9% |
 
 **VAT liability by *sector*** is **not** a calibration target — it is reported as
 an informational diagnostic only, and neither is the **below-threshold
 (£1-to-Threshold) liability band**: its HMRC total is remitted by voluntary
-registrants (input-reclaim traders averaging ~£2,150 net) whom the
+registrants (input-reclaim traders averaging ~£2,250 net) whom the
 standard-rate-on-value-added liability model does not represent, so calibrating
 it against the whole below-threshold population distorts near-threshold
 weights (see the paper's data section). The model draws per-firm input
@@ -244,8 +270,9 @@ minutes);
 headline aggregates reproduce the full build within ~0.3% and local bunching
 statistics within ~5%. Use for development only — release artifacts are
 full-size. Generator-seed sensitivity of the full build is recorded in
-`results/seed_sensitivity.txt` (E ±401, raise ±£1.1m / taper ±£1.1m, base
-±£0.63bn across seeds — the scope flag is a seeded draw; reproduce with
+`results/seed_sensitivity.txt` (2023-24, seeds 42, 7 and 99: E 9,827, 9,079 and 8,576;
+b_LLAT 0.42, 0.21 and 0.10; half-range £1.9m on the £100k threshold and £1.7m on
+the linear taper; reproduce with
 `uv run python scripts/seed_sensitivity.py`).
 
 ## Microcosm/Ledger migration check
@@ -280,11 +307,12 @@ uv run firm-microsim-microcosm-ledger \
 ```
 
 The current reference comparison shows exact parity between the Ledger-backed
-targets and the paper's processed 2024-25 numeric inputs: six normalized source
+targets and the paper's processed 2024-25 numeric inputs (`data/processed/2024-25/`, with the ONS 2025
+edition; the 2024-25 vintage now takes its ONS tables from the 2026 edition, which this check does not cover): six normalized source
 tables checked, zero mismatches, max numeric difference 0. It does **not** exactly
 replicate the paper's generated synthetic population: Microcosm's shared optimizer
 landed at 93.8% overall accuracy under its own validator versus the paper's
-then-90.5% (2024-25 scores 98.1% on the current two-universe build,
+then-90.5% (2024-25 scores 97.9% on the current two-universe build,
 `results/calibration_accuracy.txt`), but that overall pair is **not
 like-for-like**: HMRC turnover-band accuracy uses different band sets, and sector
 distribution reflects different calibration-target definitions. The directly
@@ -334,25 +362,30 @@ results. Run:
 uv run firm-microsim-static   # -> results/{vat_threshold_revenue_impact,revenue_impact_2025_26,firms_impact_2025_26}.png
 ```
 
-- `vat_threshold_revenue_impact.png` — the £85k→£90k anchor reform vs HMRC's
-  published costing, by fiscal year. **Built on the £85k / 2023-24 vintage** —
-  the pre-reform basis HMRC actually had at the 6 March 2024 costing. Each year
-  differences revenue under the £90k policy and under the counterfactual
-  threshold path (85/85/87/89/92k), releasing in-scope firms only below the
-  £88k deregistration threshold: −250/−234/−200/−65/+123 vs HMRC
-  −150/−185/−125/−50/+65 £m; with 43% voluntary retention −142/−134/−114/−37/+123.
-  HMRC's figures lie between the two conventions in every release year. See
-  `results/static_sweep.txt` for the whole-band and fixed-preference
-  sensitivities.
+- `vat_threshold_revenue_impact.png` — the £85k→£90k increase against HMRC's
+  published costing, by fiscal year, on the £85k / 2023-24 vintage. Each year
+  takes the difference in revenue between the £90k policy and the counterfactual
+  threshold path (85/85/87/89/92k, the author's reconstruction), and releases
+  in-scope firms only below the £88k deregistration threshold. Each year is taken on
+  its own, so firms that could leave in 2024-25 are back on the register in 2025-26:
+  −250/−236/−199/−65/+124 £m, against HMRC's −150/−185/−125/−50/+65. If every firm
+  free to leave has left and stayed out, the figures are −250/−371/−217/−65/+103
+  (not drawn; `results/engine_crosscheck.txt`). The data do not show which is closer.
+  Across all conventions the 2025-26 figure runs from −41 to −383. With 43% of
+  the liability released in the first case retained, the figures are −142/−135/−114/−37/+124. The conventions
+  are the author's, so this is a consistency check and not a validation. See
+  `results/static_sweep.txt` for the other conventions.
 - `revenue_impact_2025_26.png` / `firms_impact_2025_26.png` — the forward static
   sweep of registration thresholds (£70k–£120k) vs the current £90k baseline,
-  **on the £90k / 2024-25 vintage**.
+  **on the £90k / 2024-25 vintage**. The cut side shows the upper end of a range
+  that starts at zero: it assumes that every unregistered frame firm below the
+  threshold makes taxable supplies, which no official source confirms.
 
-**Two vintages, two exercises, one convention.** The anchor reform uses the
-£85k vintage. Its headline releases only in-scope firms in `[85,88)k`, below
-the new £88k deregistration threshold. Because turnover is aged forward, that
+**Two vintages, two exercises, one convention.** The April 2024 increase uses the
+£85k vintage. The drawn series releases only in-scope firms above £85k and up
+to the new £88k deregistration threshold. Because turnover is aged forward, that
 band is populated mainly by firms whose data-year turnover was *below* £85k and
-which nominal growth carries into it: 84% of the 2025-26 released liability
+which nominal growth carries into it: 83% of the 2025-26 released liability
 belongs to firms that were voluntary registrants at the data year. The forward
 sweep uses the current £90k vintage
 and is likewise a direct mechanical reclassification of in-scope firms

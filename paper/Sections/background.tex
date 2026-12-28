@@ -1,49 +1,59 @@
 \section{Institutional background}
 \label{sec:background}
 
-\paragraph{Registration and the notch.} The United Kingdom levies a value-added
-tax at a standard rate of 20\% on most goods and services. A business must
-register once its taxable turnover over any rolling twelve-month period exceeds
-the registration threshold, after which it charges VAT on its taxable sales and
-reclaims VAT paid on inputs. Because registration makes VAT due on the firm's
-\emph{entire} taxable turnover rather than only the amount above the cutoff, the
-threshold is a \emph{notch}---a discrete jump in liability---and not a kink. The
-cost of crossing is largest for consumer-facing firms with limited pass-through
-and small reclaimable input shares, for whom the incentive is to restrain
-turnover and locate just below the threshold \citep{liuetal2021,klevenwaseem2013}.
+\paragraph{Registration and the notch.} The United Kingdom levies VAT at a standard
+rate of 20\% on most goods and services. A business must register once its taxable
+turnover over the previous twelve months has exceeded the registration threshold
+\citep[Schedule~1, paragraph~1]{vata1994}. It then charges VAT on its taxable sales and
+reclaims VAT paid on its purchases. Registration makes VAT due on \emph{all} taxable sales and not only on
+the amount above the cutoff, so the threshold is a notch and not a kink. A trader that has become liable may leave when it expects
+taxable turnover of no more than the deregistration threshold, which is \pounds2{,}000 lower. A trader that registered by
+choice and never exceeded the registration threshold may leave on request \citep[Schedule~1, paragraphs~4 and~13(1)]{vata1994}.
+The incentive to stay below the threshold is largest for firms that sell to consumers
+and buy few VAT-bearing inputs \citep{liuetal2021}.
 
-\paragraph{Value added, input reclaim, and voluntary registration.} Real VAT is a
-tax on \emph{value added}, not on turnover: a registered firm charges output VAT
-on its sales but reclaims input VAT on its purchases. The model reflects this:
-each synthetic firm's net liability is the standard rate applied to its value
-added (Section~\ref{sec:data}), and under the value-added formulation the notch's dominated region is invariant to the
-firm's input share (Section~\ref{sec:model}). Two features of the real system remain outside the
-model's scope. A large share of below-threshold firms register
-\emph{voluntarily}---$43\%$ of companies with turnover below the threshold
-were VAT-registered in \citet{liuetal2021}'s sample of incorporated firms,
-2004--05 to 2014--15, with registration driven by input-VAT reclaim and
-business-to-business sales---and for them the threshold carries no bunching incentive; voluntary
-registration enters the model only as a registration-rate parameter and a
-retention sensitivity, not as a choice. And net-repayment traders (zero-rated
-exporters and similar, HMRC's negative-liability column) are not represented,
-because the public aggregates do not resolve rated structure by turnover band.
+\paragraph{What the 20\% applies to.} VAT is charged on the VAT-exclusive price. The
+law sets the value of a supply as the amount which, with the VAT added, equals the
+consideration paid \citep[section~19(2)]{vata1994}. If a customer pays \pounds120, the
+value is \pounds100 and the VAT is \pounds20, which is one sixth of the payment.
+An unregistered trader charges no VAT, so its turnover for the
+registration test is the whole payment. A trader that registers and keeps its customer
+prices unchanged gives up one sixth of its receipts, before any input tax it reclaims.
+Section~\ref{sec:model} uses this \emph{VAT fraction} throughout.
+
+\paragraph{Input tax and voluntary registration.} A registered firm pays output tax less input tax. The
+model gives each synthetic firm a net liability of 20\% of its sales less
+its VAT-bearing purchases (Section~\ref{sec:data}). It does not
+represent traders whose input tax exceeds their output tax, such as exporters with
+zero-rated sales.
+
+Many firms below the threshold register by choice. HMRC counts 671{,}100 traders with
+turnover between \pounds1 and the threshold in 2023--24 (Table~5a, December 2025
+release). In \citet{liuetal2021}'s sample, 43\% of companies with turnover
+below the threshold were registered over 2004--05 to 2014--15; they find voluntary registration more
+common among firms with higher input shares and fewer sales to consumers. The
+economics follow from the VAT fraction. A firm that sells to VAT-registered customers can add
+VAT to its price, because those customers reclaim it. Such a firm faces no notch and
+gains input credit. For a firm that sells to consumers at fixed prices, input credit alone does not
+offset the output VAT. HM Treasury's call for evidence also reports strong
+incentives to register among businesses that supply other registered businesses
+\citep{hmt2018cfe}. In the model, voluntary registration is a flag and a retention
+sensitivity. It is not a choice.
 
 \paragraph{Threshold history.} The registration threshold was held at
-\pounds85{,}000 from 1~April 2017 to 31~March 2024---a seven-year nominal freeze,
-the longest in the history of the tax---before being raised to \pounds90{,}000 on
+\pounds85{,}000 from 1~April 2017 to 31~March 2024 and raised to \pounds90{,}000 on
 1~April 2024, with the deregistration threshold rising from \pounds83{,}000 to
 \pounds88{,}000 \citep{hmrc_threshold,hoc_vat}. Because nominal turnover grows
 with inflation and real activity, freezing the threshold lowers it in real terms
-and draws an increasing number of firms towards the registration margin; the OBR
-analyses this fiscal-drag mechanism \citep{obr2023vat}; the stated objective of
+and draws more firms towards the registration margin, a mechanism the OBR
+analyses \citep{obr2023vat}. The government's stated aim for
 the April~2024 increase was to support businesses with the administrative and
-financial impact of VAT \citep{hmrc_threshold}. My
-data year is 2023--24, so the prevailing statutory threshold throughout my
-analysis is \pounds85{,}000. Figure~\ref{fig:obr_bunching} shows the pattern in
-the turnover distribution: the number of firms rises towards \pounds84{,}000 and
-falls sharply above \pounds85{,}000, and the projected 2025--26 distribution is
-more sharply bunched than the 2019--20 outturn as fiscal drag draws more firms
-towards the frozen threshold.
+financial impact of VAT \citep{hmrc_threshold}. My main
+data year is 2023--24, when the threshold was \pounds85{,}000.
+Figure~\ref{fig:obr_bunching} shows the OBR's
+turnover distribution. The number of firms rises towards \pounds84{,}000 and
+falls above \pounds85{,}000. The projected 2025--26 distribution has
+more firms close to the frozen threshold than the 2019--20 outturn.
 
 \begin{figure}[htbp]
 \centering
@@ -56,25 +66,23 @@ outturn and 2025--26 projection series (Open Government Licence).}
 \label{fig:obr_bunching}
 \end{figure}
 
-\paragraph{The reform debate.} The UK threshold is the highest in the OECD
-alongside Switzerland \citep{hmrc_threshold},
-and there is debate over whether to raise it---to reduce the compliance burden on
-small firms---or lower it, to broaden the base and reduce the growth distortion at
-the margin. Three families of reform feature, and I evaluate all three: a change in
-the threshold's \emph{level} (the \pounds85{,}000 to \pounds90{,}000 increase
-of April~2024 and further moves around it); a change in its \emph{shape} (a
-\emph{graduated taper} that phases the effective rate in over a band, replacing the
-notch with a continuous profile); and a change in its \emph{rate} (a \emph{reduced
-rate} for small firms in a band above the threshold, with the standard 20\% rate
-retained above). The taper and reduced-rate designs follow proposals in the UK
-policy debate: \citet{ots2017vat} canvassed a financial incentive or reduced
-effective rate to smooth the cliff-edge at the threshold, and HM Treasury's
-call for evidence on the registration threshold examined smoothing mechanisms
-in the same family \citep{hmt2018cfe}. EU law allowed Member States an
-optional ``graduated relief'' for small enterprises under Directive 2006/112
-and removed it
-from January~2025 on complexity grounds, in favour of a simple exemption with
-a transition tolerance \citep{eudirective2020285}---relevant precedent for the
-administrability of taper-style designs. A banded reduced rate introduces a
-smaller \emph{secondary} notch at the band top, which the continuous taper
-avoids. I cost all three by the same machinery in Section~\ref{sec:static}.
+\paragraph{The reform debate.} A higher threshold takes small firms out of VAT
+administration and lowers revenue. A lower one brings more small firms in, may raise revenue and moves the notch to smaller
+firms.
+The Office of Tax Simplification asked the government to examine the
+threshold and considered ``smoothing'' mechanisms, a financial taper among them
+\citep{ots2017vat}. HM Treasury's call for evidence then asked about administrative
+and financial smoothing \citep{hmt2018cfe}. EU law had allowed ``graduated
+relief'' for small enterprises. Directive 2020/285 removed it from
+January~2025, calling it a source of complexity, and lets a firm
+exceed the exemption threshold by up to 10\% for a transitional period
+\citep{eudirective2020285}. I cost three families of reform:
+\begin{itemize}
+\item a change in \emph{level}: the April~2024 increase and other threshold locations;
+\item a change in \emph{shape}: a taper that phases liability in over a band above the
+threshold;
+\item a change in \emph{rate}: a band in which firms remit half or three quarters of the
+net VAT otherwise due.
+\end{itemize}
+The designs are mine. They are in the spirit of the proposals above and do not reproduce
+any of them.

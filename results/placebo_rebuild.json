@@ -1,0 +1,23 @@
+{
+  "provenance": "rebuilt with this version of the code, on HMRC release 2025-12",
+  "rows": [
+    {
+      "label": "PLACEBO B1 (OBR only)",
+      "b": 0.04089226182307106,
+      "E": 6321.977002646276,
+      "E_net": 6213.267623840904,
+      "b_llat": 0.6745363775855048,
+      "y_R": 100.0,
+      "y_R_censored": true
+    },
+    {
+      "label": "PLACEBO B2 (OBR, HMRC)",
+      "b": -0.01133279070255027,
+      "E": 641.4274357704617,
+      "E_net": -1809.712833918058,
+      "b_llat": -0.18223874488279482,
+      "y_R": 100.0,
+      "y_R_censored": true
+    }
+  ]
+}

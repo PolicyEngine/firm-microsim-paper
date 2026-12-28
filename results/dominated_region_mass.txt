@@ -1,66 +1,46 @@
-==========================================================================
-EMPIRICAL MASS IN THE VAT-NOTCH DOMINATED REGION
-vintage = 2023-24   T* = GBP 85,000   tau = 0.20
-==========================================================================
+==============================================================================
+FIRMS NEAR THE THRESHOLD, BY DOMINATED-REGION WIDTH
+vintage = 2023-24   T* = GBP 85,000   standard rate = 0.20   VAT fraction = 0.1667
+==============================================================================
 
-Dominated region (Kleven-Waseem):  a = T* * tau/(1-tau)
-Bands measured on the WEIGHTED in-scope (VAT-liable) synthetic firms;
-  out-of-scope PAYE-only/exempt enterprises face no notch and are excluded.
-  OBS uses exact band masks on the microdata; CF integrates the binned
-  counterfactual with fractional edge-bin overlap.
-  OBS = observed weighted firms in band
-  CF  = weighted firms the mass-conserving no-bunching counterfactual
-        density places in band  (total smooth density across the band)
-  NET = CF - OBS: positive = mass the counterfactual places in the band
-        beyond what is observed (missing/displaced); NEGATIVE = observed
-        surplus over the smooth counterfactual (no displacement read).
+Dominated region, in RECEIPTS at customer prices:
+  a = T* omega/(1-omega) = tau T* = GBP 17,000, from GBP 85,000 to GBP 102,000
+  jump in net revenue at T*: omega T* = GBP 14,167; at a 40% value-added share GBP 5,667
 
-rate / band            width a (GBP)      band (GBP k)         OBS          CF   NET disp.
-------------------------------------------------------------------------------------------
-20% (baseline notch)          21,250     [85, 106.250)     142,834     130,570     -12,263
-15% band                      15,000     [85, 100.000)     117,846      99,254     -18,592
-10% band                       9,444      [85, 94.444)      74,398      67,470      -6,928
-------------------------------------------------------------------------------------------
+The data's turnover excludes VAT, so neither count below is a count of
+firms inside the dominated region.
 
-INTERPRETATION (baseline 20% notch, band [85,000, 106,250)):
-  Observed firms in dominated region ........      142,834
-  Counterfactual total density in band (CF)..      130,570
-  NET displaced mass in band (CF - OBS) .....      -12,263
-  CF mass as share of firms near threshold ..        0.431
+BASELINE COUNTS
+  (1) in-scope firms within one width above the threshold, reported turnover (GBP 85,000, GBP 102,000]: 126,008
+  (2) registered frame firms with reported turnover (GBP 70,833, GBP 85,000]: 133,654
+      all frame firms in the same interval: 151,064
 
-  Note: the headline displaced-mass number is NET (CF - OBS), not the
-  total CF density. The band is wide, so most CF firms in it would
-  relocate to OTHER registered turnover levels, not disappear; only the
-  NET deficit is the mass the notch evacuates from the dominated region.
+ONE WIDTH ABOVE THE THRESHOLD, BY RATE (in-scope firms, reported turnover)
+  OBS = weighted firms in the interval; CF = the bunching estimator's
+  polynomial counterfactual integrated over the same interval.
+rate / band            width a (GBP)    interval (GBP k)         OBS          CF
+--------------------------------------------------------------------------------
+20% (baseline notch)          17,000       (85, 102.000]     126,008     109,127
+15% band                      12,143        (85, 97.143]      96,644      83,047
+10% band                       7,727        (85, 92.727]      60,617      56,273
+--------------------------------------------------------------------------------
 
-REFORM-SHRUNK BANDS (net displaced mass):
-  15% -> band width GBP 15,000: net displaced = -18,592 firms  (CF total 99,254)
-  10% -> band width GBP 9,444: net displaced = -6,928 firms  (CF total 67,470)
+SECOND STEP at the relief band top (T1 = GBP 105,000):
+  the wedge rises from phi omega to omega; width T1 tau (1 - phi).
+  15% band  jumps GBP 10,625 at T* and GBP 4,375 at T1
+  15% band  secondary (105, 110.250] width GBP 5,250  OBS = 20,810
+            total width GBP 17,393 (baseline 17,000, +2.3%)
+            primary OBS 96,644 + secondary OBS 20,810 = TOTAL 117,454  (baseline 126,008, -6.8%)
+  10% band  jumps GBP 7,083 at T* and GBP 8,750 at T1
+  10% band  secondary (105, 115.500] width GBP 10,500  OBS = 41,566
+            total width GBP 18,227 (baseline 17,000, +7.2%)
+            primary OBS 60,617 + secondary OBS 41,566 = TOTAL 102,183  (baseline 126,008, -18.9%)
 
-SECONDARY NOTCH at the reduced-rate band top (T1 = GBP 105,000):
-  A banded reduced rate reverts to tau=20% at T1, adding a SECOND
-  dominated region a' = T1*(tau-r)/(1-tau). Total dominated turnover and
-  mass = primary [T*, T*+a] + secondary [T1, T1+a'].
-  15% band  secondary [105, 111.562) width GBP 6,563  OBS = 26,316
-            primary OBS 117,846 + secondary OBS 26,316 = TOTAL 144,161  (baseline 142,834, +0.9%)
-  10% band  secondary [105, 118.125) width GBP 13,125  OBS = 51,435
-            primary OBS 74,398 + secondary OBS 51,435 = TOTAL 125,833  (baseline 142,834, -11.9%)
-
-REDUCED-FORM BUNCHING on the IN-SCOPE density (context for the masses above;
-  NOT the paper's bunching headline, which runs on the full ONS-frame density):
-  frame-density headline: E = 9,652 (gross), E_net = 3,431, Delta_R = 0, y_R = GBP 100,000 [censored]
-  in-scope excess mass below T*  E       = 16,894 firms
-  missing mass above T*      Delta_R = 1,879 firms
+REDUCED-FORM BUNCHING on the IN-SCOPE density (context only; the paper's
+  bunching headline runs on the full ONS-frame density):
+  frame-density headline: E = 9,827 (gross), E_net = 4,008, Delta_R = 0, y_R = GBP 100,000 [censored]
+  in-scope excess mass below T*  E       = 17,250 firms
+  missing mass above T*      Delta_R = 1,470 firms
   marginal buncher           y_R     = GBP 100,000 [censored at search cap]
-  NET displaced mass in 20% dominated band = -12,263 firms
-
-  By mass conservation the excess mass E that bunches just below T*
-  is the mass that, absent the notch, would have spread into the
-  region above T*. Compare magnitudes of E, Delta_R, and the NET band
-  mass; the wide band also captures smooth-density deficit beyond y_R.
-  (The TOTAL CF density in the band is NOT the displaced mass and
-  should not be compared to E -- that would be a category error.)
-
-  total observed weighted mass on [20,140] est. range = 872,036
 
 script: firm-microsim-dominated-region

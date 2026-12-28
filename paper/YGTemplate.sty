@@ -48,6 +48,13 @@
  {}
 \makeatother
 
+% Pound sign in math mode. LaTeX's default (\mathsterling) takes slot "24 of the
+% \mathit font. Under LuaLaTeX and XeLaTeX that font is Unicode-encoded, so the
+% slot holds "$" and "$-\pounds742$m" printed a dollar sign (issue #61, item 7).
+% Setting the text glyph through \text prints a pound sign in every mode.
+\AtBeginDocument{%
+  \DeclareRobustCommand{\pounds}{\ifmmode\text{\textsterling}\else\textsterling\fi}}
+
 \DeclareCaptionFont{MyBlue}{\color{MyBlue}}
 \captionsetup{
 	labelfont={bf,MyBlue},

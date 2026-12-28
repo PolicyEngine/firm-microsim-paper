@@ -4,36 +4,37 @@ PLACEBO BUNCHING TEST — £85k UK VAT threshold (vintage 2023-24)
 Method
 ------
 The HMRC turnover-band targets are coarse: one count for <= £85k
-(£1_to_Threshold = 678,350) and one for £85k-£150k
-(£Threshold_to_£150k = 305,320). Their average per-£1k densities differ
-(7,981 vs 4,697 firms/£1k), so the calibration target ITSELF contains a
+(£1_to_Threshold = 671,100) and one for £85k-£150k
+(£Threshold_to_£150k = 306,300). Their average per-£1k densities differ
+(7,895 vs 4,712 firms/£1k), so the calibration target ITSELF contains a
 density step at exactly £85k. The generator has no firm location-choice,
 so any density discontinuity is inherited from this target.
 
-PLACEBO A (reweight): rescale the existing synthetic firms' weights so
-the per-£1k turnover density follows a single smooth log-quadratic trend
-across £85k (fit on the wings, |y-85|>20k, then applied inside the
-window). Total mass over (20k,140k] preserved. No regeneration.
+PLACEBO A (seam-free reweight): rescale the existing synthetic firms'
+weights so the per-£1k density follows one smooth log-quadratic profile
+over the whole estimation range (20k,140k], fitted on the wings
+(|y-85|>20k). Every bin is moved to the profile, so there is no seam.
+Total mass is preserved. No regeneration.
 
-PLACEBO B (regenerate): replace the two HMRC band counts straddling £85k
-with a split implied by a SINGLE common per-£1k density (combined mass
-spread uniformly over £1-£150k), so the HMRC band target has NO step,
-AND drop the OBR near-threshold shape rows; then re-run the full
-generator + multi-objective calibration and the estimator on the
-resulting weighted population. Both changes are made together, so
-Placebo B does not separate the HMRC band step from the OBR shape
-rows as the source of the excess mass.
+PLACEBO B (regenerate): full generator + calibration with target
+structure near £85k removed. B1 drops the OBR near-threshold shape rows
+only. B2 also replaces the two HMRC band counts straddling £85k with a
+split implied by one common per-£1k density. A row that made both
+changes and has no B1 beside it does not separate the two sources.
 
 
 Results
 -------
 population                         b            E        E_net   b_llat     y_R
 -------------------------------------------------------------------------------
-ACTUAL (control)             +0.0219        9,652       +3,431   +0.363  100.00 censored
-PLACEBO A (reweight)         -0.0783            0      -11,904   -1.297   85.00
-PLACEBO B (regenerate)       -0.0182          384       -2,919   -0.292  100.00 censored
+ACTUAL (control)             +0.0257        9,827       +4,008   +0.425  100.00 censored
+PLACEBO A (seam-free)        +0.0000            1           +1   +0.000  100.00 censored
+PLACEBO B1 (OBR only)        +0.0409        6,322       +6,213   +0.675  100.00 censored
+PLACEBO B2 (OBR, HMRC)       -0.0113          641       -1,810   -0.182  100.00 censored
+Placebo B: rebuilt with this version of the code, on HMRC release 2025-12.
 
 Density step at £85k ((80,85] vs (85,90] per £1k):
-  ACTUAL   below=11,821 above=10,791 step=+9.5%
-  PLACEBO A below=9,159 above=8,920 step=+2.7%
+  ACTUAL   below=11,819 above=10,803 step=+9.4%
+  PLACEBO A below=9,216 above=8,981 step=+2.6%
+Largest change between neighbouring £1k bins: actual 44.7%, Placebo A 1.6%.
 
